@@ -1,4 +1,4 @@
-import * as T from './assets/vendor/three.module.js?v=e84e83eaf3e4';
+import * as T from './assets/vendor/three.module.js?v=3e9be6883129';
 
 // An authored overcast panorama: soft cloud volumes, a natural horizon, no remote asset.
 export function createAtmosphere(){

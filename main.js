@@ -1,4 +1,4 @@
-import {createTraceAudio} from './trace-audio.js?v=e84e83eaf3e4';
+import {createTraceAudio} from './trace-audio.js?v=3e9be6883129';
 
 // One clock drives camera, labels and sound together. Wheel notches ease into
 // position without changing native document scrolling or overshooting a scene.
@@ -72,7 +72,7 @@ export function paceTrace(current, target, elapsedMs) {
     {until:Infinity,label:'THE WORK',detail:'ACT / LEARN'}
   ];
   $('#scene-total').textContent=String(traceChapters.length).padStart(2,'0');
-  const storyTitle=$('.opening-copy h1');storyTitle.tabIndex=-1;
+  const storyTitle=$('.opening-copy h2');storyTitle.tabIndex=-1;
   const consoleCue=$('.console-arrival');
   story.style.setProperty('--trace-stretch', traceLength);
   // Extra sticky distance makes the project launcher a destination, while keeping native scrolling.
@@ -144,8 +144,21 @@ export function paceTrace(current, target, elapsedMs) {
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){snapProgress=true;frameTime=0;schedule();}});
   function loadScene(){
     if(staticView||reduced.matches||scene||loadingScene)return;loadingScene=true;document.documentElement.classList.add('scene-loading');document.body.classList.remove('static-render');
-    import('./hardware-scene.js?v=e84e83eaf3e4').then(m=>m.createHardwareScene(stage,{initialProgress:lastProgress})).then(s=>{scene=s;paint();document.documentElement.classList.remove('scene-loading','scene-restoring');$('.scene-resume').style.backgroundImage='';document.querySelector('.hardware-canvas')?.addEventListener('webglcontextrestored',()=>{scene.resize();paint();});}).catch(error=>{console.warn('Portfolio 3D scene unavailable; using the accessible static view.',error?.message||error);document.querySelector('.hardware-canvas')?.remove();document.querySelector('.physical-enter')?.remove();document.querySelector('.packet-tag')?.remove();document.querySelector('.server-alert')?.remove();$('.terminal-launchpad').style.display='none';$('.terminal-launchpad').inert=true;$('.scene-resume').style.backgroundImage='';document.body.classList.remove('webgl-ready');document.body.classList.add('static-render');document.documentElement.classList.remove('scene-loading','scene-restoring');if(['#learn','#act','#console'].includes(location.hash))goConsole(true);schedule();}).finally(()=>{loadingScene=false;});
+    import('./hardware-scene.js?v=3e9be6883129').then(m=>m.createHardwareScene(stage,{initialProgress:lastProgress})).then(s=>{scene=s;paint();document.documentElement.classList.remove('scene-loading','scene-restoring');$('.scene-resume').style.backgroundImage='';document.querySelector('.hardware-canvas')?.addEventListener('webglcontextrestored',()=>{scene.resize();paint();});}).catch(error=>{console.warn('Portfolio 3D scene unavailable; using the accessible static view.',error?.message||error);document.querySelector('.hardware-canvas')?.remove();document.querySelector('.physical-enter')?.remove();document.querySelector('.packet-tag')?.remove();document.querySelector('.server-alert')?.remove();$('.terminal-launchpad').style.display='none';$('.terminal-launchpad').inert=true;$('.scene-resume').style.backgroundImage='';document.body.classList.remove('webgl-ready');document.body.classList.add('static-render');document.documentElement.classList.remove('scene-loading','scene-restoring');if(['#learn','#act','#console'].includes(location.hash))goConsole(true);schedule();}).finally(()=>{loadingScene=false;});
   }
-  route();paint();document.fonts.ready.then(resize);loadScene();
-  fetch('./project-catalog.json?v=e84e83eaf3e4').then(r=>r.ok?r.json():null).then(catalog=>{if(Array.isArray(catalog?.projects))$('[data-project-total]').textContent=String(catalog.projects.filter(p=>['act','learn'].includes(p.category)).length).padStart(2,'0');}).catch(()=>{});
+  route();
+  paint();
+  document.fonts.ready.then(resize);
+  // Give the evidence and project links priority over the optional 3D story.
+  if (!('IntersectionObserver' in window) || ['#console','#act','#learn','#story'].includes(location.hash) || history.state?.traceResume) {
+    loadScene();
+  } else {
+    const approach = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      approach.disconnect();
+      loadScene();
+    }, {rootMargin: '0px 0px -1px 0px'});
+    approach.observe(story);
+  }
+  fetch('./project-catalog.json?v=3e9be6883129').then(r=>r.ok?r.json():null).then(catalog=>{if(Array.isArray(catalog?.projects))$('[data-project-total]').textContent=String(catalog.projects.filter(p=>['act','learn'].includes(p.category)).length).padStart(2,'0');}).catch(()=>{});
 })();
