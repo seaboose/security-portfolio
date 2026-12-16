@@ -73,6 +73,12 @@ for (const file of [...pages,'investigation/chapters.js']) {
 }
 const home = read('index.html');
 const resume = read('resume.html');
+const introduction = home.split('<div id="instructions"')[1].split('<nav')[0];
+assert.match(introduction, /security engineer in the making.*gaming.*detection engineering/i);
+for (const source of [home, read('insight.html')]) {
+  assert.match(source, /(?:RVA <code>0x1010<\/code>|<code>0x1010<\/code>[^.]*\(RVA\)).*file offset <code>0x410<\/code>/);
+  assert.doesNotMatch(source, /file offset (?:<code>)?0x1010/i);
+}
 for (const source of [resume, home]) {
   for (const label of ['B.S. in Business Administration','Computer Information Systems option','Cyber Security minor','Las Trancas Banquet Hall']) {
     assert(source.includes(label),'Missing resume fact: '+label);
@@ -119,6 +125,9 @@ assert.equal(createHash('sha256').update(readFileSync(resolve(root,paper))).dige
 const paperUrl = paper + '?v=' + release;
 const coursePage = home.split('<article aria-labelledby="coursework"')[1].split('</article>')[0];
 const [auditClass,networkClass] = coursePage.split('GBA 6270');
+const workflow = 'https://github.com/seaboose/security-ci-assignment/blob/';
+assert(networkClass.includes(workflow + '34621158a03231c45ee1cb65d9a97df40a8bfa6f/.github/workflows/security-ci.yml'));
+assert(networkClass.includes(workflow + 'master/.github/workflows/security-ci.yml">pip-audit<'));
 for (const anchor of ['#page=9','#page=3','#page=10','#page=13']) {
   assert(auditClass.includes('href="' + paperUrl + anchor + '"'), 'Missing report link ' + anchor);
 }

@@ -1,19 +1,35 @@
-# Sebastian Marquez · Information security
+# Sebastian Marquez · Security engineer in the making
+
+I’m a master’s student in Information Security at Cal Poly Pomona. I wanted hands-on experience with detection engineering. I’ve been gaming since my brother and I took over my father’s Nintendo 64, so anti-cheat was an easy place to start.
 
 [Portfolio](https://seaboose.me/) · [Software](https://seaboose.me/#software) · [Investigations](https://seaboose.me/#investigations) · [Academics](https://seaboose.me/#academics) · [Experience](https://seaboose.me/#experience) · [Resume](https://seaboose.me/resume.html)
 
 > [!NOTE]
 > **HTTPS update pending.** Please use [https://seaboose.me/](https://seaboose.me/). I’ve contacted GitHub Support about certificate coverage for the www address. Until that’s resolved, a browser may show a warning there. If you see one, use the link above instead of bypassing it.
 
-## What can you try?
+## A few things you can try in your browser
 
-- [Surge](https://seaboose.me/surge.html) follows a movement alert from the game to its evidence. Try the [recorded trial](https://seaboose.me/investigation/#recorded-tour) or check the [original interval](https://seaboose.me/investigation/evidence/v0.4.5/demonstration-report.html#E1). The public download is [v0.4.5](https://github.com/seaboose/Surge/releases/tag/v0.4.5). I’m testing the [v0.4.6 candidate](https://github.com/seaboose/Surge).
-- [Insight](https://seaboose.me/insight.html) follows an eight-second cooldown into the compiled program. The recordings show [v0.1.0-preview.1](https://github.com/seaboose/Insight/releases/tag/v0.1.0-preview.1). The [current source](https://github.com/seaboose/Insight) works independently of Surge.
-- [StudyStep](https://seaboose.me/studystep.html) uses a networking lesson to explore recall and review. The screenshots show the [v0.4.0 preview](https://github.com/seaboose/StudyStep). The [public download](https://github.com/seaboose/StudyStep/releases/tag/v0.3.2) is v0.3.2.
+### [Surge](https://seaboose.me/surge.html)
+
+Find the step that went 3.83 cm too far in the [recorded trial](https://seaboose.me/investigation/#recorded-tour). You can [check my math](https://seaboose.me/investigation/evidence/v0.4.5/demonstration-report.html#E1) using the two positions Surge recorded.
+
+[Public release v0.4.5](https://github.com/seaboose/Surge/releases/tag/v0.4.5) · [v0.4.6 candidate under review](https://github.com/seaboose/Surge)
+
+### [Insight](https://seaboose.me/insight.html)
+
+I asked a model to read a compiled timer. At exactly eight seconds, its answer agreed with mine. Try a quarter of a second earlier.
+
+[Recorded preview v0.1.0-preview.1](https://github.com/seaboose/Insight/releases/tag/v0.1.0-preview.1) · [Current standalone source](https://github.com/seaboose/Insight)
+
+### [StudyStep](https://seaboose.me/studystep.html)
+
+I got the DNS question right with a hint. Would I know what to check if I could reach a server by its address but couldn’t find it by name?
+
+[v0.4.0 preview shown in the screenshots](https://github.com/seaboose/StudyStep) · [Public release v0.3.2](https://github.com/seaboose/StudyStep/releases/tag/v0.3.2)
 
 ## How do I check the site?
 
-Run `node tools/check.mjs` with Node 22 or newer. The check follows local links, checks the coursework and release labels, and recalculates the movement shown in the interactive E1 example from the exported report.
+Run `node tools/check.mjs` with Node 22 or newer. It checks local links, coursework and release labels. It also recalculates the movement in the interactive E1 example from the exported report.
 
 To preview the site, serve the repository root with `python -m http.server 8000 --bind 127.0.0.1` and open the local address. GitHub Pages serves this directory directly.
 

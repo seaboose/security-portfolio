@@ -1,6 +1,8 @@
 # When can a player dash again?
 
-Survive’s gameplay code rejects an ability request while the current time is earlier than its deadline. This case isolates that check for a dash. Other checks, such as whether the player is already dashing, still govern the full ability. [Original C++ condition](https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/Source/SurgeMovementLab/LabCharacter.cpp#L310-L320)
+I wanted a rule I knew well enough to check a model’s reading of the compiled code. I picked the [cooldown in Survive](https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/Source/SurgeMovementLab/LabCharacter.cpp#L310-L320). If I try to dash too soon, the timer makes me wait. What happens at exactly eight seconds?
+
+This example isolates the timer. In the game, other checks can still stop me from dashing again, for instance if I’m already mid-dash.
 
 ## Read the plain build
 
@@ -12,7 +14,7 @@ setbe  al          ; return true if the deadline is below or equal (finite input
 ret
 ```
 
-At exactly eight seconds with a deadline of eight seconds, the comparison sets the zero flag. The function returns true in `al`. The cooldown gate opens at equality.
+When both inputs are eight seconds, the comparison sets the zero flag. The function returns true in `al`. I can dash as soon as the timer reaches the deadline.
 
 ## What survived compilation?
 
@@ -30,7 +32,9 @@ sete   al
 ret
 ```
 
-MSVC 19.44.35229 for Windows x64 emitted 8 bytes for the plain function and 32 for the encoded one with `/O2 /fp:precise`. Both executables passed the same nine checks. Each deadline (1, 8 and 64 seconds) was sampled a quarter-second before expiry, exactly at expiry and a quarter-second after. These are exactly representable, finite inputs. The test covers the isolated source-level fixture. The change in machine code establishes that the transformation survived optimization. Its effect on AI recovery remains unmeasured.
+With `/O2 /fp:precise`, MSVC 19.44.35229 for Windows x64 emitted 8 bytes for the plain function and 32 for the encoded one. The extra instructions survived optimization.
+
+Both executables passed the same nine checks. For each deadline (1, 8 and 64 seconds), the test program checks the timer a quarter-second early, exactly on time and a quarter-second late. These inputs are finite and exactly representable.
 
 ## Reproduce on Windows
 
@@ -46,6 +50,10 @@ foreach ($variant in 0, 1) {
 }
 ```
 
-## How this fits Insight
+## What the model got wrong
 
-Insight is designed to let an analyst interpret a routine and test that interpretation. This fixture is the first case material. A blind agent comparison belongs to the next stage. Each build gets an independent attempt under the same budget, with the source and hidden answers withheld. The analyst reviews the scored answers before exporting a finding.
+I gave Qwen3 8B each compiled timer without the source. It read the rule as `now <= deadline`. I’d written `now >= deadline`. If I’d only tested the exact deadline, I would’ve given it full credit.
+
+Across all nine inputs, the model scored **3/9 on each build**, even after feedback. It read the plain version backwards too, so I still can’t say how much the extra instructions mattered.
+
+[Compare the predictions in Insight](https://seaboose.me/insight.html#paper-01-cooldown) · [Read the test results](https://github.com/seaboose/Insight/blob/main/examples/01-cooldown/Worked%20paper.md#L25)

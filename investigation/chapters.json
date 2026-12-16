@@ -8,19 +8,18 @@
       "id": "context",
       "start": 0,
       "label": "Start",
-      "title": "Open a recorded trial.",
-      "copy": "Survive is a movement game used to test Surge\u2019s investigation workflow.",
+      "title": "Two scripted runs.",
+      "copy": "I changed the walking speed in one to test my detection rule.",
       "facts": [
-        "Saved practice recordings",
-        "60-second trials \u00b7 seed 1337"
+        "Survive \u00b7 60 seconds per run \u00b7 Seed 1337"
       ]
     },
     {
       "id": "replay",
       "start": 12,
       "label": "Replay",
-      "title": "See what happened.",
-      "copy": "Replay recorded movement and events on a shared timeline.",
+      "title": "A minute of movement.",
+      "copy": "I can use the timeline to go back to the step Surge flagged.",
       "facts": [
         "2,078 source records"
       ]
@@ -29,30 +28,30 @@
       "id": "inspect",
       "start": 37,
       "label": "Inspect",
-      "title": "Follow the flag.",
-      "copy": "Select a finding to see the replay, measurement, and source records together.",
+      "title": "Pause at 20.006 seconds.",
+      "copy": "The player moved 20 cm. My rule allowed about 16.17 cm.",
       "facts": [
-        "Observed: 20.000 cm",
-        "Allowed: 16.167 cm",
-        "Records 689\u2013692 \u00b7 20.006 seconds"
+        "Observed 20.000 cm",
+        "Allowed 16.167 cm",
+        "Records 689 and 692 \u00b7 33.334 ms apart"
       ]
     },
     {
       "id": "explain",
       "start": 50,
       "label": "Explain",
-      "title": "Support the conclusion.",
-      "copy": "Link observations to evidence E1 and document the finding\u2019s limits.",
+      "title": "What can I put in the report?",
+      "copy": "I can measure the extra 3.83 cm. I can\u2019t tell what the player intended.",
       "facts": [
-        "Evidence-linked investigation"
+        "Evidence item E1"
       ]
     },
     {
       "id": "export",
       "start": 80,
       "label": "Export",
-      "title": "Make the work reviewable.",
-      "copy": "Check the evidence and export a report with its source snapshots.",
+      "title": "Can someone else find that step?",
+      "copy": "The E1 link in the report takes you back to both positions.",
       "facts": [
         "Portable HTML report",
         "Draft \u00b7 awaiting review"
@@ -62,11 +61,11 @@
       "id": "compare",
       "start": 100,
       "label": "Compare",
-      "title": "Check the control.",
-      "copy": "Compare the speed violation with legal scripted movement.",
+      "title": "What about normal speed?",
+      "copy": "Surge raised no alerts in that scripted run. It couldn\u2019t judge 53 intervals.",
       "facts": [
-        "Review findings: 94 speed / 0 legal",
-        "Unknown observations: 44 speed / 53 legal"
+        "Increased speed \u00b7 94 alerts \u00b7 44 unknown intervals",
+        "Normal speed \u00b7 0 alerts \u00b7 53 unknown intervals"
       ]
     }
   ]

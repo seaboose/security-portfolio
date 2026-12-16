@@ -1,33 +1,33 @@
 <!doctype html>
 <html lang="en">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self'; img-src 'self' data:"><meta name="referrer" content="no-referrer">
-  <meta name="portfolio-release" content="2385421629de">
+  <meta name="portfolio-release" content="cad3f11417f0">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#000000">
   <title>Seaboose — Sebastian Marquez</title>
-  <meta name="description" content="I’m Sebastian Marquez, an Information Security graduate student at Cal Poly Pomona. Explore my work in detection engineering and reverse engineering.">
+  <meta name="description" content="I’m Sebastian Marquez, a security engineer in the making and an Information Security master’s student at Cal Poly Pomona. I study detection and reverse engineering.">
   <link rel="canonical" href="https://seaboose.me/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Seaboose — Sebastian Marquez">
-  <meta property="og:description" content="I built an Unreal Engine game to study detection. Inspect a movement alert or follow a game rule down to the instructions the computer runs.">
+  <meta property="og:description" content="I’m Sebastian, a security engineer in the making. I’ve always loved gaming, so I started testing detection rules with gameplay I could replay.">
   <meta property="og:url" content="https://seaboose.me/">
-  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=2385421629de">
+  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=cad3f11417f0">
   <link rel="preload" href="fonts/Oxanium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2385421629de">
-  <link rel="stylesheet" href="work.css?v=2385421629de">
-  <link rel="stylesheet" href="travel.css?v=2385421629de">
-  <script defer src="headline.js?v=2385421629de"></script>
-  <script defer src="eye.js?v=2385421629de"></script>
-  <script defer src="sound.js?v=2385421629de"></script>
-  <script defer src="panorama.js?v=2385421629de"></script>
-  <script defer src="reading.js?v=2385421629de"></script>
-  <script defer src="navigation.js?v=2385421629de"></script>
+  <link rel="stylesheet" href="style.css?v=cad3f11417f0">
+  <link rel="stylesheet" href="work.css?v=cad3f11417f0">
+  <link rel="stylesheet" href="travel.css?v=cad3f11417f0">
+  <script defer src="headline.js?v=cad3f11417f0"></script>
+  <script defer src="eye.js?v=cad3f11417f0"></script>
+  <script defer src="sound.js?v=cad3f11417f0"></script>
+  <script defer src="panorama.js?v=cad3f11417f0"></script>
+  <script defer src="reading.js?v=cad3f11417f0"></script>
+  <script defer src="navigation.js?v=cad3f11417f0"></script>
 </head>
 <body data-view="home" class="arriving">
   <div id="fallback" role="main">
     <h1>Sebastian Marquez</h1>
-    <p>I’m Seaboose. I study Information Security at Cal Poly Pomona. I build tools to investigate unusual gameplay and study how computers execute the rules I write.</p>
+    <p>I’m a security engineer in the making, working on my master’s in Information Security at Cal Poly Pomona. I use my interest in gaming to study detection engineering and reverse engineering.</p>
     <a href="surge.html">Surge and my movement experiments</a>
     <a href="insight.html">Explore Insight</a>
     <a href="studystep.html">How I use StudyStep</a>
@@ -47,7 +47,7 @@
     <canvas id="passage" width="1" height="1"></canvas>
   </div>
   <main>
-    <h1 class="sr-only">Hello, I'm Sebastian Marquez. I go by Seaboose.</h1>
+    <h1 class="sr-only">I’m Sebastian Marquez, a security engineer in the making. I go by Seaboose.</h1>
     <nav aria-label="Explore my portfolio" id="directions">
       <a id="enter" href="#about" aria-label="Enter the eye for my biography and resume"></a>
     </nav>
@@ -60,17 +60,17 @@
         <nav class="chapter-index" aria-label="Software details">
           <a href="#surge" draggable="false">
             <strong>Surge</strong>
-            <span>Tests detection rules against gameplay telemetry and checks Windows memory for changes.</span>
+              <span>Tests detection rules against gameplay telemetry and checks Windows memory for unexpected changes.</span>
             <small>Detection engineering · C++ · Python</small>
           </a>
           <a href="#insight" draggable="false">
             <strong>Insight</strong>
-            <span>Traces Surge findings to x64 instructions and file bytes. I extend it as I learn reverse engineering.</span>
+            <span>Pairs x64 instructions with the bytes in a Windows program so I can check how I’ve read the code.</span>
             <small>Binary analysis · Ghidra · Windows x64</small>
           </a>
           <a href="#studystep" draggable="false">
             <strong>StudyStep</strong>
-            <span>Uses a local AI model to generate practice questions and compare its feedback with the source.</span>
+            <span>Turns reading material into practice questions with a local AI model. Each answer links back to its source.</span>
             <small>Local AI · Learning and recall</small>
           </a>
         </nav>
@@ -79,7 +79,8 @@
           <article aria-labelledby="surge" hidden>
             <h3 id="surge" tabindex="-1">Surge</h3>
             <p class="byline">Gameplay telemetry and detection</p>
-            <p>Surge helps me investigate what happened in a game. It records movement for replay and checks for changes in parts of a Windows program’s memory. I built <em>Survive</em> in Unreal Engine to give myself a game where I could change the rules.</p>
+            <p>I wanted hands-on practice with detection engineering. I’ve spent enough time playing competitively to be curious about what an anti-cheat system might flag in a perfectly ordinary match.</p>
+            <p>I started with telemetry. Surge records player movement and lets me trace an alert back to the recorded positions. I built <em>Survive</em> in Unreal Engine so I could change one thing at a time and see what the rules picked up. First up was walking speed.</p>
             <figure class="work-sample">
               <div class="trial">
                 <div class="byline">Development note · Surge <span>Recorded in v0.4.4 · Replayed in v0.4.5</span></div>
@@ -94,14 +95,14 @@
                   <output class="comparison counts"><span>Flagged intervals<b></b></span><span>Unable to assess<b></b></span><span class="verdict"></span></output>
                 </div>
               </div>
-              <a href="assets/work/surge-review.webp?v=2385421629de">
-                <img src="assets/work/surge-review.webp?v=2385421629de" width="1360" height="920" loading="lazy" decoding="async" fetchpriority="low" alt="Surge replay of the speed change. The session summary lists 94 intervals to review and 44 it could not assess.">
+              <a href="assets/work/surge-review.webp?v=cad3f11417f0">
+                <img src="assets/work/surge-review.webp?v=cad3f11417f0" width="1360" height="920" loading="lazy" decoding="async" fetchpriority="low" alt="Surge replay of the speed change. The session summary lists 94 intervals to review and 44 it could not assess.">
                 <span>Inspect the speed change · 94 flags, 44 gaps</span>
               </a>
               <figcaption>
                 <ul>
-                  <li>I went in to check <button class="inspect" data-box="34 56 9 13" data-note="The dashed line is one step. I moved 20 cm in 33.334 milliseconds. My rule allowed 16.167 cm.">one flagged step</button>. The <button class="inspect" data-box="77 26 20 6" data-note="The session summary separates 94 flags from 44 intervals the rule couldn’t assess. The normal-speed run is a separate recording.">44 gaps in the same replay</button> raised a bigger question.</li>
-                  <li>A gap could be as simple as two readings too far apart. I can’t count those steps as safe or say I missed a violation.</li>
+                  <li>I opened this replay to check <button class="inspect" data-box="34 56 9 13" data-note="The dashed line is one step. I moved 20 cm in 33.334 milliseconds. My rule allowed 16.167 cm.">one flagged step</button>. Why were there <button class="inspect" data-box="77 26 20 6" data-note="The session summary separates 94 flags from 44 intervals the rule couldn’t assess. The normal-speed run is a separate recording.">44 intervals Surge couldn’t judge</button>?</li>
+                  <li>If two readings are too far apart, I can’t tell whether that step was within the limit.</li>
                 </ul>
                 <a href="investigation/#recorded-tour">Compare the original recordings ↗</a>
               </figcaption>
@@ -134,13 +135,16 @@
                 <summary>How did a diagonal step slip through?</summary>
                 <p class="byline">Local experiment · Eight simulated steps</p>
                 <p>In a tenth of a second, the player moved 40 cm forward and 40 cm sideways. The limit was 50 cm. Looking at either direction alone, I’d let that step through. The player actually traveled 56.6 cm.</p>
-                <p>Codex checked both rules against the same eight labeled steps. Checking each axis missed two. Measuring the distance across the ground matched all eight labels. I’d still want to see how well that holds up in a real match.</p>
-                <p>One pass through the scorer took 83 to 101 microseconds and peaked at 2,040 bytes of traced Python allocations. That covers scoring the two sets of predictions separately. No model ran.</p>
+                <p>Codex ran both rules on eight labeled steps. Checking each axis separately missed two. Measuring the distance across the ground got all eight right. I’d still like to see how well that holds up in a real match.</p>
+                <details class="measurement">
+                  <summary>How I measured it</summary>
+                  <p>Scoring both sets of predictions separately took 83 to 101 microseconds per pass. Traced Python allocations peaked at 2,040 bytes. No AI model ran during this measurement.</p>
+                </details>
               </details>
               <details class="how-i-build">
-                <summary>How I check an AI-assisted change to Surge</summary>
-                <p>I let an agent draft routine changes to the replay tools. I review the diff and check the result against the raw positions. If I can’t reproduce the distance and elapsed time myself, I’m not ready to trust the alert.</p>
-                <p>When I’m learning a new detection rule, I write the first version by hand and ask the model for a legitimate movement it might flag. Then I try it in my game.</p>
+                <summary>What would get an ordinary player flagged?</summary>
+                <p>After I write a movement rule, I ask a model for a legitimate move it might flag. Then I try it by hand. Half the fun for me is coming up with something neither of us thought to test.</p>
+                <p>Before I trust a flag, I go back to the recorded positions and work out the distance and elapsed time myself.</p>
               </details>
               <details>
                 <summary>Which steps can I judge fairly?</summary>
@@ -157,7 +161,7 @@
               <details>
                 <summary>When two events share a timestamp</summary>
                 <p class="byline">Looking back · Replay controls</p>
-                <p>Writing incident reports in Security Operations taught me to think about the person who wasn’t there. In my game a shot and a hit can share a timestamp. Codex helped me test that each report link opens the exact event I meant.</p>
+                <p>A shot and a hit can have the same timestamp. A report link that takes me to the right time can still show me the wrong event. Codex helped me check which one actually opened.</p>
                 <a href="surge.html#step-4">Follow a citation in the replay ↗</a>
               </details>
               <details>
@@ -169,7 +173,7 @@
               <details>
                 <summary>Whose movement have I actually measured?</summary>
                 <p class="byline">Limits of these trials</p>
-                <p>I wrote the game, so I know what to do when I get stuck. Codex helped me repeat the scripted trials. I’m more curious about the perfectly ordinary things another player might try that I never thought to test.</p>
+                <p>So far I’ve used my own gameplay and scripted trials that Codex helped me repeat. I know what to do when I get stuck. I’m curious about the perfectly ordinary things a first-time player might try that I never thought to test.</p>
               </details>
             </div>
             <div class="pending">
@@ -181,7 +185,7 @@
                 <li>Give an AI reviewer the same replay with some fields obscured. Measure missed alerts and false alarms against the original.</li>
                 <li>Check that reading a harmless test program never launches it.</li>
               </ul>
-              <p>I want to study offensive and defensive AI behavior in my own game. So far I’ve tested my gameplay and run scripted trials with Codex.</p>
+              <p>Eventually I’d like to give an AI reviewer a mix of human and model-assisted sessions without telling it which is which. I want to know what it picks up on and how often it gets a human player wrong.</p>
             </div>
             <p>Once I could replay a dash, I wanted to see how the game decided to allow it. <a href="#insight">Follow the rule in Insight →</a></p>
             <div class="project-links">
@@ -193,7 +197,8 @@
           <article aria-labelledby="insight" hidden>
             <h3 id="insight" tabindex="-1">Insight</h3>
             <p class="byline">Windows x64 analysis</p>
-            <p>After I dash in my game, I have to wait before I can dash again. That wait is the cooldown. <a href="#surge">Surge</a> records the dash. I built Insight to follow the cooldown rule from Ghidra’s reconstruction of the code down to the bytes in the file.</p>
+            <p>I wanted more practice with reverse engineering. I could see the dash in <a href="#surge">Surge</a>, and I knew the rule I’d written in C++. I built Insight to help me follow what I was seeing in Ghidra down to the individual bytes.</p>
+            <p>For this exercise I pulled out just the timer that makes me wait eight seconds between dashes.</p>
             <figure class="work-sample">
               <div class="trial">
                 <div class="byline">Development note · Insight preview <span>Tested</span></div>
@@ -209,8 +214,8 @@
                   <output class="comparison"><span>My timer<b>—</b></span><span>Qwen3’s rule<b>—</b></span><span class="verdict">Pick a time to compare the two answers.</span></output>
                 </div>
               </div>
-              <a href="assets/work/insight-boundary.webp?v=2385421629de">
-                <img src="assets/work/insight-boundary.webp?v=2385421629de" width="1104" height="768" loading="lazy" decoding="async" fetchpriority="low" alt="Insight shows the instruction at offset 0x1C beside the line of code that checks the timer.">
+              <a href="assets/work/insight-boundary.webp?v=cad3f11417f0">
+                <img src="assets/work/insight-boundary.webp?v=cad3f11417f0" width="1104" height="768" loading="lazy" decoding="async" fetchpriority="low" alt="Insight shows the instruction at offset 0x1C beside the line of code that checks the timer.">
                 <span>Inspect the timer</span>
               </a>
               <figcaption>
@@ -221,25 +226,28 @@
                 <a href="insight.html#paper-01-cooldown">Read the experiment and scores ↗</a>
               </figcaption>
             </figure>
-            <p>I set out to see whether extra instructions made my rule harder to understand. First I needed a model that could reliably read the simplest version. <a href="#studystep">Could I apply the same lesson myself? →</a></p>
+            <p>I wanted to see whether extra instructions made the rule harder to read. The model got the plain version backwards too.</p>
+            <p><a href="#studystep">Try the same mistake in a race →</a></p>
             <div class="journal">
               <h4 class="byline"><span class="sr-only">Insight </span>Development log</h4>
               <details class="experiment">
                 <summary>Why did the model keep getting the timer wrong?</summary>
                 <p class="byline">Insight v0.1.0-preview.1 · Recorded Qwen3 8B responses</p>
                 <p>I gave the model two builds of the same timer without the source code. It reversed which side of the deadline let the player move. It only got the three cases right where the clock landed exactly on the deadline.</p>
-                <p>Even after feedback, all four answers scored 3 out of 9. I need a model that can read the plain version reliably before I can say what the obfuscation changed.</p>
-                <p>The four recorded requests took 5.16 seconds in total. Codex replayed the answers locally. The evaluator took a median of 353 ms and used up to 23.5 MiB. I don’t have a memory reading for the model itself.</p>
+                <p>All four answers scored 3 out of 9, even after feedback. Codex replayed the saved answers locally to check the scores. I still can’t tell what difference the obfuscation made.</p>
+                <details class="measurement">
+                  <summary>How I measured it</summary>
+                  <p>The four recorded requests took 5.16 seconds in total. The local evaluator took a median of 353 ms and used up to 23.5 MiB. I don’t have a memory reading for the model itself.</p>
+                </details>
               </details>
               <details class="how-i-build">
-                <summary>What I write before I ask a model about the binary</summary>
-                <p>When the logic is new to me, I write a small C++ example by hand. I ask AI to explain instructions I don’t recognize and check my interpretation against what the program does.</p>
-                <p>I’m comfortable letting an agent draft repetitive test code. I pick the expected results independently. In the timer experiment, testing the exact deadline alone would have rewarded a backwards answer.</p>
+                <summary>Why I test both sides of the deadline</summary>
+                <p>I write down what I expect by hand before I look at the model’s answer. At exactly eight seconds our answers agree. At 7.75 seconds the model would let me dash early. At 8.25 it would make me wait.</p>
               </details>
               <details>
                 <summary>The same timer in 8 bytes and 32 bytes</summary>
                 <p class="byline">Looking back · The cooldown</p>
-                <p>My first check took eight bytes. I added a temporary value, <code>5A</code> for waiting or <code>C3</code> for ready. That brought it up to 32 bytes. Both versions passed the same nine timing checks. Would the extra instructions make the rule harder for a model to read?</p>
+                <p>The check compiled to eight bytes. I added a temporary value, <code>5A</code> for waiting or <code>C3</code> for ready, and the same rule took 32 bytes. Both builds passed the same nine timing tests.</p>
                 <a href="surge.html#systems-evidence">See how the dash works in Survive ↗</a>
                 <a href="insight.html#step-2">Compare the compiled checks ↗</a>
               </details>
@@ -251,7 +259,7 @@
               <details>
                 <summary>Matching bytes told me where the code was</summary>
                 <p class="byline">Insight preview · Surge handoff</p>
-                <p>I compared nine bytes in memory with the copy of Surge that ships with the Insight preview. All nine matched at file offset <code>0x1010</code>. I could say where the instructions were. To say they ran, I’d need a trace of the program executing them.</p>
+                <p>Surge recorded nine bytes at an address relative to the loaded module (RVA <code>0x1010</code>). I found the same nine bytes at file offset <code>0x410</code> in the DLL on disk. I’d need an execution trace to say whether those instructions ran.</p>
                 <a href="insight.html#paper-02-surge-handoff">Inspect the sample ↗</a>
               </details>
               <details>
@@ -279,10 +287,10 @@
           <article aria-labelledby="studystep" hidden>
             <h3 id="studystep" tabindex="-1">StudyStep</h3>
             <p class="byline">Practice questions linked to their sources</p>
-            <p>I built StudyStep because I kept recognizing the wording of an answer. A local AI model drafts practice questions from my reading. I check them against the source, then try the idea in a different setting.</p>
+            <p>Sometimes I knew the answer because I’d just read the exact sentence. I wanted to see how I’d do if somebody asked me the same thing a different way. In StudyStep, a local model can draft questions from my reading and I can check them against the original passage.</p>
             <div class="trial race">
-              <h4>Would the finish time catch my mistake?</h4>
-              <p>My game awards a badge for finishing in 60 seconds or less. I suspect I wrote the rule backwards. Which finish time would you test?</p>
+              <h4>Same rule, different question</h4>
+              <p>Suppose you earn a badge for finishing a race in 60 seconds or less. Which finish time would tell you if I wrote the rule backwards?</p>
               <div class="demo">
                 <div class="caption">Practice card <span>Race times</span></div>
                 <div class="choices" role="group" aria-label="Choose a finish time to test the badge rule">
@@ -297,8 +305,8 @@
             <figure class="work-sample">
               <div class="trial">
                 <div class="byline">Development note · StudyStep v0.4.0 preview <span>Proposed feedback</span></div>
-                <h4>What did I learn from a wrong answer?</h4>
-                <p>Every answer on my DNS card got the same explanation. Try one to compare what the app said with the feedback I’d like it to give.</p>
+                <h4>Why did every choice get the same explanation?</h4>
+                <p>I got this one right with a hint. What bothered me was that I could’ve picked either wrong answer and read the exact same explanation. Pick an answer to see the feedback I’d have found useful.</p>
                 <div class="demo dns">
                   <div class="caption">What is the main job of DNS?</div>
                   <div class="choices" role="group" aria-label="Choose an answer to the DNS practice question">
@@ -312,14 +320,14 @@
                   </output>
                 </div>
               </div>
-              <a href="assets/work/studystep-practice.webp?v=2385421629de">
-                <img src="assets/work/studystep-practice.webp?v=2385421629de" width="1440" height="1000" loading="lazy" decoding="async" fetchpriority="low" alt="StudyStep marks the DNS answer correct with a hint and repeats the same explanation under all three choices.">
+              <a href="assets/work/studystep-practice.webp?v=cad3f11417f0">
+                <img src="assets/work/studystep-practice.webp?v=cad3f11417f0" width="1440" height="1000" loading="lazy" decoding="async" fetchpriority="low" alt="StudyStep marks the DNS answer correct with a hint and repeats the same explanation under all three choices.">
                 <span>Inspect the original DNS card</span>
               </a>
               <figcaption>
                 <ul>
-                  <li>I got it right with a hint. My <button class="inspect" data-box="77 78 17 17" data-note="The score counts answers I gave without a hint or reveal. I got this one right with help, so it stayed at 0 out of 1.">unaided score stayed at 0/1</button>. That made sense to me.</li>
-                  <li>What bothered me was the <button class="inspect" data-box="18 78 54 19" data-note="Read the explanations under A, B and C. The card gives the same sentence for every choice, even when I make different mistakes.">repeated explanation</button>. I could recognize it without understanding where I’d gone wrong.</li>
+                  <li>My <button class="inspect" data-box="77 78 17 17" data-note="The score counts answers I gave without a hint or reveal. I got this one right with help, so it stayed at 0 out of 1.">unaided score stayed at 0/1</button>. I’d asked for help. That seemed fair.</li>
+                  <li>Look at the <button class="inspect" data-box="18 78 54 19" data-note="Read the explanations under A, B and C. The card gives the same sentence for every choice, even when I make different mistakes.">repeated explanation</button>. It never tells me why my choice was wrong.</li>
                 </ul>
                 <a href="studystep.html#assessment">Try the topic assessment ↗</a>
               </figcaption>
@@ -342,13 +350,17 @@
                 <summary>Can a right answer come with a bad explanation?</summary>
                 <p class="byline">Local experiment · Four scripted replies</p>
                 <p>One reply picked the right answer but gave a reason the reading didn’t support. I wanted StudyStep to reject that explanation before it ended up in my review material.</p>
-                <p>Codex ran each example three times. The checker rejected that reply every time. It also recognized a sound answer, a wrong one and a reply it couldn’t read. All 12 checks matched the expected outcomes.</p>
-                <p>The worker’s median time per case ranged from 86 to 89 ms. Peak memory was about 40 MiB. This measures the checker. I still want to try it with fresh answers from different models.</p>
+                <p>Codex ran each of the four examples three times. The checker rejected the unsupported explanation each time. It also recognized a sound answer, a wrong one and a reply it couldn’t read. All 12 checks matched what I expected.</p>
+                <p>I still want to try this with fresh answers from different models.</p>
+                <details class="measurement">
+                  <summary>How I measured it</summary>
+                  <p>The checker took a median of 86 to 89 ms per case and used about 40 MiB at its peak. These readings cover the scripted replies.</p>
+                </details>
               </details>
               <details class="how-i-build">
-                <summary>How I test the feedback I get from AI</summary>
-                <p>I use AI to draft familiar interface changes and check them against a study session I can repeat. If I ask for a hint, I expect the unaided score to stay put even when I get the answer right.</p>
-                <p>When I’m learning how to score a response, I code the rule by hand. I ask a model for examples that might trip it up and grade those examples myself before I run the test.</p>
+                <summary>What if I guessed right?</summary>
+                <p>StudyStep can tell whether I asked for a hint. It can’t tell whether I guessed. That’s why I want the option to flag a question even when I got it right.</p>
+                <p>When a model suggests a new test for the scoring code, I grade the example by hand first. Otherwise I’d be letting it write the answer key, too.</p>
               </details>
               <details>
                 <summary>Rewording the question made it harder to guess</summary>
@@ -426,7 +438,7 @@
           <article aria-labelledby="coursework" hidden>
             <h3 id="coursework" tabindex="-1">M.S. in Information Security</h3>
             <p class="byline">Graduate coursework · Cal Poly Pomona</p>
-            <p>I returned to Cal Poly Pomona in fall 2026 and expect to graduate in June 2028. Attached will be relevant coursework. Later terms show what I’d like to try.</p>
+            <p>I came back to Cal Poly Pomona in fall 2026. My IT audit report and networking labs are below. I expect to finish my master’s in June 2028.</p>
             <ol class="timeline">
               <li class="journal">
                 <h4 class="byline">Fall 2026 <span>· Complete</span></h4>
@@ -437,19 +449,19 @@
                   <p>I reviewed the policy itself. I didn’t test how campus departments applied it.</p>
                   <div class="course-paper">
                     <small>Student report · December 2, 2026 · 14 pages</small>
-                    <a class="paper-title" href="assets/cpp-genai-audit.pdf?v=2385421629de#page=9">Read the CPP GenAI policy audit ↗</a>
+                    <a class="paper-title" href="assets/cpp-genai-audit.pdf?v=cad3f11417f0#page=9">Read the CPP GenAI policy audit ↗</a>
                     <div class="project-links">
-                      <a href="assets/cpp-genai-audit.pdf?v=2385421629de#page=3">Workpaper 01 ↗</a>
-                      <a href="assets/cpp-genai-audit.pdf?v=2385421629de#page=10">Finding 01 ↗</a>
-                      <a href="assets/cpp-genai-audit.pdf?v=2385421629de#page=13">Management letter ↗</a>
-                      <a href="assets/cpp-genai-audit.pdf?v=2385421629de" download>Download full PDF ↓</a>
+                      <a href="assets/cpp-genai-audit.pdf?v=cad3f11417f0#page=3">Workpaper 01 ↗</a>
+                      <a href="assets/cpp-genai-audit.pdf?v=cad3f11417f0#page=10">Finding 01 ↗</a>
+                      <a href="assets/cpp-genai-audit.pdf?v=cad3f11417f0#page=13">Management letter ↗</a>
+                      <a href="assets/cpp-genai-audit.pdf?v=cad3f11417f0" download>Download full PDF ↓</a>
                     </div>
                   </div>
                 </details>
                 <details>
                   <summary><span><small>GBA 6270</small> Managing Software Defined Networks</span></summary>
                   <p class="course-question">What did the automation actually verify?</p>
-                  <p>In this course I learned how a controller can manage network behavior through code. Select a project to see what I built and what I could verify.</p>
+                  <p>I was curious about using code to control where traffic goes. In the labs I also got to practice checking what happened on the receiving end, even when the controller said everything worked.</p>
                   <div class="course-projects">
                     <details id="sdn-webex">
                       <summary><span><small>GitHub · Jenkins and Webex</small>From a commit to a build notification</span></summary>
@@ -461,7 +473,7 @@
                     </details>
                     <details id="sdn-checks">
                       <summary><span><small>GitHub · Python and GitHub Actions</small>Two green builds. Did the scans pass?</span></summary>
-                      <p>GitHub marked both runs as successful. I went back to the workflow to see what that actually told me.</p>
+                      <p>Both builds came back green. I went back to the workflow to see whether a failed scan would’ve changed that.</p>
                       <div class="demo build-check">
                         <div class="caption">Which failed check would stop my build?</div>
                         <div class="choices" role="group" aria-label="Inspect how each check affects the build">
@@ -471,10 +483,10 @@
                         </div>
                         <output>Choose a step to check the workflow.</output>
                       </div>
-                      <p>My second commit changed the pinned package versions. I’d need the scan output to say which findings changed.</p>
+                      <p>The second commit changed the package versions. I’d need the scan output to say which findings changed. I used Safety for these two builds. I’ve since switched the dependency check to <a href="https://github.com/seaboose/security-ci-assignment/blob/master/.github/workflows/security-ci.yml">pip-audit</a>.</p>
                       <div class="project-links">
                         <a href="https://github.com/seaboose/security-ci-assignment">Open repository ↗</a>
-                        <a href="https://github.com/seaboose/security-ci-assignment/blob/master/.github/workflows/security-ci.yml">Read the workflow ↗</a>
+                        <a href="https://github.com/seaboose/security-ci-assignment/blob/34621158a03231c45ee1cb65d9a97df40a8bfa6f/.github/workflows/security-ci.yml">Workflow used in class ↗</a>
                         <a href="https://github.com/seaboose/security-ci-assignment/commit/34621158a03231c45ee1cb65d9a97df40a8bfa6f">Compare dependencies ↗</a>
                       </div>
                     </details>
@@ -512,22 +524,19 @@
                   <summary><h4 class="byline">Spring 2027 <span>· Planned</span></h4></summary>
                   <details>
                     <summary><span><small>GBA 5200</small> IT Administration</span></summary>
-                    <p class="course-question">Does temporary access really end when it expires?</p>
-                    <p>It sounds fairly straightforward to give someone just enough access to do their job. What happens when the person sitting next to them goes on vacation?</p>
-                    <p>I’d like to give a test account temporary access through a group in my lab. Once the membership expires, I’d check what I can still do in a session I’ve left open. That last part interests me as much as seeing my name disappear from the group.</p>
+                    <p class="course-question">Temporary access in my home lab</p>
+                    <p>I’d like to give a test account temporary access through a group. Once that membership expires, I’m curious what I could still do in a session I’d left open.</p>
                   </details>
                   <details>
                     <summary><span><small>GBA 6750</small> Web Application Security</span></summary>
                     <p class="course-question">Could a code example on a flashcard run by accident?</p>
                     <p>If I import a chapter about unsafe websites into StudyStep, I’d quite like the examples to remain examples.</p>
-                    <p>StudyStep is a desktop application built with web technologies. I want to follow a passage from the moment I import it to the point where it appears on a flashcard. What happens to the formatting when a local model rewrites part of it?</p>
-                    <p>I’d also like to revisit which requests my local services accept and how much access each part of the application actually needs.</p>
+                    <p>StudyStep uses web technologies. I want to follow a passage from the moment I import it to the point where it appears on a flashcard, including any changes a local model makes along the way.</p>
                   </details>
                   <details>
                     <summary><span><small>GBA 6760</small> Managing the Cloud Infrastructure</span></summary>
-                    <p class="course-question">Could I rebuild my home lab from a file?</p>
-                    <p>This one is largely out of personal curiosity. I’d love to recreate a small part of my home lab in the cloud using infrastructure as code.</p>
-                    <p>How much of my network could I describe in a configuration file before I ran into something I’d set up by hand and promptly forgotten about? I suppose I’d find out the second time I tried to build it.</p>
+                    <p class="course-question">Rebuilding my lab in the cloud</p>
+                    <p>This one’s mostly out of personal curiosity. I’d like to rebuild part of my home lab from a configuration file and see which settings I’ve forgotten I changed by hand.</p>
                   </details>
                 </details>
               </li>
@@ -537,20 +546,19 @@
                   <details>
                     <summary><span><small>GBA 6740</small> Privacy and Security Risk Management</span></summary>
                     <p class="course-question">How much gameplay do I really need to keep?</p>
-                    <p>In one of my Surge recordings, two position records were enough to check the distance that triggered a flag. I’d like to see how much of the rest of the session I could leave out and still give someone a fair opportunity to question my conclusion.</p>
+                    <p>In Surge, I needed two positions to check a movement alert. I’d like to see how much of the recording I could leave out and still give someone a fair chance to question my conclusion.</p>
                     <p>I suspect the person reviewing the flag and the person who got flagged might have quite different opinions on what’s worth keeping.</p>
                   </details>
                   <details>
                     <summary><span><small>GBA 6790</small> Network Security</span></summary>
-                    <p class="course-question">Would an ordinary day on my network set off an alarm?</p>
-                    <p>I’d like to borrow an idea from my movement tests in Surge. Once I have a rule for unusual traffic in my lab, I could try it against a recording from a different day and go back through each flag myself.</p>
-                    <p>Which perfectly ordinary things do I do so infrequently that they might look suspicious? Restoring an entire backup comes to mind.</p>
+                    <p class="course-question">False alarms on my own network</p>
+                    <p>I’d like to write a rule for unusual traffic, then try it on a different day’s recording. Restoring a backup is perfectly normal for me. I just don’t do it very often.</p>
                   </details>
                   <details>
                     <summary><span><small>GBA 6810</small> Digital Forensics</span></summary>
-                    <p class="course-question">Could someone else reconstruct what I saw?</p>
-                    <p>This takes me back to the forensic work I enjoyed at community college. This time I’d have some software of my own to scrutinize.</p>
-                    <p>If I handed someone a Surge report and the original recording, could they account for the time between an event occurring in the game and the recorder receiving it? I’d be curious to see where their timeline differed from mine.</p>
+                    <p class="course-question">Reconstructing a timeline</p>
+                    <p>I enjoyed the forensic work I did at community college. This time I’d have some software of my own to scrutinize.</p>
+                    <p>I’d give somebody the original recording and my report. When an event happens and when the recorder hears about it can be two different times. I’m curious how closely our timelines would match.</p>
                   </details>
                 </details>
               </li>
@@ -560,8 +568,8 @@
                   <details>
                     <summary><span><small>GBA 6780</small> Information Systems Security</span></summary>
                     <p class="course-question">What if I lose the machine that made the backup?</p>
-                    <p>I keep coming back to that sentence I recovered. I still had a working host and access to the snapshot.</p>
-                    <p>I’d like to start with an empty virtual machine and work out which parts of my recovery plan quietly assume I still have access to the original system. It would be a rather inconvenient time to discover where I’d saved the instructions.</p>
+                    <p>When I recovered that sentence in my home lab, I still had a working host and access to the snapshot.</p>
+                    <p>Next I’d like to start with an empty virtual machine. It would be a rather inconvenient time to discover where I’d saved the instructions.</p>
                   </details>
                   <details>
                     <summary><span><small>GBA 6950</small> Comprehensive Project</span></summary>
@@ -580,8 +588,8 @@
           <article aria-labelledby="undergrad" hidden>
             <h3 id="undergrad" tabindex="-1">B.S. in Business Administration</h3>
             <p class="byline">Cal Poly Pomona · August 2023 · Overall GPA 3.31</p>
-            <p>I chose the Computer Information Systems option and minored in Cyber Security. I liked figuring out how a system worked. Group projects made me explain what a security decision would cost the people running it.</p>
-            <p>Take an order system that goes down just before its nightly backup. How many orders would staff have to recreate? How long would the business have to wait before it could take another one? I learned to put a separate cost on each answer.</p>
+            <p>I knew I wanted to work in tech. The Computer Information Systems option gave me room to figure out where. I also completed a Cyber Security minor.</p>
+            <p>In group projects, I had to explain why a security measure was worth paying for to someone who wouldn’t be setting it up. We had to put a cost on leaving things alone, too.</p>
             <h4>Coursework</h4>
             <div class="journal">
               <details open>
@@ -668,7 +676,6 @@
           <button class="return"><span aria-hidden="true">←</span> Investigations</button>
           <article aria-labelledby="research" hidden>
             <h3 id="research" tabindex="-1">Personal research</h3>
-            <p class="byline">Choose an experiment to inspect the evidence.</p>
             <nav class="evidence-list" aria-label="Experiments">
               <a href="#walking" data-entry draggable="false">
                 <small>Surge · Movement analysis</small>
@@ -692,7 +699,6 @@
           </article>
           <article aria-labelledby="demonstrations" hidden>
             <h3 id="demonstrations" tabindex="-1">Knowledge demonstrations</h3>
-            <p class="byline">Choose a walkthrough or inspect the source.</p>
             <nav class="evidence-list" aria-label="Published work">
               <a href="insight.html#step-1" draggable="false">
                 <small>Program analysis · Interactive walkthrough</small>
@@ -711,14 +717,14 @@
           <article aria-labelledby="walking" class="comparison" hidden>
             <h3 id="walking" tabindex="-1">A flagged step</h3>
             <p class="byline">Surge v0.4.5 · Movement analysis · SG-01</p>
-            <p>I wanted to see how much I could learn about a player's movement from a single alert. Surge flagged a step in an automated trial of <em>Survive</em>, my Unreal Engine game.</p>
+            <p>I know what I changed for this scripted trial. If you only had the two positions that triggered the alert, how much could you tell about the player?</p>
             <p>At 20.006 seconds, the character had moved farther than the walking rule allowed. Records 689 and 692 show positions 33.334 milliseconds apart.</p>
             <div class="distance">
               <p>Recorded <strong>20.000 cm</strong></p><i></i>
               <p>Allowed <strong>16.167 cm</strong></p><i></i>
             </div>
             <div class="demo">
-              <p>Which sentence could you defend using those two positions?</p>
+              <p>Which sentence would you sign your name to in an incident report?</p>
               <div class="choices" role="group" aria-label="What does the measurement support?">
                 <button aria-pressed="false" data-result="I can check that. The distance between the two positions was about 3.83 cm over the limit.">The step exceeded the limit</button>
                 <button aria-pressed="false" data-rethink data-result="I set up this trial with a speed change. The two positions alone can’t tell you who was playing or what they intended.">The player intended to cheat</button>
@@ -730,7 +736,7 @@
                 <summary>What I could verify</summary>
                 <p>Both records showed walking. The gap fell inside the rule’s 15–150 millisecond window, so I could apply the walking allowance to this interval.</p>
                 <p>Codex helped me write a check that reads the exported coordinates and recalculates the straight-line distance. I still couldn’t draw you the exact path my character took between those positions.</p>
-                <p>I’d be comfortable defending that measurement in an incident report. I’d have a much harder time defending a conclusion about the person playing on that evidence alone.</p>
+                <p>I’d put the measurement in my report. I’d need a lot more to make a claim about the player.</p>
                 <a href="investigation/evidence/v0.4.5/demonstration-report.html#E1">Check the two records at E1 ↗</a>
               </details>
               <details>
@@ -740,7 +746,7 @@
             </div>
             <div class="project-links">
               <a href="investigation/#recorded-tour">Watch the replay ↗</a>
-              <a href="mailto:sebastianmarquez.official@gmail.com?subject=Surge%20SG-01%20%7C%20v0.4.5">Question SG-01 by email ↗</a>
+              <a href="mailto:sebastianmarquez.official@gmail.com?subject=Surge%20SG-01%20%7C%20v0.4.5">Ask me about this step ↗</a>
             </div>
           </article>
         </div>
@@ -773,19 +779,19 @@
             <h3 id="resume" tabindex="-1">Resume</h3>
             <p class="byline">Sebastian Marquez · Information Security · Cal Poly Pomona</p>
             <div class="project-links">
-              <a href="assets/sebastian-marquez-resume.pdf?v=2385421629de" download>PDF ↓</a>
-              <a href="assets/sebastian-marquez-resume.docx?v=2385421629de" download>Word ↓</a>
+              <a href="assets/sebastian-marquez-resume.pdf?v=cad3f11417f0" download>PDF ↓</a>
+              <a href="assets/sebastian-marquez-resume.docx?v=cad3f11417f0" download>Word ↓</a>
               <a href="resume.html">Print version ↗</a>
             </div>
-            <p>Choose a line to see the work behind it.</p>
+            <p>Pick an entry to see the work behind it.</p>
             <nav class="resume-work" aria-label="Evidence for my resume">
               <h4>Selected projects</h4>
               <a href="#walking"><strong>Surge</strong><small>Detection engineering</small>
-                <span>I traced a movement alert to two positions recorded 33 milliseconds apart.</span></a>
+                <span>Tested movement rules against recorded gameplay and checked why individual steps were flagged.</span></a>
               <a href="#insight"><strong>Insight</strong><small>Reverse engineering</small>
-                <span>I tested a model’s reading of a game timer. It got the exact deadline right and both sides of it wrong.</span></a>
+                <span>Compared a model’s reading of a compiled timer with the results of nine timing tests.</span></a>
               <a href="#studystep"><strong>StudyStep</strong><small>Learning tools</small>
-                <span>I built a study app that lets me check an AI-generated question against the passage it came from.</span></a>
+                <span>Built a study app that links practice questions to the passages they came from.</span></a>
               <h4>Experience</h4>
               <a href="#operations" data-entry><strong>On-site security</strong><small>2019–2021</small>
                 <span>I recorded incidents and separated what I witnessed from what others reported.</span></a>
@@ -806,9 +812,9 @@
             <h3 id="operations" tabindex="-1">On-site security</h3>
             <p class="byline">Security operations · June 2019 – July 2021</p>
             <p>I responded to safety incidents, documented witness accounts and passed my findings to staff handling follow-up investigations. In each report I had to separate what I’d seen firsthand from what someone had told me.</p>
-            <h4>From incident reports to detection</h4>
-            <p>The person reviewing my report often wasn’t there. I kept that reader in mind when I built Surge. A reviewer can follow a finding back to the exact event in the replay, even when several events share a timestamp.</p>
-            <p>A step that exceeds a limit is something I can measure. Why the player took it is a separate question.</p>
+            <h4>How do I get someone who wasn’t there to see what I saw?</h4>
+            <p>I used to ask myself that when I was writing incident reports. It came up again when I started working on detections. If I send you a report from Surge, you can follow a finding back to the exact event I was looking at.</p>
+            <p>I can show you how far someone moved. I can’t tell you why they did it from two positions alone.</p>
             <div class="project-links">
               <a href="#walking">Review a sample finding →</a>
               <a href="resume.html">View resume ↗</a>
@@ -861,7 +867,7 @@
               </details>
               <details>
                 <summary>Active Directory · What can the help desk change?</summary>
-                <p>I grouped test accounts into organizational units and delegated password resets for one group. The part I care about is the boundary. The same help desk account should be able to reset a password in its unit and be refused outside it.</p>
+                <p>I delegated password resets for one organizational unit. The same help desk account should be able to reset a password in that unit and be refused outside it.</p>
               </details>
               <details>
                 <summary>Group Policy · Did the workstation get the setting?</summary>
@@ -888,7 +894,7 @@
           </article>
           <article aria-labelledby="skills" hidden>
             <h3 id="skills" tabindex="-1">Skills</h3>
-            <p class="byline">Choose a tool to see where I used it and how I checked my work.</p>
+            <p class="byline">Where I’ve used each tool and what I can do with it.</p>
             <div class="skill-groups" role="group" aria-label="Filter skills by type of work">
               <button aria-pressed="true" aria-controls="tools-0">Build<span>5</span></button>
               <button aria-pressed="false" aria-controls="tools-1">Networks<span>6</span></button>
@@ -899,15 +905,15 @@
             <div id="tools-0" class="journal skill-list" role="group" aria-label="Build">
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#unrealengine"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#unrealengine"/></svg>
                   <span><b>Unreal Engine</b><small>Gameplay telemetry</small></span>
                 </summary>
-                <p>I built <em>Survive</em> in Unreal Engine. Changing how fast my character could walk gave me a way to compare my inputs with the movement Surge recorded.</p>
+                <p>Changing my character’s walking speed in Unreal gave me a way to check whether Surge flagged the movement I expected it to.</p>
                 <a class="skill-evidence" href="#surge">Inspect a step in Surge →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#cplusplus"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#cplusplus"/></svg>
                   <span><b>C++</b><small>Windows memory checks</small></span>
                 </summary>
                 <p>I built a collector for Surge that checks parts of a loaded Windows library against known hashes. When my test made one of two ranges unreadable, the report needed to preserve that gap.</p>
@@ -915,15 +921,15 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#ghidra"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#ghidra"/></svg>
                   <span><b>Ghidra</b><small>Reverse engineering</small></span>
                 </summary>
-                <p>I compare the decompiler’s interpretation with the instructions in the file. To tell which instructions ran, I’d need a trace.</p>
+                <p>Ghidra gives me a starting point. I compare its reconstruction with the instructions in the file. I’d need a trace to tell which ones actually ran.</p>
                 <a class="skill-evidence" href="#insight">Follow the dash timer →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#python"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#python"/></svg>
                   <span><b>Python</b><small>Replay and verification</small></span>
                 </summary>
                 <p>I use Python to check an alert against the original recording. Codex helped me write a test that repeats the distance calculation. I also used Python to parse XML, JSON and YAML in my networking labs.</p>
@@ -931,41 +937,41 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#visualstudiocode"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#visualstudiocode"/></svg>
                   <span><b>VS Code</b><small>Python development</small></span>
                 </summary>
-                <p>I worked through functions and classes in the DEVASC virtual machine. Keeping the editor and terminal together made it easy to change one input and rerun the example.</p>
+                <p>In the DEVASC lab I changed the inputs to my Python functions and reran them in the VS Code terminal.</p>
                 <a class="skill-evidence" href="#sdn-devnet">See the development lab →</a>
               </details>
             </div>
             <div id="tools-1" class="journal skill-list" role="group" aria-label="Networks" hidden>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#cisco"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#cisco"/></svg>
                   <span><b>Cisco DevNet</b><small>Developer labs</small></span>
                 </summary>
-                <p>I explored the Cisco developer resources and used the DEVASC environment for Python labs. I practiced pulling the same kind of information out of files with different structures.</p>
+                <p>In Cisco’s DEVASC environment I practiced pulling the same device information from XML, JSON and YAML with Python.</p>
                 <a class="skill-evidence" href="#sdn-devnet">Explore my DevNet work →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#flask"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#flask"/></svg>
                   <span><b>Flask</b><small>Local API service</small></span>
                 </summary>
-                <p>I ran a local service that exposed the same math operations through different interfaces. That gave me a fixed result to check when the message format changed.</p>
+                <p>My Flask service did the same math for REST, SOAP and RPC requests. That let me focus on how the message changed when the answer stayed the same.</p>
                 <a class="skill-evidence" href="#sdn-apis">Compare the API exercises →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#curl"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#curl"/></svg>
                   <span><b>curl</b><small>API requests</small></span>
                 </summary>
-                <p>I sent requests to the lab service with curl and compared the response formats. It helped to see the raw reply before writing code to read it.</p>
+                <p>Before writing code to interpret the response, I used curl to see exactly what the service sent back.</p>
                 <a class="skill-evidence" href="#sdn-apis">Review the API lab →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#gnubash"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#gnubash"/></svg>
                   <span><b>Linux shell</b><small>Log analysis</small></span>
                 </summary>
                 <p>I used grep to find relevant lines and awk and sed to extract fields. I checked the counts with sort, uniq and wc before writing a short report.</p>
@@ -973,99 +979,99 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#ansible"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#ansible"/></svg>
                   <span><b>Ansible</b><small>Host automation</small></span>
                 </summary>
-                <p>I used playbooks to collect host facts and create a dated backup. I checked the resulting files on the managed machine.</p>
+                <p>My playbooks collected host information and made a dated archive. I checked the files on the target machine after the playbook finished.</p>
                 <a class="skill-evidence" href="#sdn-ansible">Open the playbook notes →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#jinja"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#jinja"/></svg>
                   <span><b>Jinja2</b><small>Dashboard templates</small></span>
                 </summary>
-                <p>I used a template to turn Ansible facts into a dashboard. I could check whether a value on the page came from the right host.</p>
+                <p>The dashboard drew its values from Ansible. I used a Jinja2 template to show which machine each value came from.</p>
                 <a class="skill-evidence" href="#sdn-ansible">Review the dashboard exercise →</a>
               </details>
             </div>
             <div id="tools-2" class="journal skill-list" role="group" aria-label="Delivery" hidden>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#git"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#git"/></svg>
                   <span><b>Git</b><small>Version control</small></span>
                 </summary>
-                <p>I use the diff to check exactly what changed between two runs. In my security assignment the second commit only updated dependency versions.</p>
+                <p>A diff between the two builds in my security assignment showed that only the package versions had changed.</p>
                 <a class="skill-evidence" href="#sdn-checks">Compare the dependency update →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#github"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#github"/></svg>
                   <span><b>GitHub</b><small>Source and history</small></span>
                 </summary>
-                <p>I kept a Python calculator and its tests together on GitHub. A reviewer can open the commit that introduced squaring and see the test I added for it.</p>
+                <p>The commit that added squaring to my calculator also includes my test for it. You can read them side by side.</p>
                 <a class="skill-evidence" href="#sdn-webex">Find the code and test →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#githubactions"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#githubactions"/></svg>
                   <span><b>GitHub Actions</b><small>Continuous integration</small></span>
                 </summary>
-                <p>I wired tests and security scans into a Python workflow. A successful run could still contain a failed scan.</p>
+                <p>In my first security workflow a failed test stopped the job. A failed scan could still leave it green.</p>
                 <a class="skill-evidence" href="#sdn-checks">Try the build checks →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#jenkins"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#jenkins"/></svg>
                   <span><b>Jenkins</b><small>Build pipelines</small></span>
                 </summary>
-                <p>I configured Jenkins to check out the calculator and run its unit tests. I wanted a failure to reach the team just as a successful build would.</p>
+                <p>Jenkins checked out my calculator, compiled it and ran the Python tests. Compiling alone wouldn’t catch a wrong answer.</p>
                 <a class="skill-evidence" href="#sdn-webex">See the pipeline →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#webex"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#webex"/></svg>
                   <span><b>Webex</b><small>Build notifications</small></span>
                 </summary>
-                <p>I configured the pipeline to post the build result to Webex. The notification step runs even after a failed test.</p>
+                <p>I put the Webex notification in the part of the pipeline that runs even when a test fails. That’s the message I’d most want to see.</p>
                 <a class="skill-evidence" href="#sdn-webex">See when the notification runs →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#docker"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#docker"/></svg>
                   <span><b>Docker and Docker Hub</b><small>Container packaging</small></span>
                 </summary>
-                <p>I packaged a weather app, pushed the image to a private Docker Hub repository and ran the copy I pulled back down.</p>
+                <p>For my weather app, the test was whether I could pull the image back down from my private Docker Hub repository and still get a forecast.</p>
                 <a class="skill-evidence" href="#sdn-docker">Read the container lab →</a>
               </details>
             </div>
             <div id="tools-3" class="journal skill-list" role="group" aria-label="Testing" hidden>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#pytest"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#pytest"/></svg>
                   <span><b>pytest</b><small>Python tests</small></span>
                 </summary>
-                <p>My workflow runs pytest before the security scans. I can follow a failed assertion back to the expected behavior in the test.</p>
+                <p>One test checks that a username comes back in lowercase. The other checks that a name made up of whitespace is rejected.</p>
                 <a class="skill-evidence" href="#sdn-checks">Check the test stage →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#safety"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#safety"/></svg>
                   <span><b>Safety</b><small>Dependency scanning</small></span>
                 </summary>
-                <p>I used Safety to check the Python packages listed in the requirements file. I’d need to read its output to know whether a dependency update resolved a finding.</p>
+                <p>Safety checked the Python packages in my original assignment. I’ve since replaced its deprecated <code>check</code> command with pip-audit.</p>
                 <a class="skill-evidence" href="#sdn-checks">Inspect the dependency check →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#bandit"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#bandit"/></svg>
                   <span><b>Bandit</b><small>Static analysis</small></span>
                 </summary>
-                <p>I used Bandit to scan the Python source. The step could report a problem without blocking the build, so I checked how its result affected the job.</p>
+                <p>Bandit checked the Python source. In this assignment its findings were advisory, so I had to open the scan results to see what it found.</p>
                 <a class="skill-evidence" href="#sdn-checks">Inspect the source check →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#trivy"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#trivy"/></svg>
                   <span><b>Trivy</b><small>Container scanning</small></span>
                 </summary>
                 <p>Our group added Trivy to a Docker workflow. I helped explain how an image scan could affect the release decision and what the notification should tell the team.</p>
@@ -1075,15 +1081,15 @@
             <div id="tools-4" class="journal skill-list" role="group" aria-label="Home lab" hidden>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#virtualbox"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#virtualbox"/></svg>
                   <span><b>VirtualBox</b><small>Virtual networks</small></span>
                 </summary>
-                <p>I connected four guests to a host-only network. I kept my recovery clone disconnected so I could test a restore without putting a duplicate machine identity on the domain.</p>
+                <p>Four machines share a host-only network. My recovery clone stays disconnected because it has the same identity as the original Windows client.</p>
                 <a class="skill-evidence" href="#lab">Explore the topology →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#windows11"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#windows11"/></svg>
                   <span><b>Windows</b><small>Domain administration</small></span>
                 </summary>
                 <p>I practiced delegating password resets in Active Directory and checking Group Policy on a client. I also moved DHCP to the domain controller.</p>
@@ -1091,15 +1097,15 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#ubuntu"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#ubuntu"/></svg>
                   <span><b>Ubuntu</b><small>Linux administration</small></span>
                 </summary>
-                <p>I configured the firewall and set up key-based SSH access. One Ubuntu machine runs Ansible and the other receives its checks.</p>
+                <p>One Ubuntu machine runs Ansible. The other is its target. I set up the firewall and key-based SSH access between them.</p>
                 <a class="skill-evidence" href="#lab">Find the two Ubuntu machines →</a>
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#wireshark"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#wireshark"/></svg>
                   <span><b>Wireshark</b><small>Traffic analysis</small></span>
                 </summary>
                 <p>After checking which services I could reach in my lab, I opened Wireshark to see the traffic behind those results.</p>
@@ -1107,17 +1113,16 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=2385421629de#nmap"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=cad3f11417f0#nmap"/></svg>
                   <span><b>Nmap</b><small>Network access checks</small></span>
                 </summary>
-                <p>I used Nmap in my home lab to check whether the services I could reach matched the access I’d intended to allow.</p>
+                <p>In my lab I used Nmap to compare which services I could reach with the ones I meant to allow.</p>
                 <a class="skill-evidence" href="#lab">Review the firewall exercise →</a>
               </details>
             </div>
             <details class="notes">
               <summary>How do I know I can do it on my own?</summary>
               <p>I change one detail and try the task again without my earlier solution. I’ll happily look up syntax. If I need a walkthrough or a model to decide what to try next, I’m still learning that part.</p>
-              <p>The part I find most useful is explaining how I checked the result, especially when it disagrees with what I expected.</p>
             </details>
             <h4>Where I practice</h4>
             <nav class="project-links" aria-label="Practice profiles">
@@ -1131,8 +1136,9 @@
           <article aria-labelledby="harness" hidden>
             <h3 id="harness" tabindex="-1">Agentic Harness</h3>
             <p class="byline">My stack</p>
-            <p>My hardware is a little dated, so memory limits the size of the models I can run locally and how much context they get. I give my local reviewer one change at a time.</p>
-            <p>Before I hand a task to OpenCode, I decide what result would prove the change wrong. Select a role to follow the handoff.</p>
+            <p>My hardware is a little dated. The more memory a model takes up, the less room I have for the work I want it to review. I’m starting with one change at a time.</p>
+            <p>I’ve set up OpenCode to pass a task from a planner to a worker and then to a local reviewer. I’ve checked the configuration. I still need to run a task through the whole thing.</p>
+            <p>In a separate test, I gave Qwen3 8B the compiled timer from my game without the source. Across four scored attempts it got the same 3 of 9 cases right. Every correct answer fell exactly on a deadline. <a href="#insight">Try the timer →</a></p>
             <div class="demo stack-flow">
               <div class="caption">OpenCode <span>Configured workflow</span></div>
               <div class="choices" role="group" aria-label="Follow a task through the OpenCode hierarchy">
@@ -1143,7 +1149,7 @@
               </div>
               <output></output>
             </div>
-            <p>I allow up to two rounds of corrections before stopping to look at the problem myself. I’ve checked the configuration. A live test of the full sequence is still pending.</p>
+            <p>After two rounds of corrections I want the agents to stop so I can take a look myself. A missing review leaves the task open.</p>
             <div class="journal stack-tools">
               <details>
                 <summary>Planning and voice input</summary>
@@ -1151,18 +1157,17 @@
               </details>
               <details>
                 <summary>Independent checks · Codex and Gemini</summary>
-                <p>I use Codex for routine checks on my projects. With a second model, I’m interested in what it notices before it sees the first answer. I can request a separate Gemini review and compare the evidence myself.</p>
-                <p>These are separate requests. A missing local review stays pending.</p>
+                <p>I let Codex handle routine tests and draft changes I already understand. When I’m learning something new, I write the first version by hand and ask a model what I’ve missed.</p>
+                <p>I can ask Gemini to look at the same work before it sees the first answer. I’m curious what it spots on its own.</p>
               </details>
               <details>
                 <summary>Checks I’ve run · pytest and GitHub Actions</summary>
-                <p>In my <a href="https://github.com/seaboose/security-ci-assignment/blob/master/.github/workflows/security-ci.yml">Python workflow</a>, tests could fail the build while security scans could report findings and let it pass. That distinction matters when I ask an agent whether a change is safe to keep. I want to see the check it ran and what would have made that check fail.</p>
+                <p>In my <a href="https://github.com/seaboose/security-ci-assignment/blob/master/.github/workflows/security-ci.yml">Python workflow</a>, tests can stop the build while the security scans are advisory. When an agent tells me everything passed, I want to know which checks it actually ran.</p>
               </details>
               <details>
-                <summary>Independent models · A blind comparison</summary>
-                <p>I gave Qwen3 8B the compiled timer from my game without the source. Across four scored attempts it got the same 3 of 9 cases right. Every correct answer fell exactly on a deadline. <a href="#insight">Try the timer →</a></p>
+                <summary>Which model should I try next?</summary>
                 <p>Next I’d compare <a href="https://huggingface.co/microsoft/Phi-4-mini-instruct">Phi-4 Mini</a> and <a href="https://huggingface.co/google/gemma-3-4b-it">Gemma 3 4B</a> one at a time. Each would get the same example in a fresh session, without access to the other model’s reasoning or my tools.</p>
-                <p>For the offensive perspective, I’d ask what rule each model can recover from my own compiled example. For the defensive review, I’d check each prediction against the running program. The plain build is my baseline. If a model already misreads it, I can’t credit obfuscation or virtualization for the mistake.</p>
+                <p>If a model already misreads the plain build, how much can I really blame on obfuscation?</p>
               </details>
               <details>
                 <summary>Next experiment · Measuring the cost of a run</summary>
@@ -1170,12 +1175,12 @@
                 <p>I’d record the build hash and model version with each result. A timeout would stay separate from a wrong answer. That way I can tell when the hardware limited a run and when the model misread the rule.</p>
               </details>
               <details>
-                <summary>API experiments · Claude and Gemini</summary>
+                <summary>Planned comparison · Claude and Gemini</summary>
                 <p>I want to give the <a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">Claude Messages API</a> and the <a href="https://ai.google.dev/gemini-api/docs/function-calling">Gemini API</a> the same small, synthetic recording. I’d ask each model to return the event it flagged and explain which rule it thinks applied.</p>
                 <p>My test would check the event against the recording first. Then I’d swap the explanations between the models and see if either changed its answer without new evidence.</p>
               </details>
               <details>
-                <summary>Tracing and evaluation · LangSmith</summary>
+                <summary>Planned tracing · LangSmith</summary>
                 <p>I’d use <a href="https://docs.langchain.com/langsmith/observability">LangSmith</a> to trace a test request through each model and tool call, then compare runs against known answers. I want to know exactly where a bad assumption first entered the conversation.</p>
                 <p>These are proposed integrations. This page sends no prompts to a model or tracing service.</p>
               </details>
@@ -1195,7 +1200,7 @@
         <header>
           <p class="byline">Seaboose</p>
           <h2 id="about-heading" tabindex="-1">Sebastian<br>Marquez<span>.</span></h2>
-          <p><em>Information Security Graduate Student at Cal Poly Pomona</em></p>
+          <p><em>Security engineer in the making</em></p>
           <a class="resume" href="resume.html">View resume ↗</a>
         </header>
         <div class="intro">
@@ -1208,8 +1213,8 @@
         <article>
           <h3>Growing up</h3>
           <p>I got my start in tech translating setup guides from English to Spanish for my parents. I’d usually end up tinkering with whatever we were trying to set up. That made me the designated tech support for the household.</p>
-          <p>My brother was the person I most wanted to beat and the first person I’d go looking for when I wanted to play. For someone so concerned with winning, I couldn’t tell you who won any of those football games with my brother and cousins in Mexico. I could tell you exactly who I’d like to play another one with.</p>
-          <p>My brother and I also took a liking to a Nintendo 64 originally intended for my father.</p>
+          <p>My brother and I could turn just about anything into a competition. I played football for local clubs growing up, but some of my favorite games were with him and our cousins in Mexico.</p>
+          <p>At home, the two of us took over a Nintendo 64 originally intended for my father.</p>
           <p>By the time I was playing <em>Call of Duty 4</em> and <em>Halo 3</em> competitively, I was learning about NAT types and trying to shave a few milliseconds off the delay between me pressing a button and the game responding. Getting knocked offline during a match certainly added to my interest in networking.</p>
           <p>Then I discovered <em>League of Legends</em>.</p>
           <p>I wanted to see just how bare-bones I could make a laptop to squeeze a few more frames out of it.</p>
@@ -1231,28 +1236,27 @@
           <p>I’m also fascinated by how confidently a model can be wrong. Occasionally at my own expense.</p>
         </article>
         <article>
-          <h3>Putting it into practice</h3>
-          <p>I’ve been on the receiving end of enough connection issues to wonder what one of my bad games might look like to the person reviewing a report. How much could they tell from the recording alone?</p>
-          <p>I started working on Surge to study the records a game keeps as you play. I ended up building my own game in Unreal Engine so I could compare what Surge flagged with what I knew I’d done.</p>
-          <p>I got so caught up in reading telemetry from live gaming sessions that I overlooked how my software handled executables. During a test in a virtual machine, I watched Surge run a known malicious file. The session ended almost immediately.</p>
-          <p>I had measured the bytes I got back and missed a side effect. <a href="#surge">I wrote down the follow-up check I still need to run.</a></p>
-          <p>I’d spent all that time questioning what a player could get away with in my game. I should’ve been asking what a file could get away with in my software.</p>
+          <h3>Why detection engineering?</h3>
+          <p>When I started reading about anti-cheat, I recognized the part of working security I’d enjoyed most. This time I was one of the people hoping to have a good evening with my brother.</p>
+          <p>I wanted to learn how to write a detection rule. Having played competitively, I was just as curious about what might get me flagged on a good day.</p>
+          <p>I started <a href="#surge">Surge</a> to work with gameplay telemetry. Building a small game in Unreal Engine gave me a way to change exactly how fast I could walk and see where my rule drew the line.</p>
+          <p>I got so caught up in reading telemetry from live sessions that I overlooked what happened when I gave Surge an executable. During a test in my virtual machine, I asked it to read a known malicious file. It ran it. The session ended almost immediately.</p>
+          <p>I felt a little silly. I’d checked that I got the right bytes back. <a href="#surge">My test would’ve passed either way.</a></p>
         </article>
         <article>
           <h3>Where I’m headed</h3>
           <p>I studied Computer Information Systems at Cal Poly Pomona and earned my B.S. in Business Administration in 2023. I minored in Cyber Security. I’ve since returned to pursue my master’s in Information Security.</p>
           <p>I wanted more hands-on experience with what I’d been studying on my own. I also missed hearing how someone else would go about solving the same problem.</p>
-          <p>These days I’m drawn to detection engineering and reverse engineering. I’d love to find out where I can take the two together.</p>
-          <p>It’s funny to think about how much time I spent as a teenager trying to squeeze a few more frames out of a video game, considering how much enjoyment I now get out of investigating 33 milliseconds of recorded gameplay.</p>
+          <p>I want to keep working in detection engineering and reverse engineering. My favorite part is still going back through something I was sure I understood and figuring out what I missed.</p>
         </article>
         <nav class="bio-links" id="bio-links" aria-label="Resume and contact" tabindex="-1">
           <div class="files">
             <span>Resume</span>
-            <a href="assets/sebastian-marquez-resume.docx?v=2385421629de" download aria-label="Download resume (DOCX)">
+            <a href="assets/sebastian-marquez-resume.docx?v=cad3f11417f0" download aria-label="Download resume (DOCX)">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.65"><path d="M4 2h11l5 5v15H4zM15 2v6h5M7.5 10l2.2 8 2.3-6.5 2.3 6.5 2.2-8"/></svg>
               DOCX
             </a>
-            <a href="assets/sebastian-marquez-resume.pdf?v=2385421629de" download aria-label="Download resume (PDF)">
+            <a href="assets/sebastian-marquez-resume.pdf?v=cad3f11417f0" download aria-label="Download resume (PDF)">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.65"><path d="M4 2h11l5 5v15H4zM15 2v6h5"/><path stroke-width="1.25" d="M11 7c-2 0 1 9 5 9 3 0 0-4-7 0-4 2-2 5 0 2 2-3 5-11 2-11Z"/></svg>
               PDF
             </a>
@@ -1295,11 +1299,11 @@
     <div id="help">
       <button id="info" aria-label="How to explore and settings" aria-controls="instructions" aria-expanded="false"><i>i</i></button>
       <div id="instructions" role="region" aria-label="Explore and settings" hidden>
-        <strong>How to explore</strong>
-        <p>I’m Sebastian. I build tools to study what happens in games and how the code behind them works.</p>
-        <p class="still-help">Choose a section below or use the arrow keys. Click the eye at the center for my story. Esc takes you back.</p>
-        <p class="motion-help">Circle the eye or swipe to preview a section. Click or tap the glowing title to open it. Inside, pause at an edge to see the next title. Your page stays put until you choose it.</p>
-        <p class="motion-help">Click the eye at the center for my story. Arrow keys preview a section. Enter opens it. Esc takes you back.</p>
+        <strong>Hi, I’m Sebastian.</strong>
+        <p>I’m a security engineer in the making. I love gaming, so when I wanted hands-on practice with detection engineering, I started with anti-cheat.</p>
+        <p class="still-help">Choose a section below or select the eye for my story. Esc closes this menu. With motion paused, the arrow keys open sections directly.</p>
+        <p class="motion-help">Circle the eye or swipe to preview. Select a glowing title to enter. Hover near an edge to peek at another section.</p>
+        <p class="motion-help">Select the eye for my story. Esc closes this menu. Arrow keys preview a section and Enter opens it.</p>
         <nav id="destinations" aria-label="Choose a section"></nav>
         <div class="shortcuts">
           <a href="#about">Biography</a>
@@ -1319,6 +1323,6 @@
       </div>
     </div>
   </footer>
-  <script defer src="connection.js?v=2385421629de"></script>
+  <script defer src="connection.js?v=cad3f11417f0"></script>
 </body>
 </html>

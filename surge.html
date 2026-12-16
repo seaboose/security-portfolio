@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self'"><meta name="referrer" content="no-referrer">
-  <meta name="portfolio-release" content="2385421629de">
+  <meta name="portfolio-release" content="cad3f11417f0">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Surge | Sebastian Marquez</title>
-  <meta name="description" content="I changed the walking speed in my Unreal game, then used Surge to retrace one flagged step. These recordings show what I could prove from two positions and what I still needed to check.">
+  <meta name="description" content="I use gameplay recordings to study detection engineering. Follow a Surge alert back to two positions and check why my movement rule flagged a step.">
   <link rel="canonical" href="https://seaboose.me/surge.html">
-  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=2385421629de">
-  <link rel="stylesheet" href="guides.css?v=2385421629de">
-  <script defer src="guides.js?v=2385421629de"></script>
+  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=cad3f11417f0">
+  <link rel="stylesheet" href="guides.css?v=cad3f11417f0">
+  <script defer src="guides.js?v=cad3f11417f0"></script>
 </head>
 <body>
   <header>
@@ -19,8 +19,8 @@
   <main>
     <div class="intro">
       <small>Surge · Recorded in v0.4.4 · Reviewed in v0.4.5</small>
-      <h1>A walk through one movement alert</h1>
-      <p>I changed the walking speed in my Unreal game, then used Surge to retrace one flagged step. These recordings show what I could prove from two positions and what I still needed to check.</p>
+      <h1>One step past the limit</h1>
+      <p>I wanted to learn how to write a detection rule and see where it fell short. I’ve spent enough time gaming to be curious about what my own movement would look like to someone reviewing an alert. That’s where I started with Surge.</p>
       <div class="links">
         <a href="https://github.com/seaboose/Surge">v0.4.6 candidate source ↗</a>
         <a href="https://github.com/seaboose/Surge/releases/tag/v0.4.5">Public release v0.4.5 ↗</a>
@@ -36,71 +36,71 @@
     </nav>
     <section class="step" id="step-1">
       <div>
-        <small>01 / 05 · Play</small>
-        <h2>Start with a known change</h2>
-        <p>I used seed 1337 for a controlled 60-second round in Survive. Watch the player move across the arena. Would you notice a single step that went a few centimeters too far?</p>
-        <a href="#step-2">Next · Check what arrived →</a>
+        <small>01 / 05 · Play · Survive · 60 seconds · Seed 1337</small>
+        <h2>Watch the player</h2>
+        <p>I changed the walking speed for this scripted round. Watching the replay, can you spot a step that went a few centimeters too far?</p>
+        <a href="#step-2">Next · Check the recording →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-1.png?v=2385421629de" aria-label="Surge round setup with Controlled speed violation selected and seed 1337" src="assets/guides/surge-1.mp4?v=2385421629de"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-1.png?v=2385421629de">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-1.png?v=cad3f11417f0" aria-label="Surge round setup with Controlled speed violation selected and seed 1337" src="assets/guides/surge-1.mp4?v=cad3f11417f0"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-1.png?v=cad3f11417f0">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-2">
       <div>
         <small>02 / 05 · Record</small>
-        <h2>Check what arrived</h2>
-        <p>The recorder received movement events from the game. Before I trusted any flags, I checked whether the timestamps progressed and where the recording had gaps.</p>
+        <h2>Check the recording</h2>
+        <p>Surge got 2,078 records in that minute. Before looking at the alerts, I checked whether the timestamps moved forward and how far apart the readings were. Too long a gap and I’d be guessing what happened in between.</p>
         <a href="#step-3">Next · Find the flagged step →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-2.png?v=2385421629de" aria-label="Surge's Recording view with game time and recording diagnostics" src="assets/guides/surge-2.mp4?v=2385421629de"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-2.png?v=2385421629de">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-2.png?v=cad3f11417f0" aria-label="Surge's Recording view with game time and recording diagnostics" src="assets/guides/surge-2.mp4?v=cad3f11417f0"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-2.png?v=cad3f11417f0">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-3">
       <div>
         <small>03 / 05 · Review</small>
         <h2>Find the flagged step</h2>
-        <p>At 20.006 seconds, the replay points to records 689 and 692. The player covered 20 cm in 33.334 ms. My rule allowed 16.167 cm.</p>
-        <a href="#step-4">Next · Explain the difference →</a>
+        <p>At 20.006 seconds, Surge points me to records 689 and 692. The two positions are 20 cm apart. In the 33.334 ms between them, my walking rule allowed 16.167 cm.</p>
+        <a href="#step-4">Next · Write up the alert →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-3.png?v=2385421629de" aria-label="Surge replay at 20.006 seconds with the observed distance, allowance, and source record range" src="assets/guides/surge-3.mp4?v=2385421629de"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-3.png?v=2385421629de">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-3.png?v=cad3f11417f0" aria-label="Surge replay at 20.006 seconds with the observed distance, allowance, and source record range" src="assets/guides/surge-3.mp4?v=cad3f11417f0"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-3.png?v=cad3f11417f0">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-4">
       <div>
         <small>04 / 05 · Explain</small>
-        <h2>Explain the difference</h2>
-        <p>I saved that interval as evidence item E1. In the report I separated the measurement from what I knew about setting up the trial. Movement alone couldn’t tell me who was playing.</p>
+        <h2>Write up the alert</h2>
+        <p>I knew why the step was too long because I’d set up the trial. If you handed me those same two records from someone else’s session, I could show you the extra 3.83 cm. I couldn’t tell you what the player intended.</p>
         <a href="#step-5">Next · Follow the citation →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-4.png?v=2385421629de" aria-label="Surge's investigation editor with analyst narrative and attached source evidence" src="assets/guides/surge-4.mp4?v=2385421629de"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-4.png?v=2385421629de">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-4.png?v=cad3f11417f0" aria-label="Surge's investigation editor with analyst narrative and attached source evidence" src="assets/guides/surge-4.mp4?v=cad3f11417f0"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-4.png?v=cad3f11417f0">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-5">
       <div>
         <small>05 / 05 · Export</small>
         <h2>Follow the citation</h2>
-        <p>I exported the investigation and followed the E1 citation back to the original records. Try it yourself. Subtract the two timestamps, then check the difference in position.</p>
+        <p>I saved those records as E1. Open E1 in the report and try the calculation yourself. How far apart are the two positions, and how much time passed between them?</p>
         <a href="investigation/evidence/v0.4.5/demonstration-report.html#E1">Inspect the exported interval</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-5.png?v=2385421629de" aria-label="Surge's report export interface showing report readiness and investigation export" src="assets/guides/surge-5.mp4?v=2385421629de"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-5.png?v=2385421629de">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-5.png?v=cad3f11417f0" aria-label="Surge's report export interface showing report readiness and investigation export" src="assets/guides/surge-5.mp4?v=cad3f11417f0"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-5.png?v=cad3f11417f0">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="note" id="systems-evidence">
       <small>Independent check · Windows</small>
       <h2>What if I can’t read the whole sample?</h2>
-      <p>My C++ collector checks a small region of a DLL in its own process. Both ranges matched in the first test. When I made one range unreadable, I expected the other range to keep its result. The unreadable one came back as <strong>Unknown</strong>.</p>
+      <p>I tried a similar question with a Windows library. My C++ collector checked two ranges of bytes in a DLL loaded in its own process. Both matched the reference in the first test. When I made one range unreadable, that range came back as <strong>Unknown</strong>. I could still check the other one.</p>
       <div class="links"><a href="https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/demos/native/expected.json">Compare the recorded verdicts</a><a href="https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/native/code_range_collector.cpp#L215-L242">Read the C++ check</a></div>
       <h3>When can I dash again?</h3>
-      <p>Survive checks whether the clock is still short of the deadline. At equality that check lets me through. The rest of the game can still stop the dash, for example if I’m already dashing.</p>
+      <p>Surge could show me when a dash happened. I wanted to follow the decision back into the code. In Survive, the timer lets me dash the moment I reach the deadline. Other checks can still stop me if I’m already mid-dash.</p>
       <div class="links"><a href="https://github.com/seaboose/security-portfolio/tree/main/cases/survive-cooldown">See the isolated C++ example</a><a href="insight.html#paper-01-cooldown">Check the compiled timer in Insight</a></div>
     </section>
   </main>
@@ -108,6 +108,6 @@
     <a href="index.html#surge">Back to my Surge notes</a>
     <a href="index.html#investigations">Investigations</a>
   </footer>
-  <script defer src="connection.js?v=2385421629de"></script>
+  <script defer src="connection.js?v=cad3f11417f0"></script>
 </body>
 </html>
