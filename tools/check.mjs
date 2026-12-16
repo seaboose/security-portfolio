@@ -53,8 +53,16 @@ for (const page of pages) {
 // A saved scroll position and its screenshot belong to one site version.
 const {release} = JSON.parse(read('asset-release.json'));
 assert.match(release, /^[a-f0-9]{12}$/);
+const icon = readFileSync(resolve(root, 'iris.png'));
+assert.equal(icon.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'Expected a PNG favicon');
+assert.deepEqual([icon.readUInt32BE(16), icon.readUInt32BE(20)], [64, 64], 'Unexpected favicon size');
 for (const page of pages) {
-  assert(read(page).includes(`name="portfolio-release" content="${release}"`), page + ' version');
+  const html = read(page);
+  assert(html.includes(`name="portfolio-release" content="${release}"`), page + ' version');
+  const icons = [...html.matchAll(/<link\b[^>]*\brel="icon"[^>]*>/g)];
+  assert.equal(icons.length, 1, page + ' must have one favicon');
+  const base = page.includes('/') ? '../' : '';
+  assert(icons[0][0].includes(`href="${base}iris.png?v=${release}"`), page + ' stale favicon');
 }
 for (const file of [...pages,'investigation/chapters.js']) {
   const source = read(file);
@@ -140,8 +148,8 @@ for (const course of done) assert(resume.includes(course.title),'Missing complet
 const readme = read('README.md');
 assert.equal(read('CNAME').trim(), 'seaboose.me');
 assert(home.includes('rel="canonical" href="https://seaboose.me/"'));
-assert(home.includes('name="description"') && home.includes('rel="icon"'));
-for (const asset of ['style.css', 'travel.css', 'work.css', 'icon.svg', 'headline.js', 'eye.js', 'sound.js', 'panorama.js', 'navigation.js', 'reading.js']) {
+assert(home.includes('name="description"'));
+for (const asset of ['style.css', 'travel.css', 'work.css', 'headline.js', 'eye.js', 'sound.js', 'panorama.js', 'navigation.js', 'reading.js']) {
   assert(home.includes('"' + asset + '?v=' + release + '"'), 'Missing or stale home asset ' + asset);
 }
 const ids = [...home.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
