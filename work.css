@@ -283,6 +283,116 @@ body[data-resume-link]:not(.paused) article > h3::after {
 }
 
 /* The entire row opens a document. Each socket is the endpoint of a fiber. */
+/* Recorded score decisions. Both the markers and the cutoff use a 320 ms scale. */
+#trial, #trial-grid {
+  container-type: inline-size;
+  margin-block: 1.25em;
+  padding-block: 1em;
+  border-block: 1px solid var(--divider);
+  font-size: clamp(15px,1.14vw,18px);
+  color: var(--copy);
+}
+.trial-controls {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr auto;
+  gap: .65em;
+  font-size: .93em;
+}
+.trial-controls label { min-width: 0 }
+.trial-controls select, .trial-step, .trial-pick button {
+  font: 500 1em Oxanium, sans-serif;
+  color: var(--ink);
+  border: 1px solid #53666e;
+  border-radius: 5px;
+  background: #0b1115;
+  width: 100%;
+  min-height: 44px;
+}
+.trial-controls select, .trial-step { display: flex; margin-top: 4px; align-items: center }
+.trial-controls select { padding: 0 .4em; cursor: pointer; font-size: max(16px,1em) }
+.trial-controls select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.trial-step { justify-content: space-between; font-variant-numeric: tabular-nums }
+.trial-step span { min-width: 3.5em; text-align: center }
+.trial-step button { width: 42px; height: 42px; font: 24px Arial; color: var(--accent) }
+.trial-step button:disabled { opacity: .38; cursor: default }
+.trial-clock {
+  margin: 1.1em 0 1.3em;
+  font: 14px/1.4 Consolas, monospace;
+  background: linear-gradient(90deg, transparent, #70eaff09 var(--deadline), #ffc98a0c var(--deadline), transparent);
+}
+.trial-axis { position: relative; color: var(--muted); font-size: 13px; padding-bottom: 5px }
+.trial-axis b { position: absolute; right: calc(100% - var(--deadline)); color: #ffd297; font-weight: 400 }
+#trial-events {
+  position: relative;
+  border-top: 1px solid var(--divider);
+  background: repeating-linear-gradient(90deg,#a5b4be22 0 1px, transparent 1px 12.5%);
+}
+#trial-events::before {
+  content: ""; position: absolute; left: var(--deadline); inset-block: 0;
+  border-left: 1px dashed #ecb26d94;
+}
+#trial-events > div {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  padding: 14px 0 7px;
+  border-bottom: 2px solid #22333d;
+}
+#trial-events span { color: var(--ink); z-index: 1; background: #060b0e; white-space: nowrap }
+#trial-events > div::after {
+  position: absolute;
+  content: "";
+  bottom: -3px;
+  left: -2.5px;
+  width: calc(var(--at) + 5px);
+  height: 5px;
+  background: radial-gradient(circle at calc(100% - 2.5px) 50%, #d7fbff 0 2.3px, transparent 2.6px),
+    linear-gradient(90deg,#246278,var(--accent)) left center / 100% 2px no-repeat;
+  transform-origin: left;
+}
+body:not(.paused) #trial-events > div::after { animation: trial-time var(--elapsed) linear }
+@keyframes trial-time { from { transform: scaleX(0) } }
+.trial-question { color: var(--ink); font-weight: 550; font-size: 1.12em }
+.trial-pick { display: flex; gap: .55em; margin-top: .65em }
+.trial-pick button { color: var(--accent-soft); padding: 3px }
+.trial-pick button:last-child { background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: .24em }
+.trial-pick button:is(:hover,[aria-pressed="true"]) { background: #71ecff17; color: var(--accent); border-color: currentColor }
+#trial-answer:not(:empty) { display: block; margin: 1em 0 0; color: var(--accent-soft); line-height: 1.55 }
+.trial-key { display: flex; gap: 1em; margin-bottom: .55em; font-size: .95em }
+.trial-key span:first-child { color: var(--accent) }
+#trial-cases button {
+  display: grid;
+  grid-template-columns: minmax(11em,1fr) 10fr 5fr 5fr 3.3em;
+  width: 100%;
+  min-height: 46px;
+  text-align: left;
+  align-items: center;
+  gap: .8em;
+  padding: .5em .4em;
+}
+#trial-cases button:is(:hover,[aria-pressed="true"]) { background: #71ecff11; color: var(--accent-soft) }
+#trial-cases span { display: flex; justify-content: space-around; gap: 2px }
+#trial-cases i { flex: 1; border: 1px solid var(--muted); border-radius: 50%; aspect-ratio: 1; max-width: .64em }
+#trial-cases .awarded { background: var(--accent); border-color: var(--accent) }
+#trial-cases b { font: 14px Consolas, monospace; text-align: right }
+#trial-cases strong { font-weight: 500 }
+@container (max-width: 510px) {
+  .trial-controls { grid-template-columns: 1fr 1fr }
+  .trial-controls label:first-child { grid-column: 1/-1 }
+  #trial-cases button { grid-template-columns: 10fr 5fr 5fr; gap: .35em .85em; margin-top: 2px }
+  #trial-cases strong { grid-column: 1 / 3 }
+  #trial-cases b { grid-area: 1 / 3 }
+  #trial-cases span { grid-row: 2 }
+  #trial-cases span:first-child { grid-column: 1 }
+}
+@container (max-width: 340px) {
+  .trial-clock, .trial-axis { font-size: 12px }
+  .trial-controls { grid-template-columns: minmax(0,1fr) auto }
+  .trial-step button { width: 35px }
+  .trial-step span { min-width: 2.9em }
+  .trial-pick { font-size: 14px }
+  #trial-cases button { grid-template-columns: 10fr 5fr 5fr; gap: 6px; font-size: 14px }
+}
 .evidence-list a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

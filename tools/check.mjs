@@ -11,7 +11,7 @@ const projects = [
   ['Insight','v0.1.0-preview.1',7],
   ['StudyStep','v0.3.2',6]
 ].map(([name,version,count]) => ({id:name.toLowerCase(),source:'https://github.com/seaboose/'+name,version,count}));
-const pages = ['index.html','resume.html','investigation/index.html',...projects.map(p=>p.id+'.html')];
+const pages = ['index.html','resume.html','investigation/index.html','act.html','learn.html',...projects.map(p=>p.id+'.html')];
 
 function localLink(file, link, navigation = false) {
   const url = new URL(link, 'https://portfolio.invalid/' + file);
@@ -56,6 +56,12 @@ assert.match(release, /^[a-f0-9]{12}$/);
 const icon = readFileSync(resolve(root, 'iris.png'));
 assert.equal(icon.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'Expected a PNG favicon');
 assert.deepEqual([icon.readUInt32BE(16), icon.readUInt32BE(20)], [64, 64], 'Unexpected favicon size');
+const ico = readFileSync(resolve(root,'favicon.ico'));
+assert.equal(ico.readUInt16LE(2),1);
+assert.equal(ico.readUInt32LE(14),icon.length);
+assert.deepEqual(ico.subarray(ico.readUInt32LE(18)),icon);
+assert(read('assets/mark.svg').includes('data:image/png;base64,' + icon.toString('base64')));
+assert.equal(read('act.html'),read('learn.html'));
 for (const page of pages) {
   const html = read(page);
   assert(html.includes(`name="portfolio-release" content="${release}"`), page + ' version');
@@ -73,6 +79,46 @@ for (const file of [...pages,'investigation/chapters.js']) {
 }
 const home = read('index.html');
 const resume = read('resume.html');
+// Public measurement set from seaboose/Insight, ea1f4da. Check the artifact
+// and independently reconcile the point changes against the recorded clock.
+const trialsFile = 'assets/score-trials.json';
+const recording = read(trialsFile);
+assert.equal(createHash('sha256').update(recording).digest('hex'),
+  '6aa66bb896379b2592a27846963fad52555ed9ee1cb487f25b82b9dde56566cc');
+assert(home.includes('href="' + trialsFile + '?v=' + release + '"'));
+assert(home.includes('href="#timing" data-entry') && resume.includes('href="index.html#timing"'));
+const {sessions} = JSON.parse(recording);
+const conditions = {match:1, late:1, clean:0, collision:0, error:-1};
+let delayed = 0, awarded = 0;
+for (const [name, count] of Object.entries({baseline:10, normal:5, busy:5})) {
+  const rows = sessions[name];
+  assert.equal(rows.length, count * 5);
+  for (const [test, code] of Object.entries(conditions)) {
+    const selected = rows.filter(r => r.scenario === test);
+    assert.deepEqual(selected.map(r => r.repetition), Array.from({length: count}, (_,i) => i+1));
+    for (const r of selected) {
+      const inTime = name === 'baseline' ? r.decision_frame < r.due_frame : r.decision_ms < 250;
+      assert.equal(r.scan_code,code);
+      assert.equal(r.score_before,0);
+      assert.equal(r.score_after, Number(!(code === 1 && inTime)));
+      checkClock(r, name);
+      if (test === 'late') {
+        assert(r.scan_end_ms < r.award_ms && r.award_ms < r.decision_ms);
+        delayed++;
+      }
+      awarded += r.score_after;
+    }
+  }
+}
+function checkClock(r,name) {
+  assert(0 <= r.scan_end_ms && r.scan_end_ms <= r.decision_ms && Math.max(r.award_ms,r.decision_ms) <= 320);
+  if (name === 'baseline') {
+    assert.equal(r.due_frame - r.arrival_frame,15);
+    assert.equal(r.due_frame,r.award_frame);
+  } else assert(r.first_seen_ms <= r.scan_end_ms && r.award_ms >= 250);
+}
+assert.equal(delayed,20);
+assert.equal(awarded,80);
 const introduction = home.split('<div id="instructions"')[1].split('<nav')[0];
 assert.match(introduction, /security engineer in the making.*gaming.*detection engineering/i);
 for (const source of [home, read('insight.html')]) {
@@ -158,7 +204,7 @@ const readme = read('README.md');
 assert.equal(read('CNAME').trim(), 'seaboose.me');
 assert(home.includes('rel="canonical" href="https://seaboose.me/"'));
 assert(home.includes('name="description"'));
-for (const asset of ['style.css', 'travel.css', 'work.css', 'headline.js', 'eye.js', 'sound.js', 'panorama.js', 'navigation.js', 'reading.js']) {
+for (const asset of ['style.css', 'travel.css', 'work.css', 'headline.js', 'eye.js', 'sound.js', 'panorama.js', 'navigation.js', 'reading.js', 'timing.js']) {
   assert(home.includes('"' + asset + '?v=' + release + '"'), 'Missing or stale home asset ' + asset);
 }
 const ids = [...home.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);

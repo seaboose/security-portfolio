@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self' 'sha256-xH2V5dOvAvfkwTwJj3Ieym2mIIyBb9HKBnwnMqfVV90='"><meta name="referrer" content="no-referrer">
-  <meta name="portfolio-release" content="cad3f11417f0">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self' 'sha256-mXV2cVLyHjDRzkxd83jpLvddfw63UXfI3zuOj9Hii4Q='"><meta name="referrer" content="no-referrer">
+  <meta name="portfolio-release" content="f53fd53ab714">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <title>Sebastian Marquez · Information security resume</title>
   <meta name="description" content="Sebastian Marquez, Information Security master’s student at Cal Poly Pomona focused on detection engineering and reverse engineering.">
-  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=cad3f11417f0">
+  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=f53fd53ab714">
   <link rel="preload" href="fonts/Oxanium.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
@@ -98,7 +98,8 @@
       .field { margin: 2pt 0 5pt; font-size: 11pt }
       .contacts { justify-content: center; gap: 2pt 9pt; font-size: 9pt }
       a { text-decoration: none }
-      .contacts a { color: var(--accent) }
+      .contacts a, article p a { color: var(--accent) }
+      .contacts a:first-child { flex-basis: 100% }
       .summary { margin-top: 8pt; text-align: left; font-size: inherit; max-width: none }
       section { display: block; border: 0; padding: 0 }
       h2 {
@@ -121,8 +122,8 @@
 <body>
   <nav aria-label="Resume navigation">
     <a href="index.html#resume"><span aria-hidden="true">← </span>Interactive resume</a>
-    <a href="assets/sebastian-marquez-resume.pdf?v=cad3f11417f0" download aria-label="PDF resume download">PDF <span aria-hidden="true">↓</span></a>
-    <a href="assets/sebastian-marquez-resume.docx?v=cad3f11417f0" download aria-label="Word resume download">Word <span aria-hidden="true">↓</span></a>
+    <a href="assets/sebastian-marquez-resume.pdf?v=f53fd53ab714" download aria-label="PDF resume download">PDF <span aria-hidden="true">↓</span></a>
+    <a href="assets/sebastian-marquez-resume.docx?v=f53fd53ab714" download aria-label="Word resume download">Word <span aria-hidden="true">↓</span></a>
   </nav>
   <main>
     <header>
@@ -138,7 +139,7 @@
         <a href="https://profile.hackthebox.com/profile/01a1c939-ff1c-70f8-b4e8-145156724437">Hack The Box</a>
         <a href="https://crackmes.one/user/seaboose">Crackmes.one</a>
       </div>
-      <p class="summary">Information Security master’s student at Cal Poly Pomona focused on detection engineering and reverse engineering. I use gameplay recordings to test my rules and trace alerts back to player movement.</p>
+      <p class="summary">Information Security master’s student at Cal Poly Pomona focused on detection engineering and reverse engineering. I use my own gameplay to study when an anti-cheat rule might flag a fair player.</p>
     </header>
     <section>
       <h2>Education</h2>
@@ -169,15 +170,16 @@
       <div>
         <article>
           <h3><a href="index.html#surge">Surge</a> · Windows security telemetry</h3>
-          <p>Built a C++ collector to verify DLL code against approved hashes and log coverage gaps. Linked gameplay alerts to the original movement records in a Python replay tool.</p>
+          <p>Built a C++ collector to check DLL code against known hashes and record gaps in coverage. Traced gameplay alerts to the original movement records in Python.</p>
+          <p>Ran <a href="index.html#timing">100 controlled trials</a> in an early game build using the same files. The game withheld all 20 points when it received the match in time. Delayed matches and a harmless look-alike cost no points in 20 trials each.</p>
         </article>
         <article>
-          <h3><a href="index.html#insight">Insight</a> · Reverse engineering</h3>
-          <p>Traced Windows x64 instructions from Ghidra pseudocode to file bytes. Compared a timer across two builds and matched a DLL sample from Surge to its file.</p>
+          <h3><a href="index.html#insight">Insight</a> · AI-assisted reverse engineering</h3>
+          <p>Tested Qwen3 8B on plain and encoded x64 builds of a C++ timer. It reversed the comparison on both and scored 3/9 before and after feedback. Only tests at the exact deadline passed.</p>
         </article>
         <article>
           <h3><a href="index.html#studystep">StudyStep</a> · Study app</h3>
-          <p>Built a desktop app that generates practice questions from reading material. Users can check each answer against the source and revisit changed passages.</p>
+          <p>Built a desktop app that links AI-generated practice questions to the original passages in my notes.</p>
         </article>
       </div>
     </section>
@@ -214,6 +216,6 @@
       </dl>
     </section>
   </main>
-  <script defer src="connection.js?v=cad3f11417f0"></script>
+  <script defer src="connection.js?v=f53fd53ab714"></script>
 </body>
 </html>

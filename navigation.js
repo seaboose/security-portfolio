@@ -336,6 +336,10 @@ function setDetail(entry, top) {
     }
   }
   article.hidden = chapters.hidden = false;
+  if (heading.id === 'timing') {
+    if (typeof loadScoreTrials === 'function') loadScoreTrials(article);
+    else article.querySelector('#trial-status').textContent = 'The interactive timeline is unavailable. The findings and original data are below.';
+  }
   article.scrollTop = top ?? 0;
 }
 

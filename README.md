@@ -9,6 +9,10 @@ I’m a master’s student in Information Security at Cal Poly Pomona. I wanted 
 
 ## A few things you can try in your browser
 
+### [Who gets the point?](https://seaboose.me/#timing)
+
+I delayed a correct file match to see what would happen to a player’s score. Pick one of 100 recorded trials from an earlier game build and make a prediction. The [measurements and checker](https://github.com/seaboose/Insight/tree/ea1f4da0d7a050cbf192cd4b6c41c1512f59308d/cases/surge-detection) are available for anyone who wants to check the results.
+
 ### [Surge](https://seaboose.me/surge.html)
 
 Find the step that went 3.83 cm too far in the [recorded trial](https://seaboose.me/investigation/#recorded-tour). You can [check my math](https://seaboose.me/investigation/evidence/v0.4.5/demonstration-report.html#E1) using the two positions Surge recorded.
