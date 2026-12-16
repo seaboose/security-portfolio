@@ -226,10 +226,8 @@ localLink('lens.js', 'assets/vendor/three-eye.js');
 localLink('eye.js', 'assets/stroma.jpg');
 localLink('eye.js', 'assets/stroma-small.jpg');
 assert(read('lens.js').includes("three-eye.js?v=" + release + "'"), 'Stale lens dependency');
-for (const page of pages) {
-  assert(read(page).includes('connection.js?v=' + release),page+' missing HTTP notice');
-}
 assert(readme.includes('https://seaboose.me/'));
+assert(readme.includes('https://seaboose.me/#timing'));
 for (const project of projects) {
   const {source,id,version,count}=project;
   const article = home.split('<h3 id="' + id + '"')[1]?.split('</article>')[0];

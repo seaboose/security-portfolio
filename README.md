@@ -4,9 +4,6 @@ I’m a master’s student in Information Security at Cal Poly Pomona. I wanted 
 
 [Portfolio](https://seaboose.me/) · [Software](https://seaboose.me/#software) · [Investigations](https://seaboose.me/#investigations) · [Academics](https://seaboose.me/#academics) · [Experience](https://seaboose.me/#experience) · [Resume](https://seaboose.me/resume.html)
 
-> [!NOTE]
-> **HTTPS update pending.** Please use [https://seaboose.me/](https://seaboose.me/). I’ve contacted GitHub Support about certificate coverage for the www address. Until that’s resolved, a browser may show a warning there. If you see one, use the link above instead of bypassing it.
-
 ## A few things you can try in your browser
 
 ### [Who gets the point?](https://seaboose.me/#timing)

@@ -692,7 +692,6 @@ replay.addEventListener('click', () => {
 });
 
 function interrupt(event) {
-  if (event.target.closest?.('#http-notice')) return;
   if (body.classList.contains('arriving')) {
     // A deliberate keyboard action can go straight to its destination.
     if (event.type !== 'keydown') return;
@@ -946,7 +945,6 @@ body.addEventListener('lostpointercapture', event => {
   if (event.target === body && drag?.active && drag.id === event.pointerId) release(false);
 });
 document.addEventListener('click', event => {
-  if (event.target.closest('#http-notice')) return;
   if (body.classList.contains('arriving')) {
     eye.finishIntro();
     waitForIdle(true);
