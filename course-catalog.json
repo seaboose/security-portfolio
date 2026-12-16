@@ -3,13 +3,13 @@
   "institution":"Cal Poly Pomona",
   "cohort":"Fall 2026 · Online",
   "expectedGraduation":"June 2028",
-  "updated":"2026-11-13",
+  "updated":"2026-12-14",
   "source":"https://www.cpp.edu/cba/sgsb/curriculum/msis-online-curriculum.shtml",
-  "standingSource":"Confirmed by Sebastian on November 2, 2026",
+  "standingSource":"Course completion confirmed by Sebastian",
   "terms":[
     {"id":"fall-2026","label":"Fall 2026","year":"YEAR 1","courses":[
-      {"code":"GBA 5100","title":"Fundamentals of IT Auditing","units":3,"status":"in-progress"},
-      {"code":"GBA 6270","title":"Managing Software Defined Networks","units":3,"status":"in-progress"}
+      {"code":"GBA 5100","title":"Fundamentals of IT Auditing","units":3,"status":"completed"},
+      {"code":"GBA 6270","title":"Managing Software Defined Networks","units":3,"status":"completed"}
     ]},
     {"id":"spring-2027","label":"Spring 2027","year":"YEAR 1","courses":[
       {"code":"GBA 5200","title":"IT Administration","units":3,"status":"planned"},

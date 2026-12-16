@@ -1,0 +1,89 @@
+@font-face {
+  font-family: Oxanium;
+  src: url("fonts/Oxanium.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  background: #010406;
+  color: #eef6fa;
+  --aqua: #7cecff;
+  --line: #24373f;
+  font: 17px/1.6 "Segoe UI", Arial, sans-serif;
+  scroll-padding-top: 5.25rem;
+}
+* { box-sizing: border-box }
+body { width: min(92%, 1220px); margin: auto; padding-bottom: 14vh }
+a { color: var(--aqua); text-underline-offset: .23em }
+a:hover { color: white }
+:focus-visible { outline: 2px solid var(--aqua); outline-offset: 3px }
+header, nav, .links { display: flex; gap: .5em 1.4em; align-items: center; flex-wrap: wrap }
+header { justify-content: space-between; padding-block: 1.25rem; border-bottom: 1px solid var(--line) }
+header a, nav a, .links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none }
+h1,h2,h3,header,nav { font-family: Oxanium, sans-serif; font-weight: 500 }
+.intro { padding-block: clamp(2rem,6vw,5rem) 2rem }
+h1,h2,h3 { line-height: 1.1; text-wrap: balance; margin: .4em 0 }
+h1 { font-size: clamp(2.65rem,7vw,5.8rem); letter-spacing: -.05em }
+h2 { font-size: clamp(1.65rem,3vw,2.5rem); letter-spacing: -.03em }
+h3 { font-size: 1.45rem }
+p,li { max-width: 66ch; color: #cbd6dc }
+li { padding-block: .22em }
+ul { padding-left: 1.2rem }
+li::marker { color: var(--aqua) }
+.intro p { font-size: clamp(1.08rem,2vw,1.28rem) }
+small { color: var(--aqua); font: .86rem/1.5 Consolas, monospace }
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: .4em 4px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  border-block: 1px solid var(--line);
+  background: #010406f7;
+  gap: .2em;
+}
+nav a { border-bottom: 2px solid transparent; padding: .15em .75em; white-space: nowrap; color: #cbd6dc }
+nav a[aria-current] { color: var(--aqua); border-color: currentColor }
+nav :focus-visible { outline-offset: -2px }
+.step {
+  padding-block: clamp(2.5rem,6vw,5rem);
+  display: grid;
+  grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr);
+  gap: 1.25rem 5vw;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.step:target small { text-decoration: underline; text-underline-offset: .5rem }
+figure { margin: 0; min-width: 0 }
+img,video { width: 100%; max-height: 65svh; object-fit: contain; display: block; border: 1px solid var(--line); border-radius: 5px; background: black }
+figcaption { margin-top: .75em; font-size: .91rem; color: #b5c5cb }
+details { border-top: 1px solid var(--line); margin-top: 1em }
+summary { padding-block: .8em; cursor: pointer; color: var(--aqua) }
+.note { max-width: 760px; padding: 3em 0 2em; margin-inline: auto }
+.note + .note, footer { border-top: 1px solid var(--line) }
+code { color: #c5f4ff; overflow-wrap: anywhere }
+th,td { padding: .6em; border-bottom: 1px solid var(--line); text-align: left }
+table { border-collapse: collapse; margin-block: 1.5em; max-width: 100%; width: 100% }
+footer { padding-block: 1.3em }
+@media (max-width: 780px) {
+  :root {font-size:16px}
+  .step { grid-template-columns: minmax(0,1fr) }
+  .intro { padding-top: 1em }
+  header, .links { gap: .3rem 1rem }
+  nav { font-size: .93rem }
+  header { font-size: .94rem; padding: .7em 0 }
+  th,td { padding:.55em .2em }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html { scroll-behavior: smooth }
+  .step:target figure { animation: focus .36s ease-out }
+  @keyframes focus { from { opacity:.6; translate: 0 8px } }
+}
+@media print {
+  header, nav, footer, .links { display:none }
+  :root { background:white; color:black }
+  p, small, li, a { color:black }
+  .step { break-inside:avoid }
+}

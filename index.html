@@ -1,281 +1,1324 @@
 <!doctype html>
-<html lang="en-US">
-<head><meta name="portfolio-release" content="3e9be6883129">
-
-
-
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <script>
-  if(location.pathname.endsWith('/index.html'))history.replaceState(history.state,'',location.pathname.slice(0,-10)+location.search+location.hash);
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&new URLSearchParams(location.search).get('view')!=='static')document.documentElement.classList.add('scene-loading');
-  </script>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self'; img-src 'self' data:"><meta name="referrer" content="no-referrer">
+  <meta name="portfolio-release" content="3a9fa5422954">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Seaboose — Sebastian Marquez</title>
+  <meta name="description" content="I’m Sebastian Marquez, an Information Security graduate student at Cal Poly Pomona. Explore my work in detection engineering and reverse engineering.">
   <link rel="canonical" href="https://seaboose.me/">
-  <meta name="theme-color" content="#101412">
-  <meta name="description" content="Sebastian “seaboose” Marquez — Information Security student exploring detection, evidence-led security workflows, binary analysis, and source-linked learning through Surge, Insight, and StudyStep.">
-  <title>Sebastian “seaboose” Marquez | Information Security</title>
-  <link rel="icon" href="assets/mark.svg?v=3e9be6883129" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="main.css?v=3e9be6883129"><link rel="stylesheet" href="journey.css?v=3e9be6883129"><link rel="stylesheet" href="packet.css?v=3e9be6883129"><script src="main.js?v=3e9be6883129" type="module"></script>
-<link rel="stylesheet" href="security-background.css?v=3e9be6883129"><link rel="stylesheet" href="profile.css?v=3e9be6883129"><script type="module" src="profile.js?v=3e9be6883129"></script>
-<link rel="stylesheet" href="industrial.css?v=3e9be6883129"><link rel="stylesheet" href="evidence.css?v=3e9be6883129">
-<script type="module" src="evidence.js?v=3e9be6883129"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Seaboose — Sebastian Marquez">
+  <meta property="og:description" content="I built an Unreal Engine game to study detection. Inspect a movement alert or follow a game rule down to the instructions the computer runs.">
+  <meta property="og:url" content="https://seaboose.me/">
+  <link rel="icon" type="image/svg+xml" href="icon.svg?v=3a9fa5422954">
+  <link rel="preload" href="fonts/Oxanium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=3a9fa5422954">
+  <link rel="stylesheet" href="work.css?v=3a9fa5422954">
+  <link rel="stylesheet" href="travel.css?v=3a9fa5422954">
+  <script defer src="headline.js?v=3a9fa5422954"></script>
+  <script defer src="eye.js?v=3a9fa5422954"></script>
+  <script defer src="sound.js?v=3a9fa5422954"></script>
+  <script defer src="panorama.js?v=3a9fa5422954"></script>
+  <script defer src="reading.js?v=3a9fa5422954"></script>
+  <script defer src="navigation.js?v=3a9fa5422954"></script>
 </head>
-<body class="security-environment">
-<a class="skip-link" href="#projects">Skip to projects</a>
-<header class="site-header">
-  <a class="brand" href="index.html" aria-label="Sebastian “seaboose” Marquez home"><span class="brand-mark" aria-hidden="true">S<span>/</span>M</span><span class="brand-name">SEBASTIAN <span class="brand-alias">“seaboose”</span> MARQUEZ<small>INFORMATION SECURITY</small></span></a>
-  <nav aria-label="Main navigation"><a href="#projects">PROJECTS <span data-project-total>03</span></a><a href="#about">ABOUT</a><a href="resume.html">RÉSUMÉ</a><a class="nav-contact" href="mailto:sebastianmarquez.official@gmail.com"><i></i> LET’S CONNECT <b>↗</b></a></nav>
-</header>
-<main>
-  <section class="evidence-lead" id="evidence" aria-labelledby="question">
-    <div class="lead-body">
-      <div class="case-intro">
-        <p class="case-kicker">Surge v0.4.5 <span>/</span> Controlled game trial</p>
-        <h1 id="question">Why flag<br>this <em>step?</em></h1>
-        <p class="lead-summary">I changed the speed for this test. In 33 milliseconds the character moved <strong>20.000 cm</strong>. The walking rule allowed <strong>16.167 cm</strong>. How can I tell whether the rule applied?</p>
-        <div class="lead-actions">
-          <a href="investigation/">Watch the investigation <span>↗</span></a>
-          <a href="https://seaboose.github.io/Surge/Example/report.html#E1">Open evidence E1 ↗</a>
-        </div>
-      </div>
-      <div class="instrument" role="group" aria-label="Inspect the measured interval">
-        <div class="instrument-top"><span>E1 / Walking distance</span><span>20.006 s</span></div>
-        <div class="plate-controls" hidden>
-          <button type="button" aria-pressed="true" aria-controls="distance">Distance</button>
-          <button type="button" aria-pressed="false" aria-controls="records">Records</button>
-          <button type="button" aria-pressed="false" aria-controls="rule">Rule</button>
-        </div>
-        <div class="measurement-plate">
-          <svg class="range-plot" id="distance" viewBox="0 0 540 340" role="img" aria-label="The recorded displacement extends 3.83 centimeters beyond the allowed radius. Diagram shows distance between endpoints.">
-            <defs>
-              <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse" x="10" y="1"><path d="M0 21V0H21" fill="none" stroke="#acbba1" stroke-opacity=".11"/></pattern>
-              <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V5" stroke="currentColor" stroke-width="2"/></pattern>
-              <radialGradient id="bloom"><stop stop-color="#e58951" stop-opacity=".45"/><stop offset="1" stop-color="#ff733c" stop-opacity="0"/></radialGradient>
-            </defs>
-            <path fill="url(#grid)" d="M0 0H540V340H0Z"/>
-            <g fill="none" stroke="#afc1a3" stroke-opacity=".23">
-              <circle cx="157" cy="169" r="75"/><circle cx="157" cy="169" r="150"/>
-              <circle cx="157" cy="169" r="225"/><circle cx="157" cy="169" r="300"/>
-              <path d="M0 169H540M157 0V340M0 12L314 326M0 326L314 12" stroke-dasharray="3 5"/>
-              <circle cx="157" cy="169" r="236" stroke-width="7" stroke-dasharray="1 6"/>
-              <circle cx="157" cy="169" r="242.505" stroke="#bfcdaf" fill="#bbd1ac" fill-opacity=".035" stroke-opacity=".85"/>
-            </g>
-            <path d="M353 26A242.5 242.5 0 0 1 353 312" fill="none" stroke="#dce8cf" stroke-width="2"/>
-            <path d="M157 169H399.505" stroke="#e3ead7" stroke-width="2"/>
-            <path d="M399.505 159H457V179H399.505Z" fill="url(#hatch)"/>
-            <path d="M399.505 142V195M399.505 169H457M457 151V187" stroke="currentColor" fill="none" stroke-width="2"/>
-            <g fill="#e4ebde">
-              <circle cx="157" cy="169" r="5"/><circle cx="157" cy="169" r="12" fill="none" stroke="#e4ebde"/>
-              <path d="M157 149V135M157 189V203M137 169H123" stroke="#e4ebde"/>
-              <path d="M327 80H352L388 97" fill="none" stroke="#acbda4"/>
-              <text x="160" y="84">16.167 cm allowed</text>
-              <text x="97" y="221">689</text>
-              <text x="470" y="174" fill="currentColor">692</text>
-              <path d="M457 191V239H348" stroke="currentColor" fill="none"/>
-              <text x="335" y="245" text-anchor="end" fill="currentColor" font-size="22">+3.83 cm</text>
-              <text x="335" y="269" text-anchor="end">over the limit</text>
-            </g>
-            <circle cx="457" cy="169" r="42" fill="url(#bloom)"/>
-            <circle cx="457" cy="169" r="6" fill="currentColor"/>
-          </svg>
-          <div class="plate-info" id="records" hidden>
-            <h2>Two walking samples</h2>
-            <table><thead><tr><th>Record</th><th>Time (s)</th><th>X (cm)</th><th>Y (cm)</th></tr></thead>
-              <tbody><tr><th>689</th><td>19.973</td><td>342.996</td><td>198.316</td></tr>
-              <tr><th>692</th><td>20.006</td><td>322.998</td><td>198.010</td></tr></tbody></table>
-            <p>Surge measures the straight line between these positions. The exact path is unknown. The gap uses unrounded values.</p>
-            <a href="investigation/evidence/v0.4.5/demonstration-report.html#E1">Check the unrounded values ↗</a>
-          </div>
-          <div class="plate-info" id="rule" hidden>
-            <h2>Was the check valid?</h2>
-            <p>Both samples show walking. About 33 ms elapsed, within the 15–150 ms window. No mobility event or new start interrupted the interval. Surge marks the interval eligible.</p>
-            <p class="equation">Limit = walking speed × time + position tolerance</p>
-            <a href="https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/telemetry/prepare_v2.py#L135-L143">Read the walking rule ↗</a>
-          </div>
-        </div>
-        <noscript><a href="https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/telemetry/prepare_v2.py#L135-L143">Read the walking rule ↗</a></noscript>
+<body data-view="home" class="arriving">
+  <div id="fallback" role="main">
+    <h1>Sebastian Marquez</h1>
+    <p>I’m Seaboose. I study Information Security at Cal Poly Pomona. I build tools to investigate unusual gameplay and study how computers execute the rules I write.</p>
+    <a href="surge.html">Surge and my movement experiments</a>
+    <a href="insight.html">Explore Insight</a>
+    <a href="studystep.html">How I use StudyStep</a>
+    <a href="resume.html">View resume</a>
+    <a href="https://github.com/seaboose">Visit my GitHub profile</a>
+  </div>
+  <div class="panorama" aria-hidden="true">
+    <canvas id="letters"></canvas>
+    <div class="camera">
+      <canvas id="rim" width="1600" height="1600"></canvas>
+      <canvas id="strands" width="1080" height="1080"></canvas>
+      <div class="gaze">
+        <canvas id="iris" width="1600" height="1600"></canvas>
+        <canvas id="code" width="1000" height="1000"></canvas>
       </div>
     </div>
-    <nav class="work-index" id="projects" aria-label="Project walkthroughs">
-      <a href="act.html?project=surge#step-1"><img src="assets/surge-icon.png" alt=""><span>Surge<small>Review recorded gameplay</small></span>↗</a>
-      <a href="act.html?project=insight#step-1"><img src="assets/insight-icon.png" alt=""><span>Insight<small>Inspect instructions and bytes</small></span>↗</a>
-      <a href="learn.html?project=studystep#step-1"><img src="assets/studystep-icon.svg" alt=""><span>StudyStep<small>Check answers against readings</small></span>↗</a>
+    <canvas id="passage" width="1" height="1"></canvas>
+  </div>
+  <main>
+    <h1 class="sr-only">Hello, I'm Sebastian Marquez. I go by Seaboose.</h1>
+    <nav aria-label="Explore my portfolio" id="directions">
+      <a id="enter" href="#about" aria-label="Enter the eye for my biography and resume"></a>
     </nav>
-    <div class="lead-foot"><span>Information security graduate student · Cal Poly Pomona</span><a href="#story">Explore the network simulation ↓</a></div>
-  </section>
-  <section class="story" id="story" aria-label="Illustrated story: AI-assisted misuse, observable activity, and defensive investigation">
-    <div class="story-stage">
-      <section class="static-story" id="static-projects" aria-label="Explore the portfolio">
-        <span class="eyebrow">SECURITY / EVIDENCE / HUMAN JUDGMENT</span>
-        <h2>Understand the activity.<br><em>Make the next decision.</em></h2>
-        <p data-identity-summary>Information Security graduate student building tools for investigation and source-backed learning.</p>
-        <div class="static-journey" aria-label="Illustrated security workflow"><span>01 / OBSERVE</span><i aria-hidden="true">→</i><span>02 / INVESTIGATE</span><i aria-hidden="true">→</i><span>03 / RESPOND</span></div>
-        <div class="static-projects">
-          <div class="static-branch"><a class="static-branch-title" href="act.html"><small>ACT</small><strong>Investigate with evidence. ↗</strong></a><div class="static-products" data-static-list="act"><a href="act.html?project=surge#step-1"><img src="assets/surge-icon.png?v=3e9be6883129" width="28" height="28" alt="">Surge <span>Investigation</span></a><a href="act.html?project=insight#step-1"><img src="assets/insight-icon.png?v=3e9be6883129" width="28" height="28" alt="">Insight <span>Binary analysis</span></a></div></div>
-          <div class="static-branch"><a class="static-branch-title" href="learn.html"><small>LEARN</small><strong>Learn with source context. ↗</strong></a><div class="static-products" data-static-list="learn"><a href="learn.html?project=studystep#step-1"><img src="assets/studystep-icon.svg?v=3e9be6883129" width="28" height="28" alt="">StudyStep <span>Learning</span></a></div></div>
+    <div id="reading">
+      <section id="software" data-side="west" aria-labelledby="software-heading" inert>
+        <div class="intro">
+          <h2 id="software-heading" tabindex="-1">Software<span>.</span></h2>
+          <p>Tools I made to learn</p>
         </div>
-        <div class="static-links"><a href="investigation/#recorded-tour">WATCH SURGE DEMO ↗</a><a href="#about">MEET THE PERSON BEHIND THE WORK ↓</a><a href="./#story">PLAY THE STORY ↗</a></div>
+        <nav class="chapter-index" aria-label="Software details">
+          <a href="#surge" draggable="false">
+            <strong>Surge</strong>
+            <span>Tests detection rules against gameplay telemetry and checks Windows memory for changes.</span>
+            <small>Detection engineering · C++ · Python</small>
+          </a>
+          <a href="#insight" draggable="false">
+            <strong>Insight</strong>
+            <span>Traces Surge findings to x64 instructions and file bytes. I extend it as I learn reverse engineering.</span>
+            <small>Binary analysis · Ghidra · Windows x64</small>
+          </a>
+          <a href="#studystep" draggable="false">
+            <strong>StudyStep</strong>
+            <span>Uses a local AI model to generate practice questions and compare its feedback with the source.</span>
+            <small>Local AI · Learning and recall</small>
+          </a>
+        </nav>
+        <div class="chapters" hidden>
+          <button class="return"><span aria-hidden="true">←</span> Software</button>
+          <article aria-labelledby="surge" hidden>
+            <h3 id="surge" tabindex="-1">Surge</h3>
+            <p class="byline">Gameplay telemetry and detection</p>
+            <p>Surge helps me investigate what happened in a game. It records movement for replay and checks for changes in parts of a Windows program’s memory. I built <em>Survive</em> in Unreal Engine to give myself a game where I could change the rules.</p>
+            <figure class="work-sample">
+              <div class="trial">
+                <div class="byline">Development note · Surge <span>Recorded in v0.4.4 · Replayed in v0.4.5</span></div>
+                <h4>Can I trust a run with zero alerts?</h4>
+                <p>I thought the normal run would be the boring one. Surge raised no alerts, but there were 53 stretches it couldn’t judge. Compare the two scripted runs. I changed the walking speed in the second one.</p>
+                <div class="demo">
+                  <div class="caption">Compare recordings <span>November 4, 2026</span></div>
+                  <div class="choices" role="group" aria-label="Choose a recorded movement trial">
+                    <button aria-pressed="true" data-left="0" data-right="53" data-result="For those 53 intervals I can’t say whether the player stayed within the limit. I’d leave them out of any count of safe steps.">Normal speed</button>
+                    <button aria-pressed="false" data-left="94" data-right="44" data-result="Surge flagged 94 intervals. Another 44 were gaps in coverage. Each alert takes me to the two positions behind it.">Speed changed</button>
+                  </div>
+                  <output class="comparison counts"><span>Flagged intervals<b></b></span><span>Unable to assess<b></b></span><span class="verdict"></span></output>
+                </div>
+              </div>
+              <a href="assets/work/surge-review.webp?v=3a9fa5422954">
+                <img src="assets/work/surge-review.webp?v=3a9fa5422954" width="1360" height="920" loading="lazy" decoding="async" fetchpriority="low" alt="Surge replay of the speed change. The session summary lists 94 intervals to review and 44 it could not assess.">
+                <span>Inspect the speed change · 94 flags, 44 gaps</span>
+              </a>
+              <figcaption>
+                <ul>
+                  <li>I went in to check <button class="inspect" data-box="34 56 9 13" data-note="The dashed line is one step. I moved 20 cm in 33.334 milliseconds. My rule allowed 16.167 cm.">one flagged step</button>. The <button class="inspect" data-box="77 26 20 6" data-note="The session summary separates 94 flags from 44 intervals the rule couldn’t assess. The normal-speed run is a separate recording.">44 gaps in the same replay</button> raised a bigger question.</li>
+                  <li>A gap could be as simple as two readings too far apart. I can’t count those steps as safe or say I missed a violation.</li>
+                </ul>
+                <a href="investigation/#recorded-tour">Compare the original recordings ↗</a>
+              </figcaption>
+            </figure>
+            <details class="exercise">
+              <summary>Check the flagged step yourself</summary>
+              <p>Choose a record to see its coordinates. I calculated the distance before rounding the numbers for display.</p>
+              <div class="demo" id="trace">
+                <div class="caption">One step <span>33.334 ms apart</span></div>
+                <svg viewBox="0 0 480 86" role="img" aria-label="The records are 20 centimeters apart. The second position exceeds the allowance by 3.83 centimeters.">
+                  <path d="M40 50H440" stroke="#415863" stroke-dasharray="3 5"/>
+                  <path d="M363 50H440" stroke="currentColor" stroke-width="2"/>
+                  <path d="M363 30V68" stroke="#a6b8be"/>
+                  <text x="195" y="24">16.167 cm allowed</text>
+                  <text x="402" y="24">+3.83 cm</text>
+                  <text x="40" y="79">689</text><text x="440" y="79">692</text>
+                  <circle cx="40" cy="50" r="6"/><circle cx="440" cy="50" r="6"/>
+                </svg>
+                <div class="choices" role="group" aria-label="Inspect a record">
+                  <button aria-pressed="true" data-result="X 342.99626 cm · Y 198.31569 cm"><span>First position</span>689 · 19.972670 s</button>
+                  <button aria-pressed="false" data-result="X 322.99821 cm · Y 198.00973 cm"><span>Second position</span>692 · 20.006004 s</button>
+                </div>
+                <output></output>
+              </div>
+              <p>Surge flagged the extra 3.83 cm. <a href="#walking">Decide what the evidence supports →</a></p>
+            </details>
+            <div class="journal">
+              <h4 class="byline"><span class="sr-only">Surge </span>Development log</h4>
+              <details class="experiment">
+                <summary>How did a diagonal step slip through?</summary>
+                <p class="byline">Local experiment · Eight simulated steps</p>
+                <p>In a tenth of a second, the player moved 40 cm forward and 40 cm sideways. The limit was 50 cm. Looking at either direction alone, I’d let that step through. The player actually traveled 56.6 cm.</p>
+                <p>Codex checked both rules against the same eight labeled steps. Checking each axis missed two. Measuring the distance across the ground matched all eight labels. I’d still want to see how well that holds up in a real match.</p>
+                <p>One pass through the scorer took 83 to 101 microseconds and peaked at 2,040 bytes of traced Python allocations. That covers scoring the two sets of predictions separately. No model ran.</p>
+              </details>
+              <details class="how-i-build">
+                <summary>How I check an AI-assisted change to Surge</summary>
+                <p>I let an agent draft routine changes to the replay tools. I review the diff and check the result against the raw positions. If I can’t reproduce the distance and elapsed time myself, I’m not ready to trust the alert.</p>
+                <p>When I’m learning a new detection rule, I write the first version by hand and ask the model for a legitimate movement it might flag. Then I try it in my game.</p>
+              </details>
+              <details>
+                <summary>Which steps can I judge fairly?</summary>
+                <p class="byline">Looking back · Movement</p>
+                <p>I check that my character was walking at both ends of the step. A dash in between could explain the extra distance. My rule skips the start of a movement and pairs of records less than 15 or more than 150 milliseconds apart.</p>
+                <a href="https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/telemetry/prepare_v2.py#L135-L143">Read the interval check ↗</a>
+              </details>
+              <details>
+                <summary>I asked Surge to read a file. It ran it.</summary>
+                <p class="byline">Virtual machine test · Follow-up verification pending</p>
+                <p>I’d only checked the bytes I got back. During a test in my virtual machine, Surge also launched the program I’d asked it to inspect. My original test could pass even with that side effect.</p>
+                <p>I still need an independent check that would catch an unexpected launch. Until I have that result, I’m leaving this open.</p>
+              </details>
+              <details>
+                <summary>When two events share a timestamp</summary>
+                <p class="byline">Looking back · Replay controls</p>
+                <p>Writing incident reports in Security Operations taught me to think about the person who wasn’t there. In my game a shot and a hit can share a timestamp. Codex helped me test that each report link opens the exact event I meant.</p>
+                <a href="surge.html#step-4">Follow a citation in the replay ↗</a>
+              </details>
+              <details>
+                <summary>Two positions explained the 3.83 cm difference</summary>
+                <p class="byline"><time datetime="2026-11-04">November 4, 2026</time> · Recorded in Surge v0.4.4 · Replayed in v0.4.5</p>
+                <p>Of the 2,078 records in that minute, I needed two. Records 689 and 692 showed I’d moved 20 cm in 33.334 milliseconds. My rule allowed 16.167 cm. Codex helped me write a check that repeats the calculation from the original coordinates.</p>
+                <a href="investigation/evidence/v0.4.5/demonstration-report.html#E1">Open the original report at E1 ↗</a>
+              </details>
+              <details>
+                <summary>Whose movement have I actually measured?</summary>
+                <p class="byline">Limits of these trials</p>
+                <p>I wrote the game, so I know what to do when I get stuck. Codex helped me repeat the scripted trials. I’m more curious about the perfectly ordinary things another player might try that I never thought to test.</p>
+              </details>
+            </div>
+            <div class="pending">
+              <h4>Pending updates &amp; research</h4>
+              <ul>
+                <li>Group skipped steps by cause and link each gap to the surrounding replay.</li>
+                <li>Measure false alarms with people playing <em>Survive</em> for the first time.</li>
+                <li>Compare my gameplay with a model’s inputs in the same test level. Which detection rules flag both?</li>
+                <li>Give an AI reviewer the same replay with some fields obscured. Measure missed alerts and false alarms against the original.</li>
+                <li>Check that reading a harmless test program never launches it.</li>
+              </ul>
+              <p>I want to study offensive and defensive AI behavior in my own game. So far I’ve tested my gameplay and run scripted trials with Codex.</p>
+            </div>
+            <p>Once I could replay a dash, I wanted to see how the game decided to allow it. <a href="#insight">Follow the rule in Insight →</a></p>
+            <div class="project-links">
+              <a href="surge.html#step-3">Follow the replay ↗</a>
+              <a href="https://github.com/seaboose/Surge/releases/tag/v0.4.5">Public release v0.4.5 ↗</a>
+              <a href="https://github.com/seaboose/Surge">v0.4.6 candidate source ↗</a>
+            </div>
+          </article>
+          <article aria-labelledby="insight" hidden>
+            <h3 id="insight" tabindex="-1">Insight</h3>
+            <p class="byline">Windows x64 analysis</p>
+            <p>After I dash in my game, I have to wait before I can dash again. That wait is the cooldown. <a href="#surge">Surge</a> records the dash. I built Insight to follow the cooldown rule from Ghidra’s reconstruction of the code down to the bytes in the file.</p>
+            <figure class="work-sample">
+              <div class="trial">
+                <div class="byline">Development note · Insight preview <span>Tested</span></div>
+                <h4>How did a backwards rule pass three tests?</h4>
+                <p>I gave Qwen3, a local AI model, the compiled timer without my source code. At eight seconds we both say I can dash. Which time would you try to prove one of us wrong?</p>
+                <div class="demo">
+                  <div class="caption">Time since my dash <span>8 s wait</span></div>
+                  <div class="choices" role="group" aria-label="Compare the timer and the model’s proposed rule">
+                    <button aria-pressed="false" data-left="Wait" data-right="Ready" data-result="Too early. The model would let me dash a quarter of a second before the timer clears.">7.75 s</button>
+                    <button aria-pressed="false" data-left="Ready" data-right="Ready" data-result="Both say ready. At the exact deadline, the correct rule and the backwards one give the same answer. Try either side.">8.00 s</button>
+                    <button aria-pressed="false" data-left="Ready" data-right="Wait" data-result="The wait is over. The model’s rule would still hold me back.">8.25 s</button>
+                  </div>
+                  <output class="comparison"><span>My timer<b>—</b></span><span>Qwen3’s rule<b>—</b></span><span class="verdict">Pick a time to compare the two answers.</span></output>
+                </div>
+              </div>
+              <a href="assets/work/insight-boundary.webp?v=3a9fa5422954">
+                <img src="assets/work/insight-boundary.webp?v=3a9fa5422954" width="1104" height="768" loading="lazy" decoding="async" fetchpriority="low" alt="Insight shows the instruction at offset 0x1C beside the line of code that checks the timer.">
+                <span>Inspect the timer</span>
+              </a>
+              <figcaption>
+                <ul>
+                  <li>My timer says “at or after.” The model read it as “at or before.” I traced the answer to <button class="inspect" data-box="4 51 50 5" data-note="At +0x1C the program records whether the previous comparison found the ready value. I can match the instruction to the code on the right.">the highlighted instruction</button> and checked <button class="inspect" data-box="17.5 65 8 4.2" data-note="The bytes 0F 94 C0 encode the highlighted instruction. The comparison that feeds it sits just before them.">the bytes below it</button>.</li>
+                  <li>I tested the timer on its own. The model’s rule passed 3 of 9 checks, exactly at the deadlines of 1, 8 and 64 seconds. It missed every test on either side.</li>
+                </ul>
+                <a href="insight.html#paper-01-cooldown">Read the experiment and scores ↗</a>
+              </figcaption>
+            </figure>
+            <p>I set out to see whether extra instructions made my rule harder to understand. First I needed a model that could reliably read the simplest version. <a href="#studystep">Could I apply the same lesson myself? →</a></p>
+            <div class="journal">
+              <h4 class="byline"><span class="sr-only">Insight </span>Development log</h4>
+              <details class="experiment">
+                <summary>Why did the model keep getting the timer wrong?</summary>
+                <p class="byline">Insight v0.1.0-preview.1 · Recorded Qwen3 8B responses</p>
+                <p>I gave the model two builds of the same timer without the source code. It reversed which side of the deadline let the player move. It only got the three cases right where the clock landed exactly on the deadline.</p>
+                <p>Even after feedback, all four answers scored 3 out of 9. I need a model that can read the plain version reliably before I can say what the obfuscation changed.</p>
+                <p>The four recorded requests took 5.16 seconds in total. Codex replayed the answers locally. The evaluator took a median of 353 ms and used up to 23.5 MiB. I don’t have a memory reading for the model itself.</p>
+              </details>
+              <details class="how-i-build">
+                <summary>What I write before I ask a model about the binary</summary>
+                <p>When the logic is new to me, I write a small C++ example by hand. I ask AI to explain instructions I don’t recognize and check my interpretation against what the program does.</p>
+                <p>I’m comfortable letting an agent draft repetitive test code. I pick the expected results independently. In the timer experiment, testing the exact deadline alone would have rewarded a backwards answer.</p>
+              </details>
+              <details>
+                <summary>The same timer in 8 bytes and 32 bytes</summary>
+                <p class="byline">Looking back · The cooldown</p>
+                <p>My first check took eight bytes. I added a temporary value, <code>5A</code> for waiting or <code>C3</code> for ready. That brought it up to 32 bytes. Both versions passed the same nine timing checks. Would the extra instructions make the rule harder for a model to read?</p>
+                <a href="surge.html#systems-evidence">See how the dash works in Survive ↗</a>
+                <a href="insight.html#step-2">Compare the compiled checks ↗</a>
+              </details>
+              <details>
+                <summary>Why did I leave the first answer unscored?</summary>
+                <p class="byline">First blind run · No score</p>
+                <p>I gave the model the option to skip a question. It marked the question as skipped and supplied an answer in the same reply. My grading code stopped the run. I kept it out of the four scored attempts.</p>
+              </details>
+              <details>
+                <summary>Matching bytes told me where the code was</summary>
+                <p class="byline">Insight preview · Surge handoff</p>
+                <p>I compared nine bytes in memory with the copy of Surge that ships with the Insight preview. All nine matched at file offset <code>0x1010</code>. I could say where the instructions were. To say they ran, I’d need a trace of the program executing them.</p>
+                <a href="insight.html#paper-02-surge-handoff">Inspect the sample ↗</a>
+              </details>
+              <details>
+                <summary>Would my own grading code catch a mistake?</summary>
+                <p class="byline">Open question · Comparing models</p>
+                <p>I’ve broken things by hand after several models reviewed my code and all the checks passed. For this test I’d make the player wait a fraction longer. If the eight-second test still passed, I’d have some work to do on the grading.</p>
+              </details>
+            </div>
+            <div class="pending">
+              <h4>Pending updates &amp; research</h4>
+              <ul>
+                <li>Show the first input that contradicts a model’s answer next to the instruction it cites.</li>
+                <li>Compare how models explain the same timer before and after obfuscation. Which detection rule does each infer from the bytes?</li>
+                <li>Ask one model to suggest a case that could disprove the rule. See whether an independent reviewer spots the error in a recorded test.</li>
+                <li>Deliberately break the timer and check whether my grading code catches it.</li>
+                <li>Compare an instruction I found in memory with a trace of what actually ran.</li>
+              </ul>
+            </div>
+            <div class="project-links">
+              <a href="insight.html#step-1">Follow the Insight recordings ↗</a>
+              <a href="https://github.com/seaboose/Insight/releases/tag/v0.1.0-preview.1">Preview release ↗</a>
+              <a href="https://github.com/seaboose/Insight">Source ↗</a>
+            </div>
+          </article>
+          <article aria-labelledby="studystep" hidden>
+            <h3 id="studystep" tabindex="-1">StudyStep</h3>
+            <p class="byline">Practice questions linked to their sources</p>
+            <p>I built StudyStep because I kept recognizing the wording of an answer. A local AI model drafts practice questions from my reading. I check them against the source, then try the idea in a different setting.</p>
+            <div class="trial race">
+              <h4>Would the finish time catch my mistake?</h4>
+              <p>My game awards a badge for finishing in 60 seconds or less. I suspect I wrote the rule backwards. Which finish time would you test?</p>
+              <div class="demo">
+                <div class="caption">Practice card <span>Race times</span></div>
+                <div class="choices" role="group" aria-label="Choose a finish time to test the badge rule">
+                  <button aria-pressed="false" data-result="At 59 seconds you earned the badge. If you didn’t get it, I’d check whether my comparison points the wrong way.">59 s</button>
+                  <button aria-pressed="false" data-result="You’d get the badge either way. Both rules include exactly 60 seconds. Try a time on either side.">60 s</button>
+                  <button aria-pressed="false" data-result="At 61 seconds you missed the cutoff. I’d be a little concerned if you won the badge. That’s how I’d catch the backwards rule.">61 s</button>
+                </div>
+                <output>Choose a time to see what it would tell me.</output>
+              </div>
+              <p>I borrowed the idea from <a href="#insight">the dash timer in Insight</a>. A week later, could I spot the same mistake without that hint?</p>
+            </div>
+            <figure class="work-sample">
+              <div class="trial">
+                <div class="byline">Development note · StudyStep v0.4.0 preview <span>Proposed feedback</span></div>
+                <h4>What did I learn from a wrong answer?</h4>
+                <p>Every answer on my DNS card got the same explanation. Try one to compare what the app said with the feedback I’d like it to give.</p>
+                <div class="demo dns">
+                  <div class="caption">What is the main job of DNS?</div>
+                  <div class="choices" role="group" aria-label="Choose an answer to the DNS practice question">
+                    <button aria-pressed="false" data-result="Correct. You type a site’s name and your browser needs an address to reach it. What would you check if the address worked but the name didn’t?">Translate domain names into IP addresses</button>
+                    <button aria-pressed="false" data-result="DNS helps your browser find the site’s address. On an HTTPS connection, TLS protects the information you exchange with the site.">Encrypt every connection</button>
+                    <button aria-pressed="false" data-result="A web server sends you the page. DNS helps your browser find the server. What could you still look up if the server went offline?">Store all web pages</button>
+                  </div>
+                  <output class="proposed">
+                    <span class="current-feedback"><b>On the original card</b>“DNS provides name resolution. Encryption and storing web content are separate functions.”</span>
+                    <b>My proposed feedback</b><span class="verdict"></span>
+                  </output>
+                </div>
+              </div>
+              <a href="assets/work/studystep-practice.webp?v=3a9fa5422954">
+                <img src="assets/work/studystep-practice.webp?v=3a9fa5422954" width="1440" height="1000" loading="lazy" decoding="async" fetchpriority="low" alt="StudyStep marks the DNS answer correct with a hint and repeats the same explanation under all three choices.">
+                <span>Inspect the original DNS card</span>
+              </a>
+              <figcaption>
+                <ul>
+                  <li>I got it right with a hint. My <button class="inspect" data-box="77 78 17 17" data-note="The score counts answers I gave without a hint or reveal. I got this one right with help, so it stayed at 0 out of 1.">unaided score stayed at 0/1</button>. That made sense to me.</li>
+                  <li>What bothered me was the <button class="inspect" data-box="18 78 54 19" data-note="Read the explanations under A, B and C. The card gives the same sentence for every choice, even when I make different mistakes.">repeated explanation</button>. I could recognize it without understanding where I’d gone wrong.</li>
+                </ul>
+                <a href="studystep.html#assessment">Try the topic assessment ↗</a>
+              </figcaption>
+            </figure>
+            <details class="exercise">
+              <summary>When would I revisit a practice card?</summary>
+              <div class="demo">
+                <div class="caption">How did the race question go?</div>
+                <div class="choices" role="group" aria-label="How did the practice question go?">
+                  <button aria-pressed="false" data-result="I’d try it again in about ten minutes.">I guessed</button>
+                  <button aria-pressed="false" data-result="I’d come back to it tomorrow.">Took a minute</button>
+                  <button aria-pressed="false" data-result="I’d wait a little longer before reviewing this one.">Got it</button>
+                </div>
+                <output></output>
+              </div>
+            </details>
+            <div class="journal">
+              <h4 class="byline"><span class="sr-only">StudyStep </span>Development log</h4>
+              <details class="experiment">
+                <summary>Can a right answer come with a bad explanation?</summary>
+                <p class="byline">Local experiment · Four scripted replies</p>
+                <p>One reply picked the right answer but gave a reason the reading didn’t support. I wanted StudyStep to reject that explanation before it ended up in my review material.</p>
+                <p>Codex ran each example three times. The checker rejected that reply every time. It also recognized a sound answer, a wrong one and a reply it couldn’t read. All 12 checks matched the expected outcomes.</p>
+                <p>The worker’s median time per case ranged from 86 to 89 ms. Peak memory was about 40 MiB. This measures the checker. I still want to try it with fresh answers from different models.</p>
+              </details>
+              <details class="how-i-build">
+                <summary>How I test the feedback I get from AI</summary>
+                <p>I use AI to draft familiar interface changes and check them against a study session I can repeat. If I ask for a hint, I expect the unaided score to stay put even when I get the answer right.</p>
+                <p>When I’m learning how to score a response, I code the rule by hand. I ask a model for examples that might trip it up and grade those examples myself before I run the test.</p>
+              </details>
+              <details>
+                <summary>Rewording the question made it harder to guess</summary>
+                <p class="byline">Looking back · Writing questions</p>
+                <p>I check the model’s quotes against the original passage and edit the questions before I study. I’d replace “What does DNS do?” with “I can reach my server by its address. Why can’t I find it by name?” I have a much harder time guessing that one from the wording.</p>
+                <a href="studystep.html#step-2">See the source and study guide ↗</a>
+              </details>
+              <details>
+                <summary>I got it right with a hint. My unaided score stayed at 0/1.</summary>
+                <p class="byline">v0.4.0 preview · Topic review</p>
+                <p>I try to explain the answer out loud. If I get stuck, I can bring the card back sooner or flag the whole topic for review.</p>
+              </details>
+              <details>
+                <summary>Does a change to my source affect the answer?</summary>
+                <p class="byline">v0.4.0 preview · Following a source</p>
+                <p>StudyStep lets me compare revisions to the introduction of a Wikipedia article. I can ignore a spelling correction. If the software I’m studying changes how it works, I’d like a model to point me to the cards I should check.</p>
+                <a href="studystep.html#step-5">Compare revisions ↗</a>
+              </details>
+              <details>
+                <summary>I went looking for a website and ended up reading about printers</summary>
+                <p class="byline">v0.4.0 preview · Related reading</p>
+                <p>I’ll start out reading about how my computer finds a website and wonder how it finds my printer. An impressive number of tabs later, I’m reading about Multicast DNS.</p>
+                <p>StudyStep saves related reading for later. I’d like it to save the question that sent me there, too. I’m curious whether two models would agree on which detours actually help me answer it.</p>
+                <a href="studystep.html#step-6">See the saved reading ↗</a>
+              </details>
+              <details>
+                <summary>Would shorter sessions help me remember more?</summary>
+                <p class="byline">Personal experiment · Still to try</p>
+                <p>I’m curious why I can tinker for hours and still catch myself rereading the same paragraph. I’d use StudyStep’s timer and journal to compare session lengths with the same total study time.</p>
+                <p>A week later I’d try to explain what I learned without hints. I’d keep a few questions fixed in case the model gives me an easier set the second time around.</p>
+              </details>
+            </div>
+            <div class="pending">
+              <h4>Pending updates &amp; research</h4>
+              <ul>
+                <li>Catch repeated explanations before I save a card and ask the model to explain each mistake.</li>
+                <li>Check which cards need another look when a source changes.</li>
+                <li>Save my original question alongside related reading so I can pick up where I left off.</li>
+                <li>Compare short and long study sessions with an unaided check a week later.</li>
+                <li>Turn my detection labs into practice questions. Ask one model to write a plausible but wrong explanation of an alert. Can a second model and I each find the mistake when the labels are obscured?</li>
+              </ul>
+            </div>
+            <div class="project-links">
+              <a href="studystep.html#step-1">Explore the v0.4.0 preview ↗</a>
+              <a href="https://github.com/seaboose/StudyStep/releases/tag/v0.3.2">Public release v0.3.2 ↗</a>
+              <a href="https://github.com/seaboose/StudyStep">v0.4.0 source ↗</a>
+            </div>
+          </article>
+        </div>
       </section>
-      <div class="scene-resume" aria-hidden="true"></div>
-      <div class="trace-controls" role="group" aria-label="Trace controls" hidden>
-        <button type="button" id="replay-trace" hidden><b aria-hidden="true">↺</b> REPLAY TRACE</button>
-        <button type="button" id="sound-toggle" aria-label="Sound effects" aria-pressed="false"><i aria-hidden="true"></i><span>SOUND OFF</span></button>
-      </div>
-      <span class="trace-status" id="sound-status" role="status"></span>
-      <div class="signal-readout" aria-hidden="true"><span>E01 / ILLUSTRATED EVENT</span><strong id="signal-state">REQUEST SENT</strong><small id="signal-detail">Workstation → router</small></div>
-      <section class="terminal-launchpad" aria-label="Defensive console: choose a project" inert>
-        <div class="terminal-topline"><span><i></i> SM / DEFENSIVE CONSOLE</span><span>CLICK A SCREEN TO EXPLORE</span></div>
-        <div class="terminal-choices">
-          <div class="terminal-choice">
-            <span class="terminal-index">01 / INVESTIGATE</span>
-            <strong><a class="terminal-door" id="terminal-act" href="act.html" aria-label="Explore Act, starting with Surge">ACT <b aria-hidden="true">↗</b></a></strong>
-            <div class="terminal-list" data-monitor-list="act"><a class="terminal-entry" href="act.html?project=surge#step-1"><img src="assets/surge-icon.png?v=3e9be6883129" width="46" height="46" alt=""><span><span class="terminal-project">SURGE / INVESTIGATION</span><span class="terminal-description">Investigate. Replay. Report.</span></span></a><a class="terminal-entry" href="act.html?project=insight#step-1"><img src="assets/insight-icon.png?v=3e9be6883129" width="46" height="46" alt=""><span><span class="terminal-project">INSIGHT / BINARY ANALYSIS</span><span class="terminal-description">Trace calls. Inspect bytes.</span></span></a></div>
-            <span class="terminal-open" aria-hidden="true">EXPLORE ACT <b>→</b></span>
-          </div>
-          <div class="terminal-choice">
-            <span class="terminal-index">02 / STUDY</span>
-            <strong><a class="terminal-door" id="terminal-learn" href="learn.html" aria-label="Explore Learn, starting with StudyStep">LEARN <b aria-hidden="true">↗</b></a></strong>
-            <div class="terminal-list" data-monitor-list="learn"><a class="terminal-entry" href="learn.html?project=studystep#step-1"><img src="assets/studystep-icon.svg?v=3e9be6883129" width="46" height="46" alt=""><span><span class="terminal-project">STUDYSTEP / LEARNING</span><span class="terminal-description">Find. Review. Practice.</span></span></a></div>
-            <span class="terminal-open" aria-hidden="true">EXPLORE LEARN <b>→</b></span>
-          </div>
+      <section id="academics" data-side="east" data-hint="Cal Poly Pomona and Fullerton College" aria-labelledby="academics-heading" inert>
+        <div class="intro">
+          <h2 id="academics-heading" tabindex="-1">Academics<span>.</span></h2>
+          <p>Cal Poly Pomona and Fullerton College</p>
         </div>
-        <div class="terminal-bottomline"><span>CONNECTED / READY</span><span>CLICK ACT OR LEARN TO OPEN</span></div>
+        <nav class="chapter-index" aria-label="Academics details">
+          <a href="#coursework" draggable="false">
+            <strong>M.S. in Information Security</strong>
+            <span>Cal Poly Pomona · IT auditing and software-defined networking</span>
+            <small><span>In progress</span> · Expected <time datetime="2028-06">June 2028</time></small>
+          </a>
+          <a href="#undergrad" draggable="false">
+            <strong>B.S. in Business Administration</strong>
+            <span>Cal Poly Pomona · Computer Information Systems option and Cyber Security minor</span>
+            <small><span>Completed</span> · <time datetime="2023-08">August 2023</time></small>
+          </a>
+          <a href="#community" draggable="false">
+            <strong>Fullerton College</strong>
+            <span>Cyber Security Technician certificate program</span>
+            <small><span>Coursework completed</span> · 18 units</small>
+          </a>
+        </nav>
+        <div class="chapters" hidden>
+          <button class="return"><span aria-hidden="true">←</span> Academics</button>
+          <article aria-labelledby="coursework" hidden>
+            <h3 id="coursework" tabindex="-1">M.S. in Information Security</h3>
+            <p class="byline">Graduate coursework · Cal Poly Pomona</p>
+            <p>I returned to Cal Poly Pomona in fall 2026 and expect to graduate in June 2028. Attached will be relevant coursework. Later terms show what I’d like to try.</p>
+            <ol class="timeline">
+              <li class="journal">
+                <h4 class="byline">Fall 2026 <span>· Complete</span></h4>
+                <details>
+                  <summary><span><small>GBA 5100</small> Fundamentals of IT Auditing</span></summary>
+                  <p class="course-question">When does a new AI tool need a review?</p>
+                  <p>I audited Cal Poly Pomona’s written guidelines for generative AI. I could find what a review should cover, but I couldn’t tell when a team had to request one. That gap became my first finding.</p>
+                  <p>I reviewed the policy itself. I didn’t test how campus departments applied it.</p>
+                  <div class="course-paper">
+                    <small>Student report · December 2, 2026 · 14 pages</small>
+                    <a class="paper-title" href="assets/cpp-genai-audit.pdf?v=3a9fa5422954#page=9">Read the CPP GenAI policy audit ↗</a>
+                    <div class="project-links">
+                      <a href="assets/cpp-genai-audit.pdf?v=3a9fa5422954#page=3">Workpaper 01 ↗</a>
+                      <a href="assets/cpp-genai-audit.pdf?v=3a9fa5422954#page=10">Finding 01 ↗</a>
+                      <a href="assets/cpp-genai-audit.pdf?v=3a9fa5422954#page=13">Management letter ↗</a>
+                      <a href="assets/cpp-genai-audit.pdf?v=3a9fa5422954" download>Download full PDF ↓</a>
+                    </div>
+                  </div>
+                </details>
+                <details>
+                  <summary><span><small>GBA 6270</small> Managing Software Defined Networks</span></summary>
+                  <p class="course-question">What did the automation actually verify?</p>
+                  <p>In this course I learned how a controller can manage network behavior through code. Select a project to see what I built and what I could verify.</p>
+                  <div class="course-projects">
+                    <details id="sdn-webex">
+                      <summary><span><small>GitHub · Jenkins and Webex</small>From a commit to a build notification</span></summary>
+                      <p>I added a square function to a Python calculator and wrote a test for 6² = 36. I configured Jenkins to run the tests and send the build result to Webex even if a test failed.</p>
+                      <div class="project-links">
+                        <a href="https://github.com/seaboose/ci-cd-webex-demo">Open repository ↗</a>
+                        <a href="https://github.com/seaboose/ci-cd-webex-demo/commit/e1b8feb4698c2df7b69946f71304316e9a1865fc">See the change and test ↗</a>
+                      </div>
+                    </details>
+                    <details id="sdn-checks">
+                      <summary><span><small>GitHub · Python and GitHub Actions</small>Two green builds. Did the scans pass?</span></summary>
+                      <p>GitHub marked both runs as successful. I went back to the workflow to see what that actually told me.</p>
+                      <div class="demo build-check">
+                        <div class="caption">Which failed check would stop my build?</div>
+                        <div class="choices" role="group" aria-label="Inspect how each check affects the build">
+                          <button aria-pressed="false" data-result="Stops the build. A failing Python test fails this step, so the job cannot finish green.">pytest</button>
+                          <button aria-pressed="false" data-result="Advisory. I set continue-on-error for the dependency scan. A green build alone tells me nothing about the packages it flagged.">Safety</button>
+                          <button aria-pressed="false" data-result="Advisory. Bandit scans the Python source. Its step can fail without failing the job, so I need to read the findings.">Bandit</button>
+                        </div>
+                        <output>Choose a step to check the workflow.</output>
+                      </div>
+                      <p>My second commit changed the pinned package versions. I’d need the scan output to say which findings changed.</p>
+                      <div class="project-links">
+                        <a href="https://github.com/seaboose/security-ci-assignment">Open repository ↗</a>
+                        <a href="https://github.com/seaboose/security-ci-assignment/blob/master/.github/workflows/security-ci.yml">Read the workflow ↗</a>
+                        <a href="https://github.com/seaboose/security-ci-assignment/commit/34621158a03231c45ee1cb65d9a97df40a8bfa6f">Compare dependencies ↗</a>
+                      </div>
+                    </details>
+                    <details id="sdn-docker">
+                      <summary><span><small>Private lab · Docker and APIs</small>Would my weather app run from the registry?</span></summary>
+                      <p>I packaged a weather app in Docker, pushed the image to a private registry and pulled it back down. I ran that copy locally and checked the current conditions and seven-day forecast.</p>
+                      <p>The forecast showed me the app could reach the service. I checked temperature conversion and invalid input separately.</p>
+                    </details>
+                    <details id="sdn-ansible">
+                      <summary><span><small>Lab notes · Ansible and Jinja2</small>Checking the result on the other machine</span></summary>
+                      <p>I used Ansible to collect system information and filled a dashboard template with the values it returned. A second playbook gathered selected files into a dated archive.</p>
+                      <p>After the controller reported success, I checked the archive on the target machine. To prove I could recover the contents, I’d still need to restore them.</p>
+                    </details>
+                    <details id="sdn-trivy">
+                      <summary><span><small>Team project · DevSecOps</small>Where should a release stop?</span></summary>
+                      <p>Our group paired GitHub Actions with Docker and added Trivy to check the image for known vulnerabilities. I helped explain the decision behind the Webex alert. Which result was serious enough to stop a release, and what would a teammate need to know to investigate it?</p>
+                    </details>
+                    <details id="sdn-devnet">
+                      <summary><span><small>Cisco DevNet · VS Code</small>Reading device data in Python</span></summary>
+                      <p>In the DEVASC virtual machine I used VS Code to work through Python classes and functions. I practiced reading the same kinds of fields from XML, JSON and YAML. My question in each format was the same. If a value is missing, did the device leave it out or did I look in the wrong place?</p>
+                    </details>
+                    <details id="sdn-apis">
+                      <summary><span><small>Flask · curl</small>One calculation, three kinds of API</span></summary>
+                      <p>I ran a small Flask service locally and used curl to compare REST, SOAP and RPC requests. Keeping the math simple meant I already knew the answer. I could focus on how each request described the operation and where the answer appeared in the response.</p>
+                    </details>
+                    <details id="sdn-logs">
+                      <summary><span><small>Linux shell · Log analysis</small>From a raw log to a count I can check</span></summary>
+                      <p>I used grep to select events, then sed and awk to clean the output and pull out the fields I wanted. I grouped repeated entries with sort and uniq. A total makes a lot more sense to me when I can trace one row of the report back to the original lines.</p>
+                    </details>
+                  </div>
+                </details>
+              </li>
+              <li class="journal">
+                <details class="term">
+                  <summary><h4 class="byline">Spring 2027 <span>· Planned</span></h4></summary>
+                  <details>
+                    <summary><span><small>GBA 5200</small> IT Administration</span></summary>
+                    <p class="course-question">Does temporary access really end when it expires?</p>
+                    <p>It sounds fairly straightforward to give someone just enough access to do their job. What happens when the person sitting next to them goes on vacation?</p>
+                    <p>I’d like to give a test account temporary access through a group in my lab. Once the membership expires, I’d check what I can still do in a session I’ve left open. That last part interests me as much as seeing my name disappear from the group.</p>
+                  </details>
+                  <details>
+                    <summary><span><small>GBA 6750</small> Web Application Security</span></summary>
+                    <p class="course-question">Could a code example on a flashcard run by accident?</p>
+                    <p>If I import a chapter about unsafe websites into StudyStep, I’d quite like the examples to remain examples.</p>
+                    <p>StudyStep is a desktop application built with web technologies. I want to follow a passage from the moment I import it to the point where it appears on a flashcard. What happens to the formatting when a local model rewrites part of it?</p>
+                    <p>I’d also like to revisit which requests my local services accept and how much access each part of the application actually needs.</p>
+                  </details>
+                  <details>
+                    <summary><span><small>GBA 6760</small> Managing the Cloud Infrastructure</span></summary>
+                    <p class="course-question">Could I rebuild my home lab from a file?</p>
+                    <p>This one is largely out of personal curiosity. I’d love to recreate a small part of my home lab in the cloud using infrastructure as code.</p>
+                    <p>How much of my network could I describe in a configuration file before I ran into something I’d set up by hand and promptly forgotten about? I suppose I’d find out the second time I tried to build it.</p>
+                  </details>
+                </details>
+              </li>
+              <li class="journal">
+                <details class="term">
+                  <summary><h4 class="byline">Fall 2027 <span>· Planned</span></h4></summary>
+                  <details>
+                    <summary><span><small>GBA 6740</small> Privacy and Security Risk Management</span></summary>
+                    <p class="course-question">How much gameplay do I really need to keep?</p>
+                    <p>In one of my Surge recordings, two position records were enough to check the distance that triggered a flag. I’d like to see how much of the rest of the session I could leave out and still give someone a fair opportunity to question my conclusion.</p>
+                    <p>I suspect the person reviewing the flag and the person who got flagged might have quite different opinions on what’s worth keeping.</p>
+                  </details>
+                  <details>
+                    <summary><span><small>GBA 6790</small> Network Security</span></summary>
+                    <p class="course-question">Would an ordinary day on my network set off an alarm?</p>
+                    <p>I’d like to borrow an idea from my movement tests in Surge. Once I have a rule for unusual traffic in my lab, I could try it against a recording from a different day and go back through each flag myself.</p>
+                    <p>Which perfectly ordinary things do I do so infrequently that they might look suspicious? Restoring an entire backup comes to mind.</p>
+                  </details>
+                  <details>
+                    <summary><span><small>GBA 6810</small> Digital Forensics</span></summary>
+                    <p class="course-question">Could someone else reconstruct what I saw?</p>
+                    <p>This takes me back to the forensic work I enjoyed at community college. This time I’d have some software of my own to scrutinize.</p>
+                    <p>If I handed someone a Surge report and the original recording, could they account for the time between an event occurring in the game and the recorder receiving it? I’d be curious to see where their timeline differed from mine.</p>
+                  </details>
+                </details>
+              </li>
+              <li class="journal">
+                <details class="term">
+                  <summary><h4 class="byline">Spring 2028 <span>· Planned</span></h4></summary>
+                  <details>
+                    <summary><span><small>GBA 6780</small> Information Systems Security</span></summary>
+                    <p class="course-question">What if I lose the machine that made the backup?</p>
+                    <p>I keep coming back to that sentence I recovered. I still had a working host and access to the snapshot.</p>
+                    <p>I’d like to start with an empty virtual machine and work out which parts of my recovery plan quietly assume I still have access to the original system. It would be a rather inconvenient time to discover where I’d saved the instructions.</p>
+                  </details>
+                  <details>
+                    <summary><span><small>GBA 6950</small> Comprehensive Project</span></summary>
+                    <p class="course-question">Would an AI catch my mistake if I showed it my answer first?</p>
+                    <p>My capstone topic is still open. One possibility is to measure how much an AI reviewer relies on my conclusions.</p>
+                    <p>I’d give a model a gameplay recording from Surge and ask it to assess a step I’ve checked by hand. In a fresh session, I’d include a deliberately incorrect finding with the same recording.</p>
+                    <p>Across several models, I’d measure how often the wrong finding changes a correct answer. I’d then check the events each model cites to see where we parted ways.</p>
+                  </details>
+                </details>
+              </li>
+            </ol>
+            <div class="project-links">
+              <a href="https://www.cpp.edu/cba/sgsb/curriculum/msis-online-curriculum.shtml">Cal Poly Pomona curriculum ↗</a>
+            </div>
+          </article>
+          <article aria-labelledby="undergrad" hidden>
+            <h3 id="undergrad" tabindex="-1">B.S. in Business Administration</h3>
+            <p class="byline">Cal Poly Pomona · August 2023 · Overall GPA 3.31</p>
+            <p>I chose the Computer Information Systems option and minored in Cyber Security. I liked figuring out how a system worked. Group projects made me explain what a security decision would cost the people running it.</p>
+            <p>Take an order system that goes down just before its nightly backup. How many orders would staff have to recreate? How long would the business have to wait before it could take another one? I learned to put a separate cost on each answer.</p>
+            <h4>Coursework</h4>
+            <div class="journal">
+              <details open>
+                <summary>Security and infrastructure · 5</summary>
+                <ul class="course-list">
+                  <li><code>CIS 2650</code><span>Contemporary Operating Systems</span></li>
+                  <li><code>CIS 2670</code><span>IT Infrastructure</span></li>
+                  <li><code>CIS 4270</code><span>Secure Web Applications</span></li>
+                  <li><code>CIS 4670</code><span>Network Security</span></li>
+                  <li><code>CIS 4810</code><span>Computer Forensics</span></li>
+                </ul>
+              </details>
+              <details>
+                <summary>Programming and data · 6</summary>
+                <ul class="course-list">
+                  <li><code>CIS 3050</code><span>Database Design and Development</span></li>
+                  <li><code>CIS 3090</code><span>Object-Oriented Programming for Business</span></li>
+                  <li><code>CIS 3100</code><span>Management Information Systems</span></li>
+                  <li><code>CIS 3110</code><span>Client-Side Web Development</span></li>
+                  <li><code>CIS 3252</code><span>Business Intelligence</span></li>
+                  <li><code>CIS 4321</code><span>Data Mining</span></li>
+                </ul>
+              </details>
+              <details>
+                <summary>Business and operations · 9</summary>
+                <ul class="course-list">
+                  <li><code>BUS 3000</code><span>Applied Business Communication</span></li>
+                  <li><code>BUS 3102</code><span>Globalization of Business Models</span></li>
+                  <li><code>BUS 4950</code><span>Strategic Management</span></li>
+                  <li><code>FRL 3000</code><span>Managerial Finance</span></li>
+                  <li><code>IBM 3012</code><span>Principles of Marketing Management</span></li>
+                  <li><code>MHR 3010</code><span>Principles of Management</span></li>
+                  <li><code>MHR 3020</code><span>Organizational Behavior</span></li>
+                  <li><code>TOM 3010</code><span>Operations Management</span></li>
+                  <li><code>TOM 3020</code><span>Statistical Foundations for Business Analytics</span></li>
+                </ul>
+              </details>
+              <details>
+                <summary>General education · 2</summary>
+                <ul class="course-list">
+                  <li><code>HST 3340</code><span>History of American Institutions and Ideals, 1877–Present</span></li>
+                  <li><code>PLT 3000</code><span>Insects and Civilization</span></li>
+                </ul>
+              </details>
+            </div>
+          </article>
+          <article aria-labelledby="community" hidden>
+            <h3 id="community" tabindex="-1">Fullerton College</h3>
+            <p class="byline">Cyber Security Technician · 18-unit certificate program</p>
+            <p>I was still figuring out what I wanted to do with computers when Professor Anna Carlin came to Fullerton from Cal Poly Pomona. She introduced a new cybersecurity program. Once I got to try the work myself, I took every course in it.</p>
+            <p>She wrote a recommendation for my transfer to Cal Poly Pomona. Years later, when I decided to go back for my master’s, I asked her for another one.</p>
+            <h4>Certificate coursework I completed</h4>
+            <ul class="course-list">
+              <li><code>CIS 107</code><span>Introduction to Operating Systems</span></li>
+              <li><code>CIS 109</code><span>Personal Computer Security</span></li>
+              <li><code>CIS 160</code><span>Introduction to Cyber Security</span></li>
+              <li><code>CIS 180</code><span>Introduction to Networking Concepts</span></li>
+              <li><code>CIS 183</code><span>Network Security Fundamentals</span></li>
+              <li><code>CIS 222</code><span>Computer Scripting</span></li>
+            </ul>
+            <div class="project-links">
+              <a href="https://catalog.nocccd.edu/fullerton-college/catalog-archives/fullerton_2019-2020.pdf#page=149">Fullerton certificate requirements ↗</a>
+              <a href="https://news.fullcoll.edu/securing-careers-fullerton-college-cyber-security-professor-anna-carlin/">Fullerton’s profile of Professor Carlin ↗</a>
+            </div>
+          </article>
+        </div>
       </section>
-      <div class="console-arrival" hidden>
-        <p class="console-desktop-cue">Choose <strong>Act</strong> or <strong>Learn</strong> on the monitor.</p>
-        <nav class="console-touch-links" data-compact-list="" aria-label="Open a project"><a href="act.html?project=surge#step-1">Surge ↗</a><a href="act.html?project=insight#step-1">Insight ↗</a><a href="learn.html?project=studystep#step-1">StudyStep ↗</a></nav>
-        <a href="#about">Continue to About ↓</a>
-      </div>
-      <div class="scene-grain" aria-hidden="true"></div>
-      <div class="ambient-grid" aria-hidden="true"></div><div class="journey-label" aria-hidden="true"><span id="journey-chapter">01 / INTENT</span><span id="journey-detail">A PROMPT BECOMES AN ACTION</span></div><div class="map-caption" aria-label="Simulated network activity"><div class="map-caption-title"><i></i><strong>SIMULATED NETWORK ACTIVITY</strong></div><div class="map-legend" aria-label="Illustrated severity"><span class="severity-low">LOW</span><span class="severity-elevated">ELEVATED</span><span class="severity-severe">SEVERE</span></div></div>
-      <div class="workstation" aria-hidden="true">
-        <div class="room-light"></div><div class="wall-seam seam-one"></div><div class="wall-seam seam-two"></div>
-        <div class="monitor monitor-left"><div class="mini-screen"><span class="screen-top">CONTEXT / UNTRUSTED</span><div class="mini-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="signal-wave"></div><span class="tiny">AUTOMATION / ADVERSARIAL INTENT</span></div><div class="stand"></div></div>
-        <div class="monitor monitor-main"><div class="monitor-bezel"><div class="ai-screen"><div class="screen-top"><span class="ai-glyph">✳</span> MODEL / UNNAMED <span class="screen-indicator">ILLUSTRATION</span></div><div class="ai-chat"><div class="chat-label">USER INPUT</div><p>Automate the abuse.<br>Make it scale.</p><div class="prompt-rule"></div><div class="prompt-bottom"><span class="prompt-status">REQUEST QUEUED</span><span class="enter-key">ENTER ↵</span></div></div><div class="screen-bottom"><span>01 / INTENT</span><span>SIMULATED INTERFACE</span></div></div></div><div class="stand main-stand"></div></div>
-        <div class="monitor monitor-right"><div class="mini-screen"><span class="screen-top">ACTIVITY / OUTPUT</span><div class="terminal-code">&gt; task_queue<br><span>request.pending</span><br><br>&gt; execution_context<br>scope: illustrative<br>network: disconnected<br><br><span class="code-cursor">_</span></div><div class="bar-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="stand"></div></div>
-        <div class="desk"><div class="desk-edge"></div></div><div class="keyboard"><div></div></div><div class="mouse"></div><div class="desk-glow"></div>
-      </div>
-      <div class="trace-scene" aria-hidden="true">
-        <svg class="trace-map" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="traceGradient"><stop stop-color="#ff6136" stop-opacity="0"/><stop offset=".5" stop-color="#ff6136"/><stop offset="1" stop-color="#ffb48b"/></linearGradient></defs><g class="trace-grid" stroke="#6e7766" stroke-opacity=".18" fill="none"><path d="M0 200H1400M0 400H1400M0 600H1400M200 0V800M400 0V800M600 0V800M800 0V800M1000 0V800M1200 0V800"/></g><g class="trace-lines" fill="none" stroke="url(#traceGradient)" stroke-width="1.5"><path d="M0 230H250L420 400H750L920 230H1400"/><path d="M0 610H180L390 400H750L1030 680H1400"/><path d="M0 400H1400"/><path d="M430 0V140L690 400L980 110H1400"/><path d="M560 800V590L750 400L1150 0"/></g><g class="trace-nodes" fill="#ff6136"><circle cx="420" cy="400" r="5"/><circle cx="750" cy="400" r="7"/><circle cx="920" cy="230" r="4"/></g><circle class="trace-halo" cx="750" cy="400" r="70" fill="none" stroke="#ff6136" stroke-opacity=".35"/></svg>
-        <div class="trace-chip chip-a"><span>01 / REQUEST</span>Intent becomes activity</div><div class="trace-chip chip-b"><span>02 / OBSERVE</span>Activity leaves evidence</div><div class="trace-chip chip-c"><span>03 / REVIEW</span>Context informs judgment</div>
-      </div>
-      <div class="defender-scene" aria-label="Defensive workstation">
-        <div class="defender-room" aria-hidden="true"><div class="defender-horizon"></div></div>
-        <div class="defender-monitor"><div class="defender-bezel">
-  <section class="console-section section-pad" id="console" aria-labelledby="console-title">
-    <div class="section-heading"><div><div class="eyebrow">THE RESPONSE / SELECT A WORKFLOW</div><h2 id="console-title">THE DEFENSIVE <em>CONSOLE.</em></h2></div><p>Evidence before confidence.</p></div>
-    <div class="project-console">
-      <div class="console-toolbar"><span><i class="orange-dot"></i> SM / PROJECT CONSOLE</span><span>PORTFOLIO INDEX — ACT + LEARN</span></div>
-      <div class="console-body">
-        <div class="project-sidebar" role="navigation" aria-label="Project workflows">
-          <a id="act-tab" class="project-tab active" href="act.html"><span class="tab-index">01 / INVESTIGATE</span><strong>ACT<span>↗</span></strong><span class="tab-desc">Security workflows</span><span class="tab-project">EXPLORE ACT →</span></a>
-          <a id="learn-tab" class="project-tab" href="learn.html"><span class="tab-index">02 / REVIEW</span><strong>LEARN<span>↗</span></strong><span class="tab-desc">AI + learning</span><span class="tab-project">EXPLORE LEARN →</span></a>
-          <div class="sidebar-note"><span class="crosshair">+</span><p>Inspect.<br>Understand.<br>Decide.</p></div>
+      <section id="investigations" data-side="north" aria-labelledby="investigations-heading" inert>
+        <div class="intro">
+          <h2 id="investigations-heading" tabindex="-1">Investigations<span>.</span></h2>
+          <p>See how I work</p>
         </div>
-        <div class="project-panel" id="act-panel" aria-label="Surge preview">
-          <div class="project-summary"><div><span class="eyebrow">SECURITY WORKFLOW APPLICATION / V0.4.5</span><h3>SURGE<span>↗</span></h3></div><p>Record a round, replay a finding, and link the evidence to a report.</p></div>
-          <a class="project-image" href="surge.html" aria-label="Explore Surge case study"><img src="assets/project-surge-review.png?v=3e9be6883129" alt="Actual Surge desktop interface showing an investigation and replay evidence" width="1360" height="920" loading="lazy"><span class="image-tag">RECORDED APPLICATION SCREENSHOT</span><span class="image-action">EXPLORE THE WORKFLOW ↗</span></a>
-          <div class="workflow-strip"><span>01 TELEMETRY</span><b>→</b><span>02 FINDINGS</span><b>→</b><span>03 REPLAY</span><b>→</b><span>04 REPORT</span></div>
-          <div class="project-actions"><a class="button" href="surge.html">OPEN CASE STUDY <span>↗</span></a><a class="text-link info-link" href="surge.html#info">INFO ↗</a><a class="text-link" href="https://github.com/seaboose/Surge">GITHUB ↗</a><a class="text-link" href="https://github.com/seaboose/Surge/releases/download/v0.4.5/Surge-0.4.5-Windows-x64.zip">WINDOWS DOWNLOAD ↓</a></div>
-          <p class="scope-note">APPLICATION / OWNED GAMEPLAY TELEMETRY</p>
+        <nav class="chapter-index" aria-label="Investigation categories">
+          <a href="#research" draggable="false">
+            <strong>Personal research</strong>
+            <span>Experiments with my own software.</span>
+          </a>
+          <a href="#demonstrations" draggable="false">
+            <strong>Knowledge demonstrations</strong>
+            <span>Published code and worked examples.</span>
+          </a>
+        </nav>
+        <div class="chapters" hidden>
+          <button class="return"><span aria-hidden="true">←</span> Investigations</button>
+          <article aria-labelledby="research" hidden>
+            <h3 id="research" tabindex="-1">Personal research</h3>
+            <p class="byline">Choose an experiment to inspect the evidence.</p>
+            <nav class="evidence-list" aria-label="Experiments">
+              <a href="#walking" data-entry draggable="false">
+                <small>Surge · Movement analysis</small>
+                <strong>A flagged step</strong>
+                <span>What can two recorded positions tell me about a player?</span>
+                <i aria-hidden="true">→</i>
+              </a>
+              <a href="#insight" draggable="false">
+                <small>Insight · Model evaluation</small>
+                <strong>The eight-second timer</strong>
+                <span>Test the rule a model recovered from my game against the one I wrote.</span>
+                <i aria-hidden="true">→</i>
+              </a>
+              <a href="#studystep" draggable="false">
+                <small>StudyStep · Learning with AI</small>
+                <strong>One explanation for every answer</strong>
+                <span>Compare the feedback on my practice card with a change I’d like to try.</span>
+                <i aria-hidden="true">→</i>
+              </a>
+            </nav>
+          </article>
+          <article aria-labelledby="demonstrations" hidden>
+            <h3 id="demonstrations" tabindex="-1">Knowledge demonstrations</h3>
+            <p class="byline">Choose a walkthrough or inspect the source.</p>
+            <nav class="evidence-list" aria-label="Published work">
+              <a href="insight.html#step-1" draggable="false">
+                <small>Program analysis · Interactive walkthrough</small>
+                <strong>Reading a cooldown check</strong>
+                <span>Find the exact moment a player can dash again. Compare the same timer in two builds.</span>
+                <i aria-hidden="true">↗</i>
+              </a>
+              <a href="surge.html#systems-evidence" draggable="false">
+                <small>C++ · Source and test results</small>
+                <strong>Checking a Windows library</strong>
+                <span>See how my collector distinguishes a match from a range it couldn’t read.</span>
+                <i aria-hidden="true">↗</i>
+              </a>
+            </nav>
+          </article>
+          <article aria-labelledby="walking" class="comparison" hidden>
+            <h3 id="walking" tabindex="-1">A flagged step</h3>
+            <p class="byline">Surge v0.4.5 · Movement analysis · SG-01</p>
+            <p>I wanted to see how much I could learn about a player's movement from a single alert. Surge flagged a step in an automated trial of <em>Survive</em>, my Unreal Engine game.</p>
+            <p>At 20.006 seconds, the character had moved farther than the walking rule allowed. Records 689 and 692 show positions 33.334 milliseconds apart.</p>
+            <div class="distance">
+              <p>Recorded <strong>20.000 cm</strong></p><i></i>
+              <p>Allowed <strong>16.167 cm</strong></p><i></i>
+            </div>
+            <div class="demo">
+              <p>Which sentence could you defend using those two positions?</p>
+              <div class="choices" role="group" aria-label="What does the measurement support?">
+                <button aria-pressed="false" data-result="I can check that. The distance between the two positions was about 3.83 cm over the limit.">The step exceeded the limit</button>
+                <button aria-pressed="false" data-rethink data-result="I set up this trial with a speed change. The two positions alone can’t tell you who was playing or what they intended.">The player intended to cheat</button>
+              </div>
+              <output></output>
+            </div>
+            <div class="journal">
+              <details>
+                <summary>What I could verify</summary>
+                <p>Both records showed walking. The gap fell inside the rule’s 15–150 millisecond window, so I could apply the walking allowance to this interval.</p>
+                <p>Codex helped me write a check that reads the exported coordinates and recalculates the straight-line distance. I still couldn’t draw you the exact path my character took between those positions.</p>
+                <p>I’d be comfortable defending that measurement in an incident report. I’d have a much harder time defending a conclusion about the person playing on that evidence alone.</p>
+                <a href="investigation/evidence/v0.4.5/demonstration-report.html#E1">Check the two records at E1 ↗</a>
+              </details>
+              <details>
+                <summary>Where I’d use AI</summary>
+                <p>I’d ask a model to find unusual intervals and cite the original records. I’d check the measurements myself. If a recording cuts out, I want to know when there’s too little evidence to draw a conclusion.</p>
+              </details>
+            </div>
+            <div class="project-links">
+              <a href="investigation/#recorded-tour">Watch the replay ↗</a>
+              <a href="mailto:sebastianmarquez.official@gmail.com?subject=Surge%20SG-01%20%7C%20v0.4.5">Question SG-01 by email ↗</a>
+            </div>
+          </article>
         </div>
-        <div class="project-panel" id="learn-panel" aria-label="StudyStep preview" hidden>
-          <div class="project-summary"><div><span class="eyebrow">CARD INDEX PREVIEW / V0.4.0</span><h3><img src="assets/studystep-icon.svg?v=3e9be6883129" width="32" height="32" alt="">STUDYSTEP</h3></div><p>Turn a source into practice, then choose what to study next.</p></div>
-          <a class="project-image" href="learn.html?project=studystep" aria-label="Explore the StudyStep Card Index walkthrough"><img src="assets/project-studystep-workspace.png?v=3e9be6883129" alt="StudyStep’s Card Index home with options to upload study material or search for a topic." width="1425" height="1054" loading="lazy"><span class="image-tag">CARD INDEX / DESKTOP PREVIEW</span><span class="image-action">EXPLORE THE WORKFLOW ↗</span></a>
-          <div class="workflow-strip"><span>SOURCES</span><b>→</b><span>STUDY SET</span><b>→</b><span>PRACTICE</span><b>→</b><span>NEXT ACTIVITY</span></div>
-          <div class="project-actions"><a class="button" href="studystep.html">OPEN PROJECT <span>↗</span></a><a class="text-link info-link" href="studystep.html#info">INFO ↗</a><a class="text-link" href="https://github.com/seaboose/StudyStep">GITHUB ↗</a><a class="text-link" href="https://github.com/seaboose/StudyStep/releases/download/v0.3.2/StudyStep-0.3.2-Windows-x64.zip">v0.4.0 PREVIEW · WINDOWS v0.3.2 ↓</a></div>
+      </section>
+      <section id="experience" data-side="south" aria-labelledby="experience-heading" inert>
+        <div class="intro">
+          <h2 id="experience-heading" tabindex="-1">Experience<span>.</span></h2>
         </div>
-      </div>
-      <div class="console-footer"><span>ACT / SECURITY WORKFLOWS</span><span>LEARN / MODEL-ASSISTED STUDY</span></div>
+        <nav class="chapter-index" aria-label="Experience details">
+          <a href="#resume" draggable="false">
+            <strong>Resume</strong>
+            <span>Work, projects and education · PDF and Word</span>
+          </a>
+          <a href="#lab" draggable="false">
+            <strong>Home lab</strong>
+            <span>Network administration and IT security</span>
+          </a>
+          <a href="#skills" draggable="false">
+            <strong>Skills</strong>
+            <span>Tools I use and where I practice</span>
+          </a>
+          <a href="#harness" draggable="false">
+            <strong>Agentic Harness</strong>
+            <span>My stack</span>
+          </a>
+        </nav>
+        <div class="chapters" hidden>
+          <button class="return"><span aria-hidden="true">←</span> Experience</button>
+          <article aria-labelledby="resume" hidden>
+            <h3 id="resume" tabindex="-1">Resume</h3>
+            <p class="byline">Sebastian Marquez · Information Security · Cal Poly Pomona</p>
+            <div class="project-links">
+              <a href="assets/sebastian-marquez-resume.pdf?v=3a9fa5422954" download>PDF ↓</a>
+              <a href="assets/sebastian-marquez-resume.docx?v=3a9fa5422954" download>Word ↓</a>
+              <a href="resume.html">Print version ↗</a>
+            </div>
+            <p>Choose a line to see the work behind it.</p>
+            <nav class="resume-work" aria-label="Evidence for my resume">
+              <h4>Selected projects</h4>
+              <a href="#walking"><strong>Surge</strong><small>Detection engineering</small>
+                <span>I traced a movement alert to two positions recorded 33 milliseconds apart.</span></a>
+              <a href="#insight"><strong>Insight</strong><small>Reverse engineering</small>
+                <span>I tested a model’s reading of a game timer. It got the exact deadline right and both sides of it wrong.</span></a>
+              <a href="#studystep"><strong>StudyStep</strong><small>Learning tools</small>
+                <span>I built a study app that lets me check an AI-generated question against the passage it came from.</span></a>
+              <h4>Experience</h4>
+              <a href="#operations" data-entry><strong>On-site security</strong><small>2019–2021</small>
+                <span>I recorded incidents and separated what I witnessed from what others reported.</span></a>
+              <a href="#banquet" data-entry><strong>Las Trancas Banquet Hall</strong><small>2017–2019</small>
+                <span>Security Operations · Guest and vendor access, event safety and equipment support.</span></a>
+              <a href="#lab"><strong>Home lab</strong><small>Linux and Windows</small>
+                <span>I checked network access and practiced restoring data in an isolated lab.</span></a>
+              <h4>Education</h4>
+              <a href="#coursework"><strong>M.S. in Information Security</strong><small>Expected June 2028</small>
+                <span>I reviewed the university’s AI guidelines and documented when a team might need approval.</span></a>
+              <a href="#undergrad"><strong>B.S. in Business Administration</strong><small>August 2023</small>
+                <span>Cal Poly Pomona · Computer Information Systems option · Cyber Security minor</span></a>
+              <a href="#community"><strong>Fullerton College</strong><small>Transfer coursework</small>
+                <span>Cyber Security Technician certificate program · Six courses</span></a>
+            </nav>
+          </article>
+          <article aria-labelledby="operations" hidden>
+            <h3 id="operations" tabindex="-1">On-site security</h3>
+            <p class="byline">Security operations · June 2019 – July 2021</p>
+            <p>I responded to safety incidents, documented witness accounts and passed my findings to staff handling follow-up investigations. In each report I had to separate what I’d seen firsthand from what someone had told me.</p>
+            <h4>From incident reports to detection</h4>
+            <p>The person reviewing my report often wasn’t there. I kept that reader in mind when I built Surge. A reviewer can follow a finding back to the exact event in the replay, even when several events share a timestamp.</p>
+            <p>A step that exceeds a limit is something I can measure. Why the player took it is a separate question.</p>
+            <div class="project-links">
+              <a href="#walking">Review a sample finding →</a>
+              <a href="resume.html">View resume ↗</a>
+            </div>
+          </article>
+          <article aria-labelledby="banquet" hidden>
+            <h3 id="banquet" tabindex="-1">Las Trancas Banquet Hall</h3>
+            <p class="byline">Security Operations · 2017–2019</p>
+            <p>I helped manage access to the venue while vendors set up and guests arrived. During events I monitored entrances and shared safety concerns with the event staff.</p>
+            <p>I also helped staff and vendors with equipment issues, including getting the right person involved when a problem needed more technical support.</p>
+          </article>
+          <article aria-labelledby="lab" hidden>
+            <h3 id="lab" tabindex="-1">Home lab</h3>
+            <p class="byline">Network administration and IT security · Windows and Linux</p>
+            <p>I practice the kind of problem that starts with “it worked yesterday.” If one computer can reach a service and another can’t, I want to narrow it down before I change a setting.</p>
+            <figure class="lab-map">
+              <figcaption>VirtualBox on my Windows PC <span>Select a node</span></figcaption>
+              <div class="choices" role="group" aria-label="Lab network. Four machines share the host-only switch. The recovery clone is disconnected.">
+                <button class="guest" aria-pressed="false" data-result="I moved DHCP from VirtualBox to my Windows domain controller. It also runs Active Directory and answers DNS queries for the domain.">
+                  <svg aria-hidden="true" viewBox="0 0 28 28"><rect x="3" y="4" width="22" height="8" rx="2"/><rect x="3" y="16" width="22" height="8" rx="2"/><path d="M7 8h1m4 0h1M7 20h1m4 0h1"/></svg>
+                  <span>Windows Server<small>AD · DNS · DHCP</small></span>
+                </button>
+                <button class="guest" aria-pressed="false" data-result="I joined the client to the domain and signed in with a domain account. Then I checked that the workstation received the screen lock policy.">
+                  <svg aria-hidden="true" viewBox="0 0 28 28"><rect x="2" y="4" width="24" height="16" rx="2"/><path d="M14 20v4m-5 0h10M2 16h24"/></svg>
+                  <span>Windows client<small>Domain member</small></span>
+                </button>
+                <button class="lab-switch" aria-pressed="true" data-result="This virtual switch connects the four machines to each other and to my PC. For updates I use separate NAT adapters where needed.">
+                  <svg aria-hidden="true" viewBox="0 0 28 28"><path d="M3 9h21m-5-5 5 5-5 5M25 19H4m5-5-5 5 5 5"/></svg>
+                  Host-only switch
+                </button>
+                <button class="guest" aria-pressed="false" data-result="I run Ansible from this workstation. After moving DHCP, I checked that both Ubuntu machines had leases from the Windows server.">
+                  <svg aria-hidden="true" viewBox="0 0 28 28"><rect x="2" y="4" width="24" height="20" rx="2"/><path d="m7 10 4 4-4 4m7 0h6"/></svg>
+                  <span>Ubuntu Desktop<small>Ansible control</small></span>
+                </button>
+                <button class="guest" aria-pressed="false" data-result="The workstation connects to this Ubuntu server over SSH. I used Ansible to check that the SSH service was running and configured to start at boot.">
+                  <svg aria-hidden="true" viewBox="0 0 28 28"><rect x="6" y="2" width="16" height="24" rx="2"/><path d="M10 7h8m-8 4h8m-8 10h1m4 0h3"/></svg>
+                  <span>Ubuntu Server<small>SSH target</small></span>
+                </button>
+                <button class="lab-clone" aria-pressed="false" data-result="I kept this copy of the Windows client offline because it retained the original machine’s identity. I practiced restoring files here without reconnecting it to the domain.">
+                  <svg aria-hidden="true" viewBox="0 0 28 28"><path d="M5 11h11v12H5zM10 8V5h13v12h-4"/></svg>
+                  Recovery clone <small>Disconnected</small>
+                </button>
+              </div>
+              <output aria-live="polite"></output>
+            </figure>
+            <div class="journal lab-notes">
+              <details>
+                <summary>DNS and DHCP · Where did this address come from?</summary>
+                <p>In my Windows domain I practiced moving DHCP to a different server. I check which server issued the lease and which DNS server the client uses. If the service works by address, I compare the name lookup with the address I expected.</p>
+              </details>
+              <details>
+                <summary>Active Directory · What can the help desk change?</summary>
+                <p>I grouped test accounts into organizational units and delegated password resets for one group. The part I care about is the boundary. The same help desk account should be able to reset a password in its unit and be refused outside it.</p>
+              </details>
+              <details>
+                <summary>Group Policy · Did the workstation get the setting?</summary>
+                <p>I practice applying a screen lock policy and checking what happens on the workstation. I use PowerShell to collect health information so I can compare the machine I’m troubleshooting with one that works.</p>
+              </details>
+              <details>
+                <summary>Ubuntu · Which services are reachable?</summary>
+                <p>I configured the firewall and set up key-based SSH access. I used Nmap to check reachability inside my lab and Wireshark to see what traffic actually crossed the network.</p>
+              </details>
+              <details>
+                <summary>Recovery · Did I get the right file back?</summary>
+                <p>I saved a sentence in a Windows virtual machine, took a snapshot and changed the wording. Then I tried to recover the original.</p>
+                <dl class="restore-check">
+                  <dt>Expected</dt><dd>The first sentence returns.</dd>
+                  <dt>First attempt</dt><dd>My edit was still there. I couldn’t establish why.</dd>
+                  <dt>Retest</dt><dd>I ran the restore separately and the original sentence returned.</dd>
+                </dl>
+                <p>For file recovery I also practice comparing SHA-256 hashes. Matching hashes give me evidence about the whole file, beyond the one line I can see.</p>
+              </details>
+            </div>
+            <div class="project-links">
+              <a href="#coursework">See my graduate coursework →</a>
+            </div>
+          </article>
+          <article aria-labelledby="skills" hidden>
+            <h3 id="skills" tabindex="-1">Skills</h3>
+            <p class="byline">Choose a tool to see where I used it and how I checked my work.</p>
+            <div class="skill-groups" role="group" aria-label="Filter skills by type of work">
+              <button aria-pressed="true" aria-controls="tools-0">Build<span>5</span></button>
+              <button aria-pressed="false" aria-controls="tools-1">Networks<span>6</span></button>
+              <button aria-pressed="false" aria-controls="tools-2">Delivery<span>6</span></button>
+              <button aria-pressed="false" aria-controls="tools-3">Testing<span>4</span></button>
+              <button aria-pressed="false" aria-controls="tools-4">Home lab<span>5</span></button>
+            </div>
+            <div id="tools-0" class="journal skill-list" role="group" aria-label="Build">
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#unrealengine"/></svg>
+                  <span><b>Unreal Engine</b><small>Gameplay telemetry</small></span>
+                </summary>
+                <p>I built <em>Survive</em> in Unreal Engine. Changing how fast my character could walk gave me a way to compare my inputs with the movement Surge recorded.</p>
+                <a class="skill-evidence" href="#surge">Inspect a step in Surge →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#cplusplus"/></svg>
+                  <span><b>C++</b><small>Windows memory checks</small></span>
+                </summary>
+                <p>I built a collector for Surge that checks parts of a loaded Windows library against known hashes. When my test made one of two ranges unreadable, the report needed to preserve that gap.</p>
+                <a class="skill-evidence" href="surge.html#systems-evidence">See the collector and source ↗</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#ghidra"/></svg>
+                  <span><b>Ghidra</b><small>Reverse engineering</small></span>
+                </summary>
+                <p>I compare the decompiler’s interpretation with the instructions in the file. To tell which instructions ran, I’d need a trace.</p>
+                <a class="skill-evidence" href="#insight">Follow the dash timer →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#python"/></svg>
+                  <span><b>Python</b><small>Replay and verification</small></span>
+                </summary>
+                <p>I use Python to check an alert against the original recording. Codex helped me write a test that repeats the distance calculation. I also used Python to parse XML, JSON and YAML in my networking labs.</p>
+                <a class="skill-evidence" href="#walking">See the measured step →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#visualstudiocode"/></svg>
+                  <span><b>VS Code</b><small>Python development</small></span>
+                </summary>
+                <p>I worked through functions and classes in the DEVASC virtual machine. Keeping the editor and terminal together made it easy to change one input and rerun the example.</p>
+                <a class="skill-evidence" href="#sdn-devnet">See the development lab →</a>
+              </details>
+            </div>
+            <div id="tools-1" class="journal skill-list" role="group" aria-label="Networks" hidden>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#cisco"/></svg>
+                  <span><b>Cisco DevNet</b><small>Developer labs</small></span>
+                </summary>
+                <p>I explored the Cisco developer resources and used the DEVASC environment for Python labs. I practiced pulling the same kind of information out of files with different structures.</p>
+                <a class="skill-evidence" href="#sdn-devnet">Explore my DevNet work →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#flask"/></svg>
+                  <span><b>Flask</b><small>Local API service</small></span>
+                </summary>
+                <p>I ran a local service that exposed the same math operations through different interfaces. That gave me a fixed result to check when the message format changed.</p>
+                <a class="skill-evidence" href="#sdn-apis">Compare the API exercises →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#curl"/></svg>
+                  <span><b>curl</b><small>API requests</small></span>
+                </summary>
+                <p>I sent requests to the lab service with curl and compared the response formats. It helped to see the raw reply before writing code to read it.</p>
+                <a class="skill-evidence" href="#sdn-apis">Review the API lab →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#gnubash"/></svg>
+                  <span><b>Linux shell</b><small>Log analysis</small></span>
+                </summary>
+                <p>I used grep to find relevant lines and awk and sed to extract fields. I checked the counts with sort, uniq and wc before writing a short report.</p>
+                <a class="skill-evidence" href="#sdn-logs">See the log exercises →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#ansible"/></svg>
+                  <span><b>Ansible</b><small>Host automation</small></span>
+                </summary>
+                <p>I used playbooks to collect host facts and create a dated backup. I checked the resulting files on the managed machine.</p>
+                <a class="skill-evidence" href="#sdn-ansible">Open the playbook notes →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#jinja"/></svg>
+                  <span><b>Jinja2</b><small>Dashboard templates</small></span>
+                </summary>
+                <p>I used a template to turn Ansible facts into a dashboard. I could check whether a value on the page came from the right host.</p>
+                <a class="skill-evidence" href="#sdn-ansible">Review the dashboard exercise →</a>
+              </details>
+            </div>
+            <div id="tools-2" class="journal skill-list" role="group" aria-label="Delivery" hidden>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#git"/></svg>
+                  <span><b>Git</b><small>Version control</small></span>
+                </summary>
+                <p>I use the diff to check exactly what changed between two runs. In my security assignment the second commit only updated dependency versions.</p>
+                <a class="skill-evidence" href="#sdn-checks">Compare the dependency update →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#github"/></svg>
+                  <span><b>GitHub</b><small>Source and history</small></span>
+                </summary>
+                <p>I kept a Python calculator and its tests together on GitHub. A reviewer can open the commit that introduced squaring and see the test I added for it.</p>
+                <a class="skill-evidence" href="#sdn-webex">Find the code and test →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#githubactions"/></svg>
+                  <span><b>GitHub Actions</b><small>Continuous integration</small></span>
+                </summary>
+                <p>I wired tests and security scans into a Python workflow. A successful run could still contain a failed scan.</p>
+                <a class="skill-evidence" href="#sdn-checks">Try the build checks →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#jenkins"/></svg>
+                  <span><b>Jenkins</b><small>Build pipelines</small></span>
+                </summary>
+                <p>I configured Jenkins to check out the calculator and run its unit tests. I wanted a failure to reach the team just as a successful build would.</p>
+                <a class="skill-evidence" href="#sdn-webex">See the pipeline →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#webex"/></svg>
+                  <span><b>Webex</b><small>Build notifications</small></span>
+                </summary>
+                <p>I configured the pipeline to post the build result to Webex. The notification step runs even after a failed test.</p>
+                <a class="skill-evidence" href="#sdn-webex">See when the notification runs →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#docker"/></svg>
+                  <span><b>Docker and Docker Hub</b><small>Container packaging</small></span>
+                </summary>
+                <p>I packaged a weather app, pushed the image to a private Docker Hub repository and ran the copy I pulled back down.</p>
+                <a class="skill-evidence" href="#sdn-docker">Read the container lab →</a>
+              </details>
+            </div>
+            <div id="tools-3" class="journal skill-list" role="group" aria-label="Testing" hidden>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#pytest"/></svg>
+                  <span><b>pytest</b><small>Python tests</small></span>
+                </summary>
+                <p>My workflow runs pytest before the security scans. I can follow a failed assertion back to the expected behavior in the test.</p>
+                <a class="skill-evidence" href="#sdn-checks">Check the test stage →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#safety"/></svg>
+                  <span><b>Safety</b><small>Dependency scanning</small></span>
+                </summary>
+                <p>I used Safety to check the Python packages listed in the requirements file. I’d need to read its output to know whether a dependency update resolved a finding.</p>
+                <a class="skill-evidence" href="#sdn-checks">Inspect the dependency check →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#bandit"/></svg>
+                  <span><b>Bandit</b><small>Static analysis</small></span>
+                </summary>
+                <p>I used Bandit to scan the Python source. The step could report a problem without blocking the build, so I checked how its result affected the job.</p>
+                <a class="skill-evidence" href="#sdn-checks">Inspect the source check →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#trivy"/></svg>
+                  <span><b>Trivy</b><small>Container scanning</small></span>
+                </summary>
+                <p>Our group added Trivy to a Docker workflow. I helped explain how an image scan could affect the release decision and what the notification should tell the team.</p>
+                <a class="skill-evidence" href="#sdn-trivy">See the team project →</a>
+              </details>
+            </div>
+            <div id="tools-4" class="journal skill-list" role="group" aria-label="Home lab" hidden>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#virtualbox"/></svg>
+                  <span><b>VirtualBox</b><small>Virtual networks</small></span>
+                </summary>
+                <p>I connected four guests to a host-only network. I kept my recovery clone disconnected so I could test a restore without putting a duplicate machine identity on the domain.</p>
+                <a class="skill-evidence" href="#lab">Explore the topology →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#windows11"/></svg>
+                  <span><b>Windows</b><small>Domain administration</small></span>
+                </summary>
+                <p>I practiced delegating password resets in Active Directory and checking Group Policy on a client. I also moved DHCP to the domain controller.</p>
+                <a class="skill-evidence" href="#lab">Find the Windows machines →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#ubuntu"/></svg>
+                  <span><b>Ubuntu</b><small>Linux administration</small></span>
+                </summary>
+                <p>I configured the firewall and set up key-based SSH access. One Ubuntu machine runs Ansible and the other receives its checks.</p>
+                <a class="skill-evidence" href="#lab">Find the two Ubuntu machines →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#wireshark"/></svg>
+                  <span><b>Wireshark</b><small>Traffic analysis</small></span>
+                </summary>
+                <p>After checking which services I could reach in my lab, I opened Wireshark to see the traffic behind those results.</p>
+                <a class="skill-evidence" href="#lab">See the network exercise →</a>
+              </details>
+              <details name="skill">
+                <summary>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=3a9fa5422954#nmap"/></svg>
+                  <span><b>Nmap</b><small>Network access checks</small></span>
+                </summary>
+                <p>I used Nmap in my home lab to check whether the services I could reach matched the access I’d intended to allow.</p>
+                <a class="skill-evidence" href="#lab">Review the firewall exercise →</a>
+              </details>
+            </div>
+            <details class="notes">
+              <summary>How do I know I can do it on my own?</summary>
+              <p>I change one detail and try the task again without my earlier solution. I’ll happily look up syntax. If I need a walkthrough or a model to decide what to try next, I’m still learning that part.</p>
+              <p>The part I find most useful is explaining how I checked the result, especially when it disagrees with what I expected.</p>
+            </details>
+            <h4>Where I practice</h4>
+            <nav class="project-links" aria-label="Practice profiles">
+              <a href="https://github.com/seaboose">GitHub ↗</a>
+              <a href="https://crackmes.one/user/seaboose">Crackmes.one ↗</a>
+              <a href="https://www.hackerrank.com/profile/marquez1">HackerRank ↗</a>
+              <a href="https://tryhackme.com/p/sebastianmarquez.official">TryHackMe ↗</a>
+              <a href="https://profile.hackthebox.com/profile/01a1c939-ff1c-70f8-b4e8-145156724437">Hack The Box · seaboose ↗</a>
+            </nav>
+          </article>
+          <article aria-labelledby="harness" hidden>
+            <h3 id="harness" tabindex="-1">Agentic Harness</h3>
+            <p class="byline">My stack</p>
+            <p>My hardware is a little dated, so memory limits the size of the models I can run locally and how much context they get. I give my local reviewer one change at a time.</p>
+            <p>Before I hand a task to OpenCode, I decide what result would prove the change wrong. Select a role to follow the handoff.</p>
+            <div class="demo stack-flow">
+              <div class="caption">OpenCode <span>Configured workflow</span></div>
+              <div class="choices" role="group" aria-label="Follow a task through the OpenCode hierarchy">
+                <button aria-pressed="true" data-result="DeepSeek V4.1 Flash breaks the question into one to three steps. The planner records a checklist in Obsidian and hands one step to the worker.">Planner</button>
+                <button aria-pressed="false" data-result="A separate DeepSeek V4.1 Flash agent handles one assignment. It passes its changes and the results of its checks to the local reviewer.">Worker</button>
+                <button aria-pressed="false" data-result="Qwen3 8B runs locally through Ollama. It can question the changes and check their scope. It has read-only access and cannot assign more work.">Reviewer</button>
+                <button aria-pressed="false" data-result="I check the evidence against the original request. If a review is missing, the step stays open. I decide whether to continue after each reviewed step.">Me</button>
+              </div>
+              <output></output>
+            </div>
+            <p>I allow up to two rounds of corrections before stopping to look at the problem myself. I’ve checked the configuration. A live test of the full sequence is still pending.</p>
+            <div class="journal stack-tools">
+              <details>
+                <summary>Planning and voice input</summary>
+                <p>I use Obsidian for the checklist. OpenCode also has a coordinator role for organizing separate tasks. When I’d rather talk through an idea, <a href="https://docs.openwhispr.com/guides/dictation">OpenWhispr</a> gives me a dictation tool. I can edit the request before handing it over.</p>
+              </details>
+              <details>
+                <summary>Independent checks · Codex and Gemini</summary>
+                <p>I use Codex for routine checks on my projects. With a second model, I’m interested in what it notices before it sees the first answer. I can request a separate Gemini review and compare the evidence myself.</p>
+                <p>These are separate requests. A missing local review stays pending.</p>
+              </details>
+              <details>
+                <summary>Checks I’ve run · pytest and GitHub Actions</summary>
+                <p>In my <a href="https://github.com/seaboose/security-ci-assignment/blob/master/.github/workflows/security-ci.yml">Python workflow</a>, tests could fail the build while security scans could report findings and let it pass. That distinction matters when I ask an agent whether a change is safe to keep. I want to see the check it ran and what would have made that check fail.</p>
+              </details>
+              <details>
+                <summary>Independent models · A blind comparison</summary>
+                <p>I gave Qwen3 8B the compiled timer from my game without the source. Across four scored attempts it got the same 3 of 9 cases right. Every correct answer fell exactly on a deadline. <a href="#insight">Try the timer →</a></p>
+                <p>Next I’d compare <a href="https://huggingface.co/microsoft/Phi-4-mini-instruct">Phi-4 Mini</a> and <a href="https://huggingface.co/google/gemma-3-4b-it">Gemma 3 4B</a> one at a time. Each would get the same example in a fresh session, without access to the other model’s reasoning or my tools.</p>
+                <p>For the offensive perspective, I’d ask what rule each model can recover from my own compiled example. For the defensive review, I’d check each prediction against the running program. The plain build is my baseline. If a model already misreads it, I can’t credit obfuscation or virtualization for the mistake.</p>
+              </details>
+              <details>
+                <summary>Next experiment · Measuring the cost of a run</summary>
+                <p>I want to use <a href="https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-analyzer">Windows Performance Analyzer</a> to inspect CPU time and memory pressure during local inference. I’d compare a cold start with a repeat run on the same input.</p>
+                <p>I’d record the build hash and model version with each result. A timeout would stay separate from a wrong answer. That way I can tell when the hardware limited a run and when the model misread the rule.</p>
+              </details>
+              <details>
+                <summary>API experiments · Claude and Gemini</summary>
+                <p>I want to give the <a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">Claude Messages API</a> and the <a href="https://ai.google.dev/gemini-api/docs/function-calling">Gemini API</a> the same small, synthetic recording. I’d ask each model to return the event it flagged and explain which rule it thinks applied.</p>
+                <p>My test would check the event against the recording first. Then I’d swap the explanations between the models and see if either changed its answer without new evidence.</p>
+              </details>
+              <details>
+                <summary>Tracing and evaluation · LangSmith</summary>
+                <p>I’d use <a href="https://docs.langchain.com/langsmith/observability">LangSmith</a> to trace a test request through each model and tool call, then compare runs against known answers. I want to know exactly where a bad assumption first entered the conversation.</p>
+                <p>These are proposed integrations. This page sends no prompts to a model or tracing service.</p>
+              </details>
+            </div>
+            <div class="pending">
+              <h4>What I’m curious about</h4>
+              <ul>
+                <li>With more GPU memory, would a larger local reviewer catch a mistake the smaller model missed? I’d compare the same examples and time each review.</li>
+                <li>How often does a second model agree with a confident explanation it would have challenged on its own?</li>
+                <li>In <a href="#surge">Surge</a>, how much of a recording can I leave out before the reviewer starts guessing why an alert fired?</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="about" aria-labelledby="about-heading" inert>
+        <header>
+          <p class="byline">Seaboose</p>
+          <h2 id="about-heading" tabindex="-1">Sebastian<br>Marquez<span>.</span></h2>
+          <p><em>Information Security Graduate Student at Cal Poly Pomona</em></p>
+          <a class="resume" href="resume.html">View resume ↗</a>
+        </header>
+        <div class="intro">
+          <p>You’d think, given the address of this website, that Seaboose would be my first choice of username.</p>
+          <p>I usually try Cbas first.</p>
+          <p>It’s short, and it sounds a lot like Sebas, which my mother loved to call me. She swears to this day that Sebastian, the crab from <em>The Little Mermaid</em>, was the inspiration behind my name. Funnily enough, quite a few of my nicknames have ended up being sea-related.</p>
+          <p>Somewhere along the way, Cbas became Seabass, which eventually became Seaboose, and it sort of stuck.</p>
+          <p>I’ve always enjoyed giving people the freedom to play with my name. What someone chooses to call me tends to reveal a little about their own personality.</p>
+        </div>
+        <article>
+          <h3>Growing up</h3>
+          <p>I got my start in tech translating setup guides from English to Spanish for my parents. I’d usually end up tinkering with whatever we were trying to set up. That made me the designated tech support for the household.</p>
+          <p>My brother was the person I most wanted to beat and the first person I’d go looking for when I wanted to play. For someone so concerned with winning, I couldn’t tell you who won any of those football games with my brother and cousins in Mexico. I could tell you exactly who I’d like to play another one with.</p>
+          <p>My brother and I also took a liking to a Nintendo 64 originally intended for my father.</p>
+          <p>By the time I was playing <em>Call of Duty 4</em> and <em>Halo 3</em> competitively, I was learning about NAT types and trying to shave a few milliseconds off the delay between me pressing a button and the game responding. Getting knocked offline during a match certainly added to my interest in networking.</p>
+          <p>Then I discovered <em>League of Legends</em>.</p>
+          <p>I wanted to see just how bare-bones I could make a laptop to squeeze a few more frames out of it.</p>
+          <p>That laptop also belonged to my father.</p>
+          <p>These days a game with my brother is often an excuse to catch up. We’ll grab coffee and go for a walk. Which direction we take occasionally depends on the whereabouts of a Pokemon.</p>
+        </article>
+        <article>
+          <h3>Behind the scenes</h3>
+          <p>My brother and I grew up bigger than most kids our age. We tended to fall into a protective role with our friends. I eventually started doing security work.</p>
+          <p>The security operations I’ve been part of gave me an appreciation for how much goes into an experience someone else gets to enjoy.</p>
+          <p>For me, it might have been another shift. For a family walking through the gates, it could have been a day they’d looked forward to for months. I liked knowing that if I did my job well, they could spend the day blissfully unaware of what I’d spent mine worrying about.</p>
+          <p>There’s a sort of beauty to that. Honor without being acknowledged.</p>
+          <p>I often wonder how many of the experiences I take for granted depend on someone doing something incredibly niche that I know absolutely nothing about.</p>
+        </article>
+        <article>
+          <h3>A growing curiosity</h3>
+          <p>I tend to treat AI as a sort of coworker. Sometimes I’ve been staring at my own code long enough that I’m reading what I meant to write.</p>
+          <p>I leaned on Codex to get my projects off the ground. I still use it for routine testing. As I learn, I find myself taking over more of the code and questioning some of the decisions I’d been perfectly happy with a few months earlier.</p>
+          <p>I’m also fascinated by how confidently a model can be wrong. Occasionally at my own expense.</p>
+        </article>
+        <article>
+          <h3>Putting it into practice</h3>
+          <p>I’ve been on the receiving end of enough connection issues to wonder what one of my bad games might look like to the person reviewing a report. How much could they tell from the recording alone?</p>
+          <p>I started working on Surge to study the records a game keeps as you play. I ended up building my own game in Unreal Engine so I could compare what Surge flagged with what I knew I’d done.</p>
+          <p>I got so caught up in reading telemetry from live gaming sessions that I overlooked how my software handled executables. During a test in a virtual machine, I watched Surge run a known malicious file. The session ended almost immediately.</p>
+          <p>I had measured the bytes I got back and missed a side effect. <a href="#surge">I wrote down the follow-up check I still need to run.</a></p>
+          <p>I’d spent all that time questioning what a player could get away with in my game. I should’ve been asking what a file could get away with in my software.</p>
+        </article>
+        <article>
+          <h3>Where I’m headed</h3>
+          <p>I studied Computer Information Systems at Cal Poly Pomona and earned my B.S. in Business Administration in 2023. I minored in Cyber Security. I’ve since returned to pursue my master’s in Information Security.</p>
+          <p>I wanted more hands-on experience with what I’d been studying on my own. I also missed hearing how someone else would go about solving the same problem.</p>
+          <p>These days I’m drawn to detection engineering and reverse engineering. I’d love to find out where I can take the two together.</p>
+          <p>It’s funny to think about how much time I spent as a teenager trying to squeeze a few more frames out of a video game, considering how much enjoyment I now get out of investigating 33 milliseconds of recorded gameplay.</p>
+        </article>
+        <nav class="bio-links" id="bio-links" aria-label="Resume and contact" tabindex="-1">
+          <div class="files">
+            <span>Resume</span>
+            <a href="assets/sebastian-marquez-resume.docx?v=3a9fa5422954" download aria-label="Download resume (DOCX)">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.65"><path d="M4 2h11l5 5v15H4zM15 2v6h5M7.5 10l2.2 8 2.3-6.5 2.3 6.5 2.2-8"/></svg>
+              DOCX
+            </a>
+            <a href="assets/sebastian-marquez-resume.pdf?v=3a9fa5422954" download aria-label="Download resume (PDF)">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.65"><path d="M4 2h11l5 5v15H4zM15 2v6h5"/><path stroke-width="1.25" d="M11 7c-2 0 1 9 5 9 3 0 0-4-7 0-4 2-2 5 0 2 2-3 5-11 2-11Z"/></svg>
+              PDF
+            </a>
+          </div>
+          <div>
+            <a href="https://github.com/seaboose">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/smarquez-infosec/">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h20v20H2z"/><path fill="#020608" d="M5.5 10h3v9h-3zm1.5-5a1.6 1.6 0 1 0 0 3.2A1.6 1.6 0 0 0 7 5zm3.5 5h2.8v1.2c.7-1 1.5-1.5 2.9-1.5 2.2 0 3.3 1.3 3.3 4.1V19h-3v-5.2c0-1.4-.4-2-1.5-2-1 0-1.6.7-1.6 2V19h-2.9z"/></svg>
+              LinkedIn
+            </a>
+            <a href="mailto:sebastianmarquez.official@gmail.com">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+              Email
+            </a>
+          </div>
+        </nav>
+      </section>
+      <nav id="neurons" aria-label="Biography chapters"></nav>
     </div>
-  </section>
-
-        </div><div class="defender-led" aria-hidden="true">SM / DEFENSIVE WORKSTATION <i></i></div><div class="defender-stand" aria-hidden="true"></div></div>
-      </div>
-      <svg class="event-flight" aria-hidden="true"><defs><filter id="eventGlow"><feGaussianBlur stdDeviation="5"/></filter></defs><path class="flight-trail" fill="none"/><circle class="event-aura" r="13" filter="url(#eventGlow)"/><circle class="event-packet" r="5"/></svg>
-      <div class="story-copy opening-copy"><div class="eyebrow"><span class="orange-dot"></span> A CHANGING THREAT LANDSCAPE</div><p class="hero-identity">Information Security graduate student building tools for investigation and source-backed learning.</p><h2>THE INTENT IS HUMAN.<br>THE SCALE IS <em>ARTIFICIAL.</em></h2><div class="hero-bottom"><p>AI can amplify malicious intent.<br>Defense starts with understanding the evidence.</p><div class="hero-actions"><a class="text-link" href="investigation/#recorded-tour">WATCH SURGE DEMO <span>↗</span></a><a class="text-link" href="#console">EXPLORE PROJECTS <span>↗</span></a></div></div></div>
-      <div class="story-copy trace-copy"><div class="eyebrow">03 / ACROSS THE NETWORK</div><h2>ONE CONNECTION.<br><em>GLOBAL REACH.</em></h2><p class="map-threat-fact">In 2025, the FBI received 22,364 AI-related complaints with more than $893 million in reported losses.</p><a class="map-fact-source" href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf#page=39" target="_blank" rel="noopener noreferrer">SOURCE: FBI IC3 / 2025 REPORT · P. 39 ↗</a><p class="map-defense-takeaway" style="font-size:11px;line-height:1.5;margin-top:10px;color:#ccd2c4">Defense needs people who question, investigate, and respond.</p></div>
-      <div class="story-copy defense-copy"><div class="eyebrow">04 / THE DEFENSIVE WORKSTATION</div><h2>FROM SERVER<br><em>TO DEFENDER.</em></h2></div>
-      <div class="story-meta"><span class="scenario-label">ILLUSTRATED NETWORK JOURNEY · <a href="?view=static#story">SIMPLE VIEW ↗</a></span><span class="scroll-cue">SCROLL TO TRACE <span>↓</span></span></div>
-      <div class="story-rail" aria-hidden="true"><span id="scene-number">01</span><div><i></i></div><span id="scene-total">05</span></div>
-      <a href="#console" class="story-skip">SKIP INTRO ↘</a>
+  </main>
+  <dialog id="evidence" aria-labelledby="evidence-title" aria-describedby="evidence-note">
+    <div class="viewer-head">
+      <strong id="evidence-title"></strong>
+      <form method="dialog"><button autofocus aria-label="Close screenshot">Close ×</button></form>
     </div>
-  </section>
-<!-- SHARED PROFILE START -->
-<div class="shared-profile">
-  <section class="profile-principle" aria-labelledby="principle-title"><span class="profile-eyebrow">THE PRINCIPLE / BEYOND THE INTERFACE</span><h2 id="principle-title">CONFIDENCE COMES<br>WITH <em>CONTEXT.</em></h2><div class="profile-principles"><article><span>01 / VISIBILITY</span><h3>Make it inspectable.</h3><p>Connect findings to their sources.</p></article><article><span>02 / BOUNDARIES</span><h3>State what is known.</h3><p>Make evidence and scope clear.</p></article><article><span>03 / JUDGMENT</span><h3>Keep people involved.</h3><p>Make review part of the workflow.</p></article></div></section>
-  <section class="profile-about" id="about" aria-labelledby="about-title">
-    <div class="profile-intro">
-      <span class="profile-eyebrow">THE PERSON / BEHIND THE WORK</span>
-      <h2 id="about-title"><span class="profile-name-line">SEBASTIAN</span><span class="profile-nickname">“seaboose”</span><em class="profile-name-line">MARQUEZ.</em></h2>
-      <p>I’m studying for a master’s in information security. I like building small experiments where I can tell when I got something wrong.</p>
-      <div class="profile-resume-links"><a href="resume.html" class="profile-link">VIEW RÉSUMÉ →</a><a href="assets/sebastian-marquez-resume.pdf?v=3e9be6883129" class="profile-link">PDF ↓</a><a href="assets/sebastian-marquez-resume.docx?v=3e9be6883129" class="profile-link">DOCX ↓</a></div>
-      <span class="profile-download-note">A broader view of my background and work.</span>
+    <div class="viewport" role="region" aria-label="Screenshot detail" tabindex="0">
+      <div class="frame"><img alt=""><span class="mark"></span></div>
     </div>
-    <div class="profile-detail">
-      <div class="profile-tabs" role="tablist" aria-label="Career overview">
-        <button id="profile-tab" type="button" role="tab" aria-selected="true" aria-controls="profile-panel">CAREER BRIEF</button>
-        <button id="experience-tab" type="button" role="tab" aria-selected="false" aria-controls="experience-panel" tabindex="-1">EXPERIENCE</button>
-        <button id="course-tab" type="button" role="tab" aria-selected="false" aria-controls="course-panel" tabindex="-1">COURSE OUTLINE</button>
-      </div>
-      <div id="profile-panel" class="profile-panel career-brief" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
-        <span class="profile-eyebrow">EARLY CAREER / SECURITY</span>
-        <h3>What am I<br>learning?</h3>
-        <p>I’ve had to explain incidents at work. Now I’m learning how to make a piece of software show its own evidence.</p>
-        <div class="career-lenses" role="tablist" aria-label="Explore my security interests">
-          <button id="engineering-lens" type="button" role="tab" aria-selected="true" aria-controls="engineering-evidence">ENGINEERING</button>
-          <button id="operations-lens" type="button" role="tab" aria-selected="false" aria-controls="operations-evidence" tabindex="-1">OPERATIONS</button>
-          <button id="assurance-lens" type="button" role="tab" aria-selected="false" aria-controls="assurance-evidence" tabindex="-1">RISK &amp; ASSURANCE</button>
+    <div class="viewer-tools">
+      <button id="fit-image">Full image</button>
+      <button id="next-mark">Next detail →</button>
+    </div>
+    <p id="evidence-note" aria-live="polite"></p>
+  </dialog>
+  <footer>
+    <button id="back" hidden aria-label="Back to center" title="Back to center"></button>
+    <div id="help">
+      <button id="info" aria-label="How to explore and settings" aria-controls="instructions" aria-expanded="false"><i>i</i></button>
+      <div id="instructions" role="region" aria-label="Explore and settings" hidden>
+        <strong>How to explore</strong>
+        <p>I’m Sebastian. I build tools to study what happens in games and how the code behind them works.</p>
+        <p class="still-help">Choose a section below or use the arrow keys. Click the eye at the center for my story. Esc takes you back.</p>
+        <p class="motion-help">Circle the eye or swipe to preview a section. Click or tap the glowing title to open it. Inside, pause at an edge to see the next title. Your page stays put until you choose it.</p>
+        <p class="motion-help">Click the eye at the center for my story. Arrow keys preview a section. Enter opens it. Esc takes you back.</p>
+        <nav id="destinations" aria-label="Choose a section"></nav>
+        <div class="shortcuts">
+          <a href="#about">Biography</a>
+          <a href="#resume">Resume →</a>
         </div>
-        <div class="career-evidence" id="engineering-evidence" role="tabpanel" aria-labelledby="engineering-lens" tabindex="0">
-          <span class="career-proof-type">EVIDENCE / SOFTWARE PROJECTS</span>
-          <h4>Can someone check my work?</h4>
-          <p>I followed a link in an early Surge report and found the fire event at tick 123. Then I wondered what would happen if the hit landed on that same tick. Which one would the link open?</p>
-          <p>I used Codex to help implement the replay controls and test that distinction. The walking example on this page comes from a separate automated trial.</p>
-          <div class="career-evidence-links"><a href="act.html?project=surge">EXPLORE SURGE ↗</a><a href="act.html?project=insight#step-1">EXPLORE INSIGHT ↗</a><a href="learn.html?project=studystep">EXPLORE STUDYSTEP ↗</a></div>
+        <div class="controls">
+          <button id="sound" aria-pressed="false">
+            <svg width="19" height="18" viewBox="0 0 19 18" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M1 7v4 M5 4v10 M9 1v16 M13 5v8 M17 7v4"/>
+            </svg>
+            <span>Sound off</span>
+          </button>
+          <button id="motion" aria-label="Pause motion"><i></i><span>Pause motion</span></button>
         </div>
-        <div class="career-evidence" id="operations-evidence" role="tabpanel" aria-labelledby="operations-lens" tabindex="0" hidden>
-          <span class="career-proof-type">EVIDENCE / SECURITY OFFICER EXPERIENCE</span>
-          <h4>What did I see firsthand?</h4>
-          <p>At Knott’s Berry Farm, I recorded incidents and witness accounts, escalated safety concerns, and handled difficult guest interactions.</p>
-          <ul><li>Clear reporting and staff coordination</li><li>Calm communication under pressure</li></ul>
-          <div class="career-evidence-links"><a href="#experience-panel" data-open-experience>VIEW WORK EXPERIENCE →</a></div>
-        </div>
-        <div class="career-evidence" id="assurance-evidence" role="tabpanel" aria-labelledby="assurance-lens" tabindex="0" hidden>
-          <span class="career-proof-type">EVIDENCE / CURRENT STUDY + PROJECT DESIGN</span>
-          <h4>What would I need to verify this?</h4>
-          <p>I’m studying IT auditing. One example I keep coming back to is a Windows restore I tried in my lab. I needed to open the saved file to find out whether I’d actually recovered it.</p>
-          <p><a href="https://github.com/seaboose/seaboose/blob/main/lab-recovery.md">Read my restore notes ↗</a></p>
-          <ul><li>GBA 5100 and GBA 6270 · in progress</li><li>Interest in governance, auditing, and secure AI</li></ul>
-          <div class="career-evidence-links"><a href="#course-panel" data-open-courses>EXPLORE COURSEWORK →</a><a href="learn.html?project=studystep#step-5">REVIEW SOURCE UPDATES ↗</a></div>
-        </div>
-        <div class="career-brief-footer"><span>M.S. INFORMATION SECURITY</span><span>Cal Poly Pomona · Expected June 2028</span></div>
-      </div>
-      <div id="experience-panel" class="profile-panel" role="tabpanel" aria-labelledby="experience-tab" tabindex="0" hidden>
-        <span class="profile-eyebrow">EXPERIENCE / A GROWING FOUNDATION</span>
-        <div class="career-timeline">
-          <article><span class="career-date">ONGOING / PERSONAL PROJECTS</span><h3>Surge, Insight &amp; StudyStep</h3><p>Building desktop tools for telemetry review, binary analysis, and source-linked learning.</p><a href="https://github.com/seaboose" class="profile-link">EXPLORE THE SOURCE ↗</a></article>
-          <article><span class="career-date">AUG 2023 / EDUCATION</span><h3>Computer Information Systems</h3><p>Bachelor of Business · Cyber Security minor<br>Cal Poly Pomona</p></article>
-          <article><span class="career-date">JUN 2019 — JUL 2021 / WORK</span><h3>Security Officer</h3><strong>Knott’s Berry Farm</strong><p>Incident reporting, witness information, safety escalation, and guest communication.</p></article>
-        </div>
-        <div class="career-language">COMMUNICATION <span>English + Spanish</span></div>
-      </div>
-      <div id="course-panel" class="profile-panel" role="tabpanel" aria-labelledby="course-tab" tabindex="0" hidden>
-        <div class="course-overview"><span class="profile-eyebrow">MSIS / FALL 2026 COHORT</span><p data-course-summary>2 in progress · 8 planned</p><span class="course-standing-date">STANDING UPDATED / NOV 2026</span></div>
-        <nav class="course-term-nav" aria-label="Course terms" data-course-nav></nav><div class="course-scroll" tabindex="0" aria-label="Scroll through the program course outline" data-course-list></div><div class="course-bottom"><span>SCROLL TO EXPLORE ↓</span><a href="https://www.cpp.edu/cba/sgsb/curriculum/msis-online-curriculum.shtml">OFFICIAL CURRICULUM ↗</a></div>
+        <label class="level">Volume <input id="volume" type="range" min="0" max="100" value="45" aria-label="Volume"></label>
+        <button id="replay" hidden>Replay the hint</button>
       </div>
     </div>
-  </section>
-  <section class="profile-contact"><span class="profile-eyebrow">NEXT / START A CONVERSATION</span><h2>LET’S BUILD WITH<br><em>INTENTION.</em></h2><a class="profile-email" href="mailto:sebastianmarquez.official@gmail.com">sebastianmarquez.official@gmail.com ↗</a><div class="profile-contact-links"><a href="https://github.com/seaboose">GITHUB ↗</a><a href="resume.html">VIEW RÉSUMÉ →</a><a href="index.html#console">BACK TO CONSOLE ↑</a></div></section>
-</div>
-
-<!-- SHARED PROFILE END -->
-</main>
-<footer class="site-footer"><span>© 2026 SEBASTIAN “seaboose” MARQUEZ</span><span>INFORMATION SECURITY / ALWAYS LEARNING</span><span>BUILT TO BE INSPECTED.</span></footer>
-<script>
-// Restore the last console frame before asynchronous scene initialization on browser Back.
-try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&performance.getEntriesByType('navigation')[0]?.type==='back_forward'&&history.state?.traceResume){const frame=JSON.parse(sessionStorage.getItem('portfolio:console-frame')||'null'),stage=document.querySelector('.story-stage');if(frame&&frame.release===document.querySelector('meta[name="portfolio-release"]')?.content&&frame.width===stage.clientWidth&&frame.height===stage.clientHeight&&/^data:image\/webp;base64,/.test(frame.image)&&/^matrix3d\([-\d.e,\s]+\)$/.test(frame.transform)){document.documentElement.classList.add('scene-restoring');document.querySelector('.scene-resume').style.backgroundImage=`url("${frame.image}")`;const screen=document.querySelector('.terminal-launchpad');screen.style.transform=frame.transform;screen.style.display='block';document.querySelector('.trace-controls').hidden=false;document.querySelector('#replay-trace').hidden=false;}}}catch{}
-</script>
-<noscript><style>.story{height:auto!important}.story-stage{position:relative!important;height:auto!important;min-height:100svh!important}.story-stage>*:not(.static-story){display:none!important}.story-stage:after{display:none!important}.static-story{display:grid!important}</style></noscript>
-</body></html>
+  </footer>
+  <script defer src="connection.js?v=3a9fa5422954"></script>
+</body>
+</html>

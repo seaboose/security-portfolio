@@ -1,25 +1,22 @@
 # Sebastian Marquez · Information security
 
-## Why open with a single step?
+[Portfolio](https://seaboose.me/) · [Software](https://seaboose.me/#software) · [Investigations](https://seaboose.me/#investigations) · [Academics](https://seaboose.me/#academics) · [Experience](https://seaboose.me/#experience) · [Resume](https://seaboose.me/resume.html)
 
-I changed the speed in a game I built and got a flag. That part was easy to predict. What I wanted to know was whether I could give somebody else enough information to check the flag without taking my word for it.
+> [!NOTE]
+> **HTTPS update pending.** Please use [https://seaboose.me/](https://seaboose.me/). I’ve contacted GitHub Support about certificate coverage for the www address. Until that’s resolved, a browser may show a warning there. If you see one, use the link above instead of bypassing it.
 
-[Open the measurement](https://seaboose.me/). Try **Records** to see the two positions and **Rule** to check when the walking limit applies. The [saved report](https://seaboose.github.io/Surge/Example/report.html#E1) and the [eligibility check](https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/telemetry/prepare_v2.py#L135-L143) are the parts I would compare first. The network animation further down uses simulated traffic.
+## What can you try?
 
-## Which version am I looking at?
+- [Surge](https://seaboose.me/surge.html) follows a movement alert from the game to its evidence. Try the [recorded trial](https://seaboose.me/investigation/#recorded-tour) or check the [original interval](https://seaboose.me/investigation/evidence/v0.4.5/demonstration-report.html#E1). The public download is [v0.4.5](https://github.com/seaboose/Surge/releases/tag/v0.4.5). I’m testing the [v0.4.6 candidate](https://github.com/seaboose/Surge).
+- [Insight](https://seaboose.me/insight.html) follows an eight-second cooldown into the compiled program. The recordings show [v0.1.0-preview.1](https://github.com/seaboose/Insight/releases/tag/v0.1.0-preview.1). The [current source](https://github.com/seaboose/Insight) works independently of Surge.
+- [StudyStep](https://seaboose.me/studystep.html) uses a networking lesson to explore recall and review. The screenshots show the [v0.4.0 preview](https://github.com/seaboose/StudyStep). The [public download](https://github.com/seaboose/StudyStep/releases/tag/v0.3.2) is v0.3.2.
 
-- [Surge v0.4.5](https://seaboose.me/act.html?project=surge#step-1) follows a movement measurement back to its recording.
-- [Insight v0.1.0-preview.1](https://seaboose.me/act.html?project=insight#step-1) asks when a cooldown ends. That exercise runs on its own. The [second exercise](https://seaboose.me/act.html?project=insight#step-3) needs the Surge 0.4.5-acceptance.1 receiver in the preview's Surge folder. The regular Surge download lacks those commands.
-- [StudyStep](https://seaboose.me/learn.html?project=studystep#step-1) shows the [v0.4.0 preview](https://github.com/seaboose/StudyStep/tree/dev/studystep-0.4.0). The [public download is v0.3.2](https://github.com/seaboose/StudyStep/releases/tag/v0.3.2).
+## How do I check the site?
 
-## What if I change the diagram and get the numbers wrong?
+Run `node tools/check.mjs` with Node 22 or newer. The check follows local links, checks the coursework and release labels, and recalculates the movement shown in the interactive E1 example from the exported report.
 
-I used Codex to help build the controls and write a check that reads the original report. It calculates the distance from the recorded coordinates and compares the result with the page. I can still draw the wrong conclusion from a correct diagram, so I left the source open for anyone who wants to question it.
+To preview the site, serve the repository root with `python -m http.server 8000 --bind 127.0.0.1` and open the local address. GitHub Pages serves this directory directly.
 
-## Local review
+## Credits
 
-Serve this directory with `python -m http.server 4216 --bind 127.0.0.1` and visit [the preview](http://127.0.0.1:4216/). GitHub Pages serves the same static files.
-
-Run `node tools/check.mjs` with Node 22 or newer. The offline checks compare the shared profile, project links, media, release labels and cited measurements. They do not contact GitHub.
-
-Edit `assets/profile-sections.html` once and run `node tools/check.mjs --sync` to refresh the three page copies. Edit walkthroughs in `project-catalog.json` and keep the static first steps, project links and downloads aligned. Review each recording against the version it shows before updating its label. Course details live in `course-catalog.json`. Preserve exported files in `investigation/evidence/` byte for byte.
+Oxanium is bundled under the [SIL Open Font License](fonts/OFL.txt). The eye uses [Three.js](assets/vendor/THREE-LICENSE.txt). Most tool marks come from [Simple Icons](https://github.com/simple-icons/simple-icons). The Safety shield comes from [Safety](https://www.safetycli.com/). I use custom symbols for Bandit, Ghidra and Nmap. Brand names and logos belong to their owners.

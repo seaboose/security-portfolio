@@ -1,18 +1,113 @@
 <!doctype html>
-<html lang="en-US"><head><meta name="portfolio-release" content="3e9be6883129">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Surge: telemetry review, synchronized replay, and evidence-linked reports. A project by Sebastian “seaboose” Marquez."><title>Surge — Sebastian “seaboose” Marquez | Information Security</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="main.css?v=3e9be6883129"><link rel="stylesheet" href="project.css?v=3e9be6883129"><link rel="stylesheet" href="media-viewer.css?v=3e9be6883129"><script type="module" src="media-viewer.js?v=3e9be6883129"></script><script src="projects.js?v=3e9be6883129" defer></script><link rel="stylesheet" href="industrial.css?v=3e9be6883129"></head>
-<body class="case-page"><a class="case-skip" href="#main">Skip to content</a><header class="case-nav"><a class="case-brand" href="index.html"><span class="case-monogram">S/M</span><span>SEBASTIAN <span class="brand-alias">“seaboose”</span> MARQUEZ<small>INFORMATION SECURITY</small></span></a><nav class="case-nav-links" aria-label="Main navigation"><a href="act.html">Projects</a><a href="index.html#about">About</a><a href="mailto:sebastianmarquez.official@gmail.com">Contact ↗</a></nav></header>
-<main id="main" class="case-wrap">
-<section class="case-hero"><p class="case-eyebrow">ACT / CASE STUDY 01</p><h1>SURGE<span>.</span></h1><div class="case-hero-grid"><div><p class="case-lead">Captured activity.<br>Reviewable evidence.</p><p class="case-intro case-outcome"><span class="case-outcome-label">OUTCOME</span>Turn captured gameplay into replay-backed investigation reports.</p></div><div class="case-meta">SECURITY WORKFLOW APPLICATION<br><strong>Ongoing student project</strong><br>RELEASE <strong>v0.4.5 / Windows x64</strong></div></div><div class="case-tech"><span>C++ / UNREAL</span><span>PYTHON</span><span>ELECTRON / REACT</span></div></section>
-<nav class="case-route-nav" aria-label="Project views"><a href="investigation/#recorded-tour">WATCH RECORDED DEMO ↗</a><a href="#systems-evidence">SURGE &amp; INSIGHT CASE NOTES ↓</a><a href="act.html?project=surge">EXPLORE FIVE STEPS ↗</a><a href="index.html#console">ALL PROJECTS ↗</a></nav>
-<div class="case-content-tabs" role="tablist" aria-label="Project details"><button type="button" id="overview-tab" role="tab" aria-selected="true" aria-controls="overview" tabindex="0">OVERVIEW <span>↗</span></button><button type="button" id="info-tab" role="tab" aria-selected="false" aria-controls="info" tabindex="-1">INFO <span>+</span></button></div>
-<div id="overview" class="case-panel" role="tabpanel" aria-labelledby="overview-tab">
-<section id="walkthrough" class="case-section"><div class="case-section-label"><span>01 / Workflow</span><span>Recorded desktop screens</span></div><h2>Follow the evidence.</h2><div class="case-demo" data-walkthrough="surge"><div class="case-demo-bar"><span>SURGE / WORKFLOW VIEWER</span><span>Recorded screenshot tour</span></div><div class="case-step-buttons" aria-label="Workflow stages"><button type="button" data-step="0" aria-pressed="true">01 / PLAY</button><button type="button" data-step="1" aria-pressed="false">02 / RECORD</button><button type="button" data-step="2" aria-pressed="false">03 / REVIEW</button><button type="button" data-step="3" aria-pressed="false">04 / EXPLAIN</button><button type="button" data-step="4" aria-pressed="false">05 / EXPORT</button></div><div class="case-image-stage"><img class="case-screen" data-step-image src="assets/project-surge-play.png?v=3e9be6883129" width="1360" height="920" alt="Surge round setup with Controlled speed violation selected and seed 1337"></div><div class="case-demo-caption" aria-live="polite"><h3 data-step-title>Set up a controlled round</h3><p data-step-copy>Choose a trial and seed in Survive. This practice round uses a controlled speed violation.</p></div></div></section>
-<section class="case-section" id="systems-evidence" aria-labelledby="systems-title"><h2 id="systems-title">What can the evidence prove?</h2><dl class="case-info-list">
-<div><dt>Surge · Windows memory</dt><dd>The C++ collector checks that a requested range belongs to a committed DLL image in its own process before reading it. In the approved capture, both ranges were readable and matched. When the test made one range unreadable, that range became <strong>Unknown</strong>. The other range still matched. A failed read leaves a gap in coverage.</dd></div>
-<div><dt>Insight case · Reading x64 code</dt><dd>At the exact instant a dash cooldown expires, can the player dash again? In the isolated cooldown check, yes. The plain build compares the deadline in <code>xmm1</code> with the current time in <code>xmm0</code>. At equality, <code>setbe</code> returns true. The full game also checks whether the player is already dashing.</dd></div>
-<div><dt>Insight case · Compiler output</dt><dd>Encoding the decision as a byte changed the optimized function from 8 to 32 bytes. Both Windows x64 builds passed the same nine timing checks. The case includes the source and annotated instructions. Insight’s guided review workflow is in design. The effect of this encoding on AI recovery is still an open question.</dd></div>
-</dl><div class="case-actions"><a class="case-source-link" href="https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/demos/native/expected.json">Compare Surge capture verdicts ↗</a><a class="case-source-link" href="https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/native/code_range_collector.cpp#L215-L242">Read the collector ↗</a><a class="case-source-link" href="https://github.com/seaboose/security-portfolio/tree/main/cases/survive-cooldown">Reproduce the cooldown case ↗</a></div></section>
-<section class="case-section"><div class="case-section-label"><span>02 / Next experiments</span><span>Future direction</span></div><h2>Keep exploring.</h2><ul class="case-desires"><li>Broader security data sources.</li><li>Clearer investigation workflows.</li><li>Benchmark Python replay lookups.</li></ul><div class="case-next"><h3>Try the Windows release.</h3><p>Extract the complete ZIP and open Surge.exe.</p><div class="case-actions"><a class="case-button" href="https://github.com/seaboose/Surge/releases/download/v0.4.5/Surge-0.4.5-Windows-x64.zip">Download v0.4.5 ↓</a><a class="case-button secondary" href="https://github.com/seaboose/Surge">Source ↗</a><a class="case-button secondary" href="studystep.html">StudyStep →</a></div></div></section></div>
-<div id="info" class="case-panel" role="tabpanel" aria-labelledby="info-tab" hidden><section class="case-section"><div class="case-section-label"><span>Project information</span><span>Implementation & evaluation</span></div><h2>Inside Surge.</h2><dl class="case-info-list"><div><dt>Workflow</dt><dd>Capture activity, inspect rule findings and replay, then explain and export an investigation.</dd></div><div><dt>Current environment</dt><dd>Survive, a top-down skillshot-dodging game with Human, Scripted, Mixed and controlled-speed trials; plus an owned sample application.</dd></div><div><dt>Evidence</dt><dd>Captured records, source identity, selected intervals, citations, and report revisions.</dd></div><div><dt>Evaluation</dt><dd>The November 1 trial verified recording, replay, and report export on a fresh Windows 11 installation.</dd></div><div><dt>Release</dt><dd>Windows x64 portable ZIP. Unsigned build.</dd></div></dl><div class="case-actions"><a class="case-source-link" href="https://github.com/seaboose/Surge/tree/validation/validation">Tests and validation ↗</a><a class="case-source-link" href="https://github.com/seaboose/Surge/blob/v0.4.5/docs/code-map.md">Code guide ↗</a></div></section></div>
-</main><footer class="case-footer"><span>SEBASTIAN “seaboose” MARQUEZ / INFORMATION SECURITY</span><a href="act.html">← Back to act</a><a href="mailto:sebastianmarquez.official@gmail.com">Get in touch ↗</a></footer><noscript><style>.case-panel[hidden]{display:block!important}.case-content-tabs{display:none}</style></noscript></body></html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self'"><meta name="referrer" content="no-referrer">
+  <meta name="portfolio-release" content="3a9fa5422954">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Surge | Sebastian Marquez</title>
+  <meta name="description" content="I changed the walking speed in my Unreal game, then used Surge to retrace one flagged step. These recordings show what I could prove from two positions and what I still needed to check.">
+  <link rel="canonical" href="https://seaboose.me/surge.html">
+  <link rel="icon" href="icon.svg?v=3a9fa5422954" type="image/svg+xml">
+  <link rel="stylesheet" href="guides.css?v=3a9fa5422954">
+  <script defer src="guides.js?v=3a9fa5422954"></script>
+</head>
+<body>
+  <header>
+    <a href="index.html#surge">← Surge notes</a>
+    <a href="index.html#software">All software</a>
+  </header>
+  <main>
+    <div class="intro">
+      <small>Surge · Recorded in v0.4.4 · Reviewed in v0.4.5</small>
+      <h1>A walk through one movement alert</h1>
+      <p>I changed the walking speed in my Unreal game, then used Surge to retrace one flagged step. These recordings show what I could prove from two positions and what I still needed to check.</p>
+      <div class="links">
+        <a href="https://github.com/seaboose/Surge">v0.4.6 candidate source ↗</a>
+        <a href="https://github.com/seaboose/Surge/releases/tag/v0.4.5">Public release v0.4.5 ↗</a>
+        <a href="investigation/#recorded-tour">Watch the full replay</a>
+      </div>
+    </div>
+    <nav aria-label="Surge steps">
+      <a href="#step-1">01 Play</a>
+      <a href="#step-2">02 Record</a>
+      <a href="#step-3">03 Review</a>
+      <a href="#step-4">04 Explain</a>
+      <a href="#step-5">05 Export</a>
+    </nav>
+    <section class="step" id="step-1">
+      <div>
+        <small>01 / 05 · Play</small>
+        <h2>Start with a known change</h2>
+        <p>I used seed 1337 for a controlled 60-second round in Survive. Watch the player move across the arena. Would you notice a single step that went a few centimeters too far?</p>
+        <a href="#step-2">Next · Check what arrived →</a>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/guides/surge-1.png?v=3a9fa5422954" aria-label="Surge round setup with Controlled speed violation selected and seed 1337" src="assets/guides/surge-1.mp4?v=3a9fa5422954"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-1.png?v=3a9fa5422954">Open full-size screenshot</a></figcaption>
+      </figure>
+    </section>
+    <section class="step" id="step-2">
+      <div>
+        <small>02 / 05 · Record</small>
+        <h2>Check what arrived</h2>
+        <p>The recorder received movement events from the game. Before I trusted any flags, I checked whether the timestamps progressed and where the recording had gaps.</p>
+        <a href="#step-3">Next · Find the flagged step →</a>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/guides/surge-2.png?v=3a9fa5422954" aria-label="Surge's Recording view with game time and recording diagnostics" src="assets/guides/surge-2.mp4?v=3a9fa5422954"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-2.png?v=3a9fa5422954">Open full-size screenshot</a></figcaption>
+      </figure>
+    </section>
+    <section class="step" id="step-3">
+      <div>
+        <small>03 / 05 · Review</small>
+        <h2>Find the flagged step</h2>
+        <p>At 20.006 seconds, the replay points to records 689 and 692. The player covered 20 cm in 33.334 ms. My rule allowed 16.167 cm.</p>
+        <a href="#step-4">Next · Explain the difference →</a>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/guides/surge-3.png?v=3a9fa5422954" aria-label="Surge replay at 20.006 seconds with the observed distance, allowance, and source record range" src="assets/guides/surge-3.mp4?v=3a9fa5422954"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-3.png?v=3a9fa5422954">Open full-size screenshot</a></figcaption>
+      </figure>
+    </section>
+    <section class="step" id="step-4">
+      <div>
+        <small>04 / 05 · Explain</small>
+        <h2>Explain the difference</h2>
+        <p>I saved that interval as evidence item E1. In the report I separated the measurement from what I knew about setting up the trial. Movement alone couldn’t tell me who was playing.</p>
+        <a href="#step-5">Next · Follow the citation →</a>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/guides/surge-4.png?v=3a9fa5422954" aria-label="Surge's investigation editor with analyst narrative and attached source evidence" src="assets/guides/surge-4.mp4?v=3a9fa5422954"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-4.png?v=3a9fa5422954">Open full-size screenshot</a></figcaption>
+      </figure>
+    </section>
+    <section class="step" id="step-5">
+      <div>
+        <small>05 / 05 · Export</small>
+        <h2>Follow the citation</h2>
+        <p>I exported the investigation and followed the E1 citation back to the original records. Try it yourself. Subtract the two timestamps, then check the difference in position.</p>
+        <a href="investigation/evidence/v0.4.5/demonstration-report.html#E1">Inspect the exported interval</a>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/guides/surge-5.png?v=3a9fa5422954" aria-label="Surge's report export interface showing report readiness and investigation export" src="assets/guides/surge-5.mp4?v=3a9fa5422954"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-5.png?v=3a9fa5422954">Open full-size screenshot</a></figcaption>
+      </figure>
+    </section>
+    <section class="note" id="systems-evidence">
+      <small>Independent check · Windows</small>
+      <h2>What if I can’t read the whole sample?</h2>
+      <p>My C++ collector checks a small region of a DLL in its own process. Both ranges matched in the first test. When I made one range unreadable, I expected the other range to keep its result. The unreadable one came back as <strong>Unknown</strong>.</p>
+      <div class="links"><a href="https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/demos/native/expected.json">Compare the recorded verdicts</a><a href="https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/native/code_range_collector.cpp#L215-L242">Read the C++ check</a></div>
+      <h3>When can I dash again?</h3>
+      <p>Survive checks whether the clock is still short of the deadline. At equality that check lets me through. The rest of the game can still stop the dash, for example if I’m already dashing.</p>
+      <div class="links"><a href="https://github.com/seaboose/security-portfolio/tree/main/cases/survive-cooldown">See the isolated C++ example</a><a href="insight.html#paper-01-cooldown">Check the compiled timer in Insight</a></div>
+    </section>
+  </main>
+  <footer class="links">
+    <a href="index.html#surge">Back to my Surge notes</a>
+    <a href="index.html#investigations">Investigations</a>
+  </footer>
+  <script defer src="connection.js?v=3a9fa5422954"></script>
+</body>
+</html>

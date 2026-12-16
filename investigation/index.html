@@ -1,26 +1,123 @@
 <!doctype html>
-<html lang="en-US"><head><meta name="portfolio-release" content="3e9be6883129">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Surge — investigate the evidence</title><link rel="stylesheet" href="draft.css?v=3e9be6883129"></head><body>
-<header><a class="brand" href="../index.html">S<span>/</span>M <small>SEBASTIAN “seaboose” MARQUEZ</small></a><a class="draft" href="../surge.html">← SURGE PROJECT</a></header>
-<main>
-<section class="recorded-tour" id="recorded-tour" aria-labelledby="recorded-title">
-<div class="intro"><p class="eyebrow">SURGE / INVESTIGATION</p><h1 id="recorded-title">From activity<br>to <em>evidence.</em></h1><p>I’m building Surge to connect recorded activity, evidence review, and investigation reports.</p><p>At 20.006 s, records 689–692 exceeded the walking allowance. <a href="https://seaboose.github.io/Surge/Example/report.html#E1">Check evidence E1 ↗</a></p></div>
-<div class="walkthrough">
-<nav id="video-chapters" aria-label="Walkthrough steps"></nav>
-<div class="video-layout">
-<div class="video-column"><div class="video-frame"><video id="surge-video" controls playsinline preload="metadata" aria-label="Surge application walkthrough"></video><p id="video-pending" role="status">Loading walkthrough…</p></div><div class="video-tools"><button id="play-toggle" type="button" disabled>Play walkthrough</button><button id="expand-video" type="button" disabled>Enlarge ↗</button><span id="video-clock">0:00 / 1:52</span></div></div>
-<aside class="chapter-panel" aria-label="Current step"><div class="chapter-top"><span id="step-count">01 / 06</span><span class="quiet">IN THE APP</span></div><progress id="step-progress" max="6" value="1" aria-label="Walkthrough progress"></progress><div id="chapter-content"><h2 id="chapter-title">Open a recorded trial.</h2><p id="chapter-copy">Survive is a movement game used to test Surge’s investigation workflow.</p><ul id="chapter-facts"></ul></div><div class="step-controls"><button id="previous-step" type="button" disabled>← Previous</button><button id="next-step" type="button" disabled>Next →</button></div><a class="report-link" href="evidence/v0.4.5/demonstration-report.html" target="_blank" rel="noopener">Read the investigation report ↗</a></aside>
-</div></div>
-<p class="walkthrough-note">Surge v0.4.5 · Controlled trial · The automated check flags movement for review. It cannot identify the player’s intent.</p>
-</section>
-<section class="takeaway"><div><p class="eyebrow">WHAT THIS SHOWS</p><h2>A finding you can<br><em>trace and explain.</em></h2></div><div><p>Surge connects replay, measurements, and reporting in one investigation workflow.</p><p class="muted">Next: independently labeled human sessions and false-positive testing.</p><a href="https://github.com/seaboose/Surge">Explore the source ↗</a></div></section>
-<details class="sources"><summary>Evidence &amp; study details <span>+</span></summary><div class="source-body"><p>Surge v0.4.5 replays the November 4 trials and exports the saved Draft report. Counts describe movement observations.</p><div class="resource-links"><a href="transcript.txt" target="_blank">Transcript ↗</a><a href="evidence/demonstration-verification.json?v=3e9be6883129" target="_blank">Evidence checks ↗</a><a href="evidence/v0.4.5/reexport-verification.json?v=3e9be6883129" target="_blank">Export verification ↗</a><a href="evidence/v0.4.5/playback-verification.json?v=3e9be6883129" target="_blank" rel="noopener">Recording details ↗</a></div></div></details>
-<details class="historical"><summary>Earlier validation · November 1 <span>+</span></summary><section class="investigation" id="investigation"><div class="section-top"><p class="eyebrow">02 / FOLLOW THE EVIDENCE · PRESERVED CASE</p><span class="quiet">SELECT A STEP</span></div>
-<div class="step-tabs" role="tablist" aria-label="Investigation steps"><button role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true">01 / COMPARE</button><button role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1">02 / INSPECT</button><button role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">03 / HAND OFF</button></div>
-<div class="panel" id="panel-0" role="tabpanel" aria-labelledby="tab-0"><div class="explanation"><h2>Start with<br>the controls.</h2><p>Two complete 60-second automated trials give the finding context: legal scripted movement and a deliberate speed violation.</p><p>The scripted trial produced no Review findings. The speed-violation trial produced 94. Both also contained Unknown observations, which remain visible in the record.</p><a href="evidence/evidence-audit.public.json?v=3e9be6883129" target="_blank" rel="noopener">OPEN THE SOURCE RECEIPT ↗</a></div><div class="evidence-card"><div class="card-head">PRESERVED RUN RESULTS <span>AUDIT RECEIPT</span></div><div class="run"><span>LEGAL SCRIPTED MOVEMENT</span><strong>0 <small>Review</small></strong><p>2,091 source records · 60 seconds</p><div class="counts"><span>56 Unknown</span><span>1,807 No finding</span></div></div><div class="run"><span>CONTROLLED SPEED VIOLATION</span><strong class="accent">94 <small>Review</small></strong><p>2,066 source records · 60 seconds</p><div class="counts"><span>45 Unknown</span><span>1,694 No finding</span></div></div><p class="card-note">Assessment counts describe evaluated observations, not unique attacks or detection accuracy. Source records and assessments are different totals.</p></div></div>
-<div class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden><div class="explanation"><h2>Inspect the<br>exact interval.</h2><p>At 20.002 seconds, records 677–680 show walking displacement above the configured allowance. Coverage for this interval was eligible.</p><p>The exported evidence preserves the interval endpoints, raw source record, policy identity, and measurements. The comparison supports reviewing this mechanical interval.</p><a href="evidence/report.html#E1" target="_blank" rel="noopener">OPEN ORIGINAL EVIDENCE E1 ↗</a></div><div class="evidence-card"><div class="card-head">E1 / WALKING DISPLACEMENT <span class="accent">REVIEW</span></div><div class="measurement"><span>OBSERVED</span><strong>20.011 <small>cm</small></strong><div class="bar"><i style="width:83.38%"></i></div><span>ALLOWED</span><strong>16.172 <small>cm</small></strong><div class="bar allowed"><i style="width:67.38%"></i></div></div><dl><div><dt>Game time</dt><dd>20.002 s</dd></div><div><dt>Source interval</dt><dd>677 → 680</dd></div><div><dt>Coverage</dt><dd>Eligible</dd></div><div><dt>Observed / allowed</dt><dd>1.237×</dd></div></dl><p class="card-note">Summary values rounded to three decimals. This is a presentation of exported facts, not an app screenshot or reconstructed movement path.</p></div></div>
-<div class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden><div class="explanation"><h2>Leave a<br>reviewable trail.</h2><p>The existing investigation was saved as revision 3 and exported with its E1 evidence snapshot. The retained audit confirms that the selected record matches the original source.</p><p>A separate stopped-recording control preserved only 137 of 2,091 source records. It remained incomplete, providing a useful check on how the workflow handles missing evidence.</p><a href="evidence/report.html" target="_blank" rel="noopener">READ THE ORIGINAL REPORT ↗</a></div><div class="evidence-card report"><div class="card-head">STANDALONE SURVIVE DEMONSTRATION <span>REVISION 03</span></div><p class="report-status">EXPORTED / REVIEWED</p><h3>Question</h3><p>Does the controlled speed-change interval exceed its allowance?</p><h3>Evidence</h3><p>E1 · walking_displacement<br>20.002 s · sequence 680</p><h3>Conclusion, summarized</h3><p>The interval warrants mechanical review. The next step is independently labeled human practice under comparable conditions.</p><a class="button" href="evidence/report.html" download>DOWNLOAD ORIGINAL HTML ↓</a><p class="card-note">Original automated report, retained unchanged. “Reviewed” is the report status; source consistency was checked at export time.</p></div></div>
-</section>
-
-</details>
-</main><footer><span>SEBASTIAN “seaboose” MARQUEZ</span><a href="https://github.com/seaboose/Surge">SURGE / SOURCE ↗</a></footer><script src="draft.js?v=3e9be6883129"></script></body></html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self' 'sha256-NuVj7p21B77nCqJSIYqwfyie6DLRvVUul/lyCx5Fg3I='"><meta name="referrer" content="no-referrer">
+  <meta name="portfolio-release" content="3a9fa5422954">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surge | A flagged step in replay</title>
+  <link rel="icon" href="../icon.svg">
+  <style>
+    @font-face {
+      font-family: Oxanium;
+      src: url("../fonts/Oxanium.woff2") format("woff2");
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      --cyan: #71ecff;
+      --line: #28353c;
+      background: #000;
+      color: #c8d0d5;
+      font: 100%/1.55 Oxanium, sans-serif;
+    }
+    body { width: min(92%, 74rem); margin: auto; padding-bottom: 3rem }
+    a { color: var(--cyan); text-underline-offset: .24em }
+    a:hover { color: white }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px }
+    header, .links { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem }
+    header { justify-content: space-between; padding: 1.25rem 0; border-bottom: 1px solid var(--line) }
+    header a { text-decoration: none; font-weight: 600 }
+    h1, h2 { line-height: 1.1; color: #f0f4f6; margin: 0; font-weight: 500 }
+    h1 { font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -.04em }
+    h2 { font-size: 1.4rem }
+    .label { color: var(--cyan); font-size: .8rem; letter-spacing: .13em; text-transform: uppercase }
+    .intro { margin: clamp(1.5rem, 4vw, 3rem) 0 }
+    p { max-width: 66ch; margin: .65rem 0 }
+    .player { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2rem }
+    video { display: block; width: 100%; aspect-ratio: 34 / 23; background: #06090a }
+    .chapter-list { display: grid; margin-bottom: 1.5rem }
+    button {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      min-height: 3rem;
+      padding: .5rem .75rem;
+      border: 0;
+      border-left: 2px solid transparent;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    button span { font: .875rem ui-monospace, monospace; color: #a5b4be }
+    button:hover { background: #111b20 }
+    button[aria-current] { border-color: var(--cyan); color: var(--cyan); background: #0a2025 }
+    .resources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line) }
+    .links { margin: 1rem 0 }
+    summary { cursor: pointer; width: fit-content }
+    @media (max-width: 52rem) {
+      .player { grid-template-columns: 100%; gap: 1rem }
+      .chapter-list { grid-template-columns: repeat(3, 1fr); margin-bottom: 1rem }
+      button { flex-direction: column; gap: .2rem; padding-inline: .1rem }
+    }
+    @media (max-width: 21rem) {
+      .chapter-list { grid-template-columns: repeat(2, 1fr) }
+    }
+  </style>
+  <script src="chapters.js?v=3a9fa5422954" defer></script>
+</head>
+<body id="recorded-tour">
+  <header>
+    <a href="../index.html#walking">← A flagged step</a>
+    <a href="../surge.html">Surge project</a>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="label">Surge v0.4.5 / Recorded trial</p>
+      <h1>Why did Surge flag this step?</h1>
+      <p>I changed the walking speed in a scripted run of my game. At 20.006 seconds,
+        my character moved 20.000 cm in a single interval. The rule allowed 16.167 cm.</p>
+    </div>
+    <div class="player">
+      <div>
+        <video controls playsinline preload="metadata" poster="media/surge-demo-poster.jpg"
+               src="media/surge-demo-short.mp4" aria-label="Reviewing the speed trial in Surge">
+          <track kind="captions" srclang="en" label="English" src="captions.vtt" default>
+        </video>
+        <div class="links">
+          <a href="transcript.txt">Read the transcript</a>
+          <a href="media/surge-demo-short.mp4">Open video (1:52)</a>
+        </div>
+      </div>
+      <aside aria-label="Replay chapters" hidden>
+        <nav class="chapter-list" aria-label="Jump to a chapter"></nav>
+        <h2 id="cue-title"></h2>
+        <p id="cue-copy"></p>
+      </aside>
+    </div>
+    <section class="resources" aria-labelledby="evidence">
+      <h2 id="evidence">Check the measurement</h2>
+      <p><a href="evidence/v0.4.5/demonstration-report.html#E1">Evidence E1</a> links the step
+        to records 689–692 in the November 4 trial. Those records show that the movement
+        exceeded the allowance. They can't explain a player's intent.</p>
+      <div class="links">
+        <a href="evidence/v0.4.5/demonstration-report.html">Draft report</a>
+        <a href="evidence/demonstration-verification.json">Evidence checks (JSON)</a>
+        <a href="evidence/v0.4.5/reexport-verification.json">Export check (JSON)</a>
+        <a href="evidence/v0.4.5/playback-verification.json">Recording details (JSON)</a>
+      </div>
+      <details>
+        <summary>Earlier trial / November 1</summary>
+        <p>This separate run has its own <a href="evidence/report.html#E1">E1 measurement</a>
+          at 20.002 seconds, covering records 677–680.</p>
+        <div class="links">
+          <a href="evidence/report.html">Earlier report</a>
+          <a href="evidence/evidence-audit.public.json">Trial checks (JSON)</a>
+        </div>
+      </details>
+    </section>
+  </main>
+  <script defer src="../connection.js?v=3a9fa5422954"></script>
+</body>
+</html>

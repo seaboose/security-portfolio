@@ -1,0 +1,37 @@
+#http-notice {
+  position: fixed;
+  z-index: 10000;
+  inset: auto max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  padding: 2px 4px 2px 14px;
+  gap: 0 10px;
+  max-width: calc(100vw - 24px);
+  background: #071319;
+  color: #e3f5fa;
+  font: 14px/1.4 'Segoe UI', sans-serif;
+  border: 1px solid #425861;
+  border-radius: 8px;
+  box-shadow: 0 4px 24px #0008;
+}
+#http-notice a, #http-notice button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: #87edff;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#http-notice button { min-width: 44px; cursor: pointer; font-size: 24px; border: 0; text-decoration: none }
+#http-notice :focus-visible { outline: 2px solid #87edff; outline-offset: 1px }
+@media (max-width: 440px) {
+  #http-notice { font-size: 13px; gap: 0 5px; padding-left: 9px }
+}
+@media print { #http-notice { display: none } }

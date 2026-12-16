@@ -1,0 +1,438 @@
+/* A development note keeps the experiment above the supporting evidence. */
+.work-sample {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.1em clamp(18px, 2vw, 36px);
+  margin: 1.5em 0 1em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--divider);
+}
+.trial { flex-basis: 100%; min-width: 0 }
+.trial .byline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .2em 1em;
+  font-size: clamp(13px,1.08vw,16px);
+}
+.trial .byline span { color: var(--muted) }
+.trial h4 {
+  margin: 0;
+  font: 500 clamp(23px, 2vw, 33px)/1.2 Oxanium, sans-serif;
+  text-wrap: balance;
+}
+.trial p { margin: .5em 0 1em }
+.trial .demo { margin: 0; padding: clamp(12px,1.35vw,22px) }
+.trial .caption { align-items: baseline; flex-wrap: wrap; column-gap: 1em }
+.trial .choices button { font-size: clamp(15px,1.12vw,19px) }
+.trial .choices button:hover { border-color: var(--accent) }
+.trial output, .work-sample figcaption, .pending, .exercise {
+  font: clamp(16px, 1.15vw, 19px)/1.48 "Segoe UI", Arial, sans-serif;
+  color: var(--copy);
+}
+.trial .comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .7em;
+}
+.comparison > span:not(.verdict) { font-size: .9em; color: var(--muted) }
+.comparison b { display: block; color: var(--ink); font: 500 1.65em/1.3 Oxanium, sans-serif }
+.comparison .verdict { grid-column: 1/-1; border-top: 1px solid var(--divider); padding-top: .7em }
+.counts b::after {
+  content: "";
+  display: block;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(var(--share, 0));
+  transform-origin: left;
+  transition: transform .25s ease-out;
+}
+.counts span:nth-child(2) b::after { background: #dcb996 }
+.trial .choices:not(:has([aria-pressed="true"])) + .proposed { display: none }
+.race { margin-top: 1.6em }
+.race .demo + p { font-size: .92em }
+.dns .choices { flex-direction: column; counter-reset: answer }
+.dns .choices button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: .8em;
+  padding-inline: .8em;
+}
+.dns .choices button::before { counter-increment: answer; content: counter(answer,upper-alpha) / ""; color: var(--accent) }
+.proposed b { display: block; color: var(--accent); font: 14px/1.6 Consolas, monospace }
+.current-feedback { display: block; margin-bottom: .8em; color: var(--muted) }
+.current-feedback b { color: inherit }
+.work-sample > a {
+  flex: 1 1 17rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font: 500 15px Oxanium, sans-serif;
+  color: var(--accent);
+  cursor: zoom-in;
+}
+.frame { display: block; position: relative }
+.frame img { display: block; width: 100%; height: auto; background: #0d1012 }
+.work-sample .frame { border: 1px solid #42525b; margin-bottom: 9px }
+.work-sample a:is(:hover,:focus-visible) .frame { border-color: var(--accent) }
+.mark {
+  position: absolute;
+  outline: 2px solid var(--accent);
+  box-shadow: 0 0 0 3px #04242aca, 0 0 12px #34cdd777;
+  pointer-events: none;
+}
+.work-sample .mark { transition: left .2s, top .2s, width .2s, height .2s }
+.work-sample figcaption { flex: 1 1 19rem }
+.work-sample ul, .pending ul { margin: 0; padding-inline-start: 1.15em }
+:is(.work-sample,.pending) li + li { margin-top: .55em }
+:is(.work-sample,.pending) li::marker, .work-sample figcaption a { color: var(--accent) }
+.inspect {
+  display: inline;
+  color: var(--accent);
+  text-decoration: underline dotted;
+  text-underline-offset: .24em;
+  text-align: left;
+  cursor: zoom-in;
+}
+.inspect:hover, .inspect:focus-visible { color: var(--ink); text-decoration-style: solid }
+.pending { margin: 1.55em 0; color: var(--copy) }
+.pending h4 { font: 500 1.26em/1.25 Oxanium, sans-serif; color: var(--ink); margin: 0 0 .7em }
+.chapters .pending p { font-size: .95em; color: var(--muted) }
+.exercise > summary { color: var(--accent); padding-block: .65em; cursor: pointer }
+.exercise .demo { margin: .8em 0 }
+
+/* A native modal keeps the article's scroll position and focus intact. */
+#evidence {
+  width: min(94vw, 1450px);
+  max-width: none;
+  height: min(93dvh, 1140px);
+  max-height: none;
+  margin: auto;
+  border: 1px solid var(--divider);
+  padding: 0;
+  background: #080d10;
+  color: var(--ink);
+  font: 16px/1.35 "Segoe UI", Arial, sans-serif;
+  overscroll-behavior: contain;
+}
+#evidence[open] { display: flex; flex-direction: column }
+#evidence::backdrop { background: #000e }
+.viewer-head, .viewer-tools {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding-inline: clamp(12px,2vw,28px);
+}
+.viewer-head { padding-block: 6px }
+.viewer-head strong { font: 500 clamp(16px,1.5vw,23px)/1.25 Oxanium,sans-serif }
+#evidence button { color: var(--accent); min-height: 44px; white-space: nowrap }
+#evidence button:hover { color: var(--ink) }
+#evidence :focus-visible { outline-offset: -2px }
+.viewport {
+  flex: 1;
+  min-height: 96px;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #000;
+  scrollbar-width: thin;
+  scrollbar-color: #51666a #000;
+}
+.viewport .frame { flex: none; margin: auto }
+#evidence-note { font-size: clamp(15px,1.2vw,19px); margin: 0; padding: 0 clamp(12px,2vw,28px) 1em; max-width: 82ch }
+@media (max-width: 520px), (max-height: 480px) {
+  #evidence { width: 100vw; height: 100dvh }
+  .viewer-head { padding-block: 0 }
+  #evidence-note { padding-bottom: .55em }
+  .trial .comparison { gap: .5em }
+  .comparison > span:not(.verdict) { font-size: .85em }
+}
+/* The degree dates and semesters share a vertical timeline. */
+#academics .chapter-index a {
+  --marker: clamp(24px, 3.7svh, 54px);
+  padding-left: 1.25rem;
+  background: linear-gradient(#42525b, #42525b) 4px var(--marker) / 1px 100% no-repeat;
+}
+#academics .chapter-index a:last-child {
+  background-position: 4px top;
+  background-size: 1px var(--marker);
+}
+#academics .chapter-index a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(var(--marker) - 5px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+}
+#academics .chapter-index a:last-child::before {
+  background: #000;
+  border-color: var(--muted);
+}
+#academics .chapter-index small span { color: var(--ink) }
+#academics .chapter-index a:first-child small span { color: var(--accent) }
+.timeline li:first-child h4 span { color: var(--accent) }
+.timeline li:not(:first-child)::before { border-left-style: dashed }
+.timeline li:not(:first-child) h4 { color: var(--copy) }
+.timeline li:not(:first-child) h4::before { border-color: var(--muted) }
+
+/* Fit the four Experience links beside the eye on wide screens. */
+#experience .chapter-index { --pad: clamp(3px, 1.6svh - 7px, 16px) }
+#experience .chapter-index a { padding-block: var(--pad); gap: .18em }
+#experience .chapter-index a::after { top: var(--pad) }
+@media (width > 650px) and (aspect-ratio > 4/5) {
+  #academics .chapter-index a { padding-block: clamp(10px, 1.7svh, 22px) }
+  #academics .chapter-index a::after { top: clamp(10px, 1.7svh, 22px) }
+  #experience .chapter-index strong { font-size: clamp(20px, min(2vw, 3.15svh), 36px) }
+  #experience .chapter-index a > span { font-size: clamp(15px, 1.1vw, 19px); line-height: 1.3 }
+}
+@media (width > 650px) and (max-height: 480px) {
+  #experience .chapter-index a > span { display: none }
+  #experience .chapter-index a { min-height: 42px; align-items: center }
+}
+.skill-groups { display: flex; flex-wrap: wrap; gap: .25em .55em; margin-bottom: .9em }
+.skill-groups button {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  padding: .6em .4em;
+  min-height: 44px;
+  color: var(--copy);
+  font: 500 clamp(15px,1.12vw,19px) Oxanium,sans-serif;
+  border-bottom: 2px solid transparent;
+}
+.skill-groups button span { color: var(--muted); font: .87em Consolas,monospace }
+.skill-groups button[aria-pressed="true"] { color: var(--accent); border-color: currentColor }
+.skill-groups button[aria-pressed="true"] span { color: inherit }
+.skill-groups button:hover { color: var(--ink) }
+.skill-list { margin-block: 0 .4em; border-bottom: 0 }
+@media (max-width: 550px) {
+  .skill-groups { gap: 0 .3em; justify-content: flex-start }
+  .skill-groups button { padding-inline: .28em; gap: .35em }
+}
+.skill-list summary {
+  display: grid;
+  grid-template-columns: 36px minmax(0,1fr) auto;
+  gap: .8em;
+  padding-block: .75em;
+}
+.skill-list svg {
+  width: 31px;
+  height: 31px;
+  color: var(--accent);
+  fill: currentColor;
+  transition: transform .2s, color .2s;
+}
+.skill-list details[open] svg, .skill-list summary:is(:hover,:focus-visible) svg {
+  color: var(--ink);
+  transform: scale(1.1);
+}
+.skill-list summary span {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  align-items: center;
+  gap: .1em .6em;
+}
+.skill-list b { font: 500 1.1em/1.25 Oxanium, sans-serif }
+.skill-list small { color: var(--muted) }
+.skill-list p { margin-top: 0 }
+.skill-list a.skill-evidence { display: inline-block; margin: 0; padding-block: 12px; color: var(--accent) }
+.restore-check { border-left: 2px solid #5e8290; padding-inline-start: 1em; margin: 1.2em 0 }
+.restore-check dt { color: var(--accent); font: 15px/1.5 Consolas, monospace }
+.restore-check dd { margin: .15em 0 .9em; color: var(--copy) }
+@media (min-width: 750px) and (min-aspect-ratio: 1/1) {
+  #experience:not(.open) > .intro { align-self: center }
+}
+.stack-flow .choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+@media (max-width: 780px) {
+  .stack-flow .choices { grid-template-columns: 1fr 1fr }
+}
+article .course-list { list-style: none; margin: .45em 0; padding: 0 }
+.course-list li { display: grid; grid-template-columns: 5.5em 1fr; gap: .6em; padding: .42em 0; line-height: 1.4 }
+article .course-list code { color: var(--accent); font-size: .88em; white-space: nowrap }
+
+.resume-work h4 { color: var(--accent); margin: 1.7em 0 .6em; font: 500 16px Oxanium,sans-serif }
+.resume-work a {
+  display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 1em; position: relative;
+  border-top: 1px solid var(--divider); padding: .8em 1.65em .8em 0;
+}
+.resume-work strong { color: var(--ink); font: 500 1.18em/1.2 Oxanium,sans-serif }
+.resume-work small { color: var(--muted); font-size: .85em }
+.resume-work span { flex-basis: 100%; margin-top: .35em; color: var(--copy); font-size: .94em }
+.resume-work a::after { content: '→'; position: absolute; top: .4em; right: 0; color: var(--accent); font-size: 1.35em }
+.resume-work a:is(:hover,:focus-visible) { border-color: var(--accent); outline-offset: 1px }
+.resume-work a:is(:hover,:focus-visible) strong { color: var(--accent) }
+article[aria-labelledby="resume"] > .byline { margin-bottom: 0 }
+body[data-resume-link]:not(.paused) article > h3 { position: relative }
+body[data-resume-link]:not(.paused) article > h3::after {
+  content: ''; position: absolute; top: 100%; left: 0; width: min(100%, 5em); height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent); transform-origin: left;
+  animation: follow-evidence .78s .28s both;
+}
+@keyframes follow-evidence {
+  from { transform: scaleX(0); opacity: 0 }
+  45% { opacity: 1 }
+  to { transform: scaleX(1); opacity: 0 }
+}
+
+/* The entire row opens a document. Each socket is the endpoint of a fiber. */
+.evidence-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .36em 1em;
+  margin: 0;
+  padding-block: clamp(16px, 2.6svh, 32px);
+  border-top: 1px solid var(--divider);
+  text-decoration: none;
+  transition: border-color .25s;
+}
+.evidence-list small { color: var(--muted); font: clamp(13px,1vw,17px)/1.4 Consolas, monospace }
+.evidence-list strong { color: var(--ink); font: 500 clamp(21px,2vw,34px)/1.17 Oxanium,sans-serif }
+.evidence-list span { color: var(--copy); max-width: 54ch; font-size: clamp(15px,1.18vw,20px); line-height: 1.4 }
+.evidence-list i {
+  grid-area: 1 / 2 / 4;
+  display: grid;
+  place-items: center;
+  width: clamp(32px,3vw,44px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #4b818b;
+  color: var(--accent);
+  background: #000;
+  font: 19px/1 Arial,sans-serif;
+  transition: box-shadow .28s, border-color .28s;
+}
+.evidence-list a:is(.lit,:active) { border-color: var(--accent); outline-offset: 1px; text-decoration: none }
+.evidence-list a:is(.lit,:active) strong { color: var(--accent) }
+.evidence-list a:is(.lit,:active) i {
+  border-color: var(--accent);
+  box-shadow: 0 0 14px #62e1ff33, inset 0 0 12px #62e1ff26;
+}
+#folder-fibers {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  pointer-events: none;
+  stroke-linecap: round;
+}
+#folder-fibers:empty { display: none }
+#fiber-wash stop { stop-color: var(--accent) }
+#folder-fibers path {
+  stroke-opacity: .22;
+  stroke-width: .85;
+  transition: stroke-opacity .25s;
+}
+#folder-fibers path:nth-child(2) { stroke-opacity: .55; stroke-width: 1.15 }
+#folder-fibers .lit path { stroke-opacity: .5 }
+#folder-fibers .lit path:nth-child(2) { stroke-opacity: .94 }
+#folder-fibers path:last-child { stroke-opacity: 0; stroke-dasharray: 12 100; stroke-width: 2.2 }
+body:not(.paused) #folder-fibers .growing path:not(:last-child) {
+  stroke-dasharray: 100;
+  animation: fiber-reach .53s var(--delay) cubic-bezier(.25,.15,.2,1) backwards;
+}
+body:not(.paused) #folder-fibers .lit:not(.growing) path:last-child {
+  animation: folder-pulse .8s ease-in-out;
+}
+@keyframes fiber-reach {
+  from { stroke-dashoffset: -100; opacity: 0 }
+  32% { opacity: 1 }
+  to { stroke-dashoffset: 0 }
+}
+@keyframes folder-pulse {
+  from { stroke-dashoffset: 12; stroke-opacity: 0 }
+  32%, 68% { stroke-opacity: 1 }
+  to { stroke-dashoffset: -100; stroke-opacity: 0 }
+}
+
+/* The switch joins the four guests. The recovery copy has no network path. */
+.lab-map {
+  container-type: inline-size;
+  margin: 1.5em 0;
+  padding: 1em 0;
+  border-block: 1px solid var(--divider);
+  background: radial-gradient(ellipse at 50% 40%, #54deff0b, transparent 72%);
+}
+.lab-map figcaption, .lab-map small {
+  color: var(--muted);
+  font: clamp(13px, 1vw, 16px)/1.4 Consolas, monospace;
+}
+.lab-map figcaption { display: flex; justify-content: space-between; gap: .3em 1em; flex-wrap: wrap }
+.lab-map figcaption span, .lab-map svg { color: var(--accent) }
+.lab-map .choices {
+  --stem: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--stem) 12px;
+}
+.lab-map button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  font: 500 clamp(15px, 1.15vw, 20px)/1.3 Oxanium, sans-serif;
+  border-color: transparent;
+  transition: border-color .2s, background-color .2s;
+}
+.lab-map button:is(:hover,:focus-visible) { border-color: var(--accent) }
+.lab-map svg {
+  width: 1.55em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.lab-map .guest { position: relative; min-height: 64px; text-align: left }
+.lab-map .guest small { display: block; margin-top: .16em }
+.lab-map .guest::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: calc(var(--stem) + 4px);
+  left: 50%;
+  top: 100%;
+  translate: -50% 0;
+  color: #5c8e9a;
+  background: radial-gradient(circle at 50% calc(100% - 3.5px), currentColor 3px, transparent 3.5px),
+    linear-gradient(currentColor,currentColor) 50% 0 / 1px 100% no-repeat;
+  pointer-events: none;
+}
+.lab-map .lab-switch ~ .guest::after { top: auto; bottom: 100%; rotate: 180deg }
+.lab-map .guest:is(:hover,:focus-visible,[aria-pressed="true"])::after { color: var(--accent) }
+.lab-map .lab-switch, .lab-map .lab-clone { grid-column: 1 / -1 }
+.lab-map .lab-switch {
+  justify-self: center;
+  width: 77%;
+  border-color: #4a7380;
+  border-radius: 2em;
+}
+.lab-map .lab-clone {
+  flex-wrap: wrap;
+  gap: .2em .65em;
+  border: 1px dashed #4a626c;
+  color: var(--copy);
+}
+.lab-map .lab-clone svg { color: var(--muted) }
+.lab-map output {
+  display: block;
+  padding: .35em 0 .35em 1em;
+  border-left: 2px solid var(--accent);
+  color: var(--copy);
+  font: clamp(15px, 1.17vw, 20px)/1.5 "Segoe UI", sans-serif;
+}
+@container (width < 410px) {
+  .lab-map .guest { flex-direction: column; text-align: center; gap: .25em; padding-inline: 1px }
+  .lab-map .lab-switch { width: 88% }
+  .lab-map .lab-clone small { flex-basis: 100% }
+}

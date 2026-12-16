@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self'"><meta name="referrer" content="no-referrer">
+  <meta name="portfolio-release" content="3a9fa5422954">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Insight | Sebastian Marquez</title>
+  <meta name="description" content="I wrote a cooldown rule that I thought I understood. Could I still explain it by looking at the compiled program? The first two recordings follow that question. The others show how I checked a saved observation.">
+  <link rel="canonical" href="https://seaboose.me/insight.html">
+  <link rel="icon" href="icon.svg?v=3a9fa5422954" type="image/svg+xml">
+  <link rel="stylesheet" href="guides.css?v=3a9fa5422954">
+  <script defer src="guides.js?v=3a9fa5422954"></script>
+</head>
+<body>
+  <header>
+    <a href="index.html#insight">← Insight notes</a>
+    <a href="index.html#software">All software</a>
+  </header>
+  <main>
+    <div class="intro" id="insight-cases">
+      <small>Insight · v0.1.0-preview.1 recordings</small>
+      <h1>Reading a compiled decision</h1>
+      <p>I wrote a cooldown rule that I thought I understood. Could I still explain it by looking at the compiled program? The first two recordings follow that question. The others show how I checked a saved observation.</p>
+      <div class="links">
+        <a href="https://github.com/seaboose/Insight">Standalone source ↗</a>
+        <a href="https://github.com/seaboose/Insight/releases/tag/v0.1.0-preview.1">Preview v0.1.0-preview.1 ↗</a>
+        <a href="#paper-01-cooldown">Compare the scores</a>
+      </div>
+    </div>
+    <nav aria-label="Insight steps">
+      <a href="#step-1">01 Caller</a>
+      <a href="#step-2">02 Boundary</a>
+      <a href="#step-3">03 Open</a>
+      <a href="#step-4">04 Verify</a>
+      <a href="#step-5">05 Trace</a>
+      <a href="#step-6">06 Attach</a>
+      <a href="#step-7">07 Report</a>
+    </nav>
+    <section class="step" id="step-1">
+      <div>
+        <small>01 / 07 · Caller</small>
+        <h2>Start at the call</h2>
+        <p>Both inputs hold the same time when the program calls the timer. I can predict this one result without knowing what happens a moment earlier. That turns out to be a problem.</p>
+        <a href="#step-2">Next · Try each side of eight seconds →</a>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/guides/insight-1.png?v=3a9fa5422954" aria-label="Insight highlights setbe at ready +0x04 in the plain build, alongside its instruction bytes." src="assets/guides/insight-1.mp4?v=3a9fa5422954"></video>
+        <figcaption>Silent recording · <a href="assets/guides/insight-1.png?v=3a9fa5422954">Open full-size screenshot</a></figcaption>
+      </figure>
+    </section>
+    <section class="step" id="step-2">
+      <div>
+        <small>02 / 07 · Boundary</small>
+        <h2>Try each side of eight seconds</h2>
+        <p>One version compares the two times directly. The other encodes its result first. I tried 7.75, 8 and 8.25 seconds. Both versions returned wait, ready and ready in that order.</p>
+        <a href="#paper-01-cooldown">Read my findings</a>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/guides/insight-2.png?v=3a9fa5422954" aria-label="Insight highlights sete at +0x1C in the encoded ready routine." src="assets/guides/insight-2.mp4?v=3a9fa5422954"></video>
+        <figcaption>Silent recording · <a href="assets/guides/insight-2.png?v=3a9fa5422954">Open full-size screenshot</a></figcaption>
+      </figure>
+    </section>
+    <section class="step" id="step-3">
+      <div>
+        <small>03 / 07 · Open</small>
+        <h2>Open the saved observation</h2>
+        <p>For this recording I used a six-record sample with the preview’s companion receiver. The current standalone version of Insight can check a saved observation independently.</p>
+        <a href="#step-4">Next · Check the sample →</a>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/guides/insight-3.png?v=3a9fa5422954" aria-label="Surge shows observation.jsonl with the first of six records selected." src="assets/guides/insight-3.mp4?v=3a9fa5422954"></video>
+        <figcaption>Silent recording · <a href="assets/guides/insight-3.png?v=3a9fa5422954">Open full-size screenshot</a></figcaption>
+      </figure>
+    </section>
+    <section class="step" id="step-4">
+      <div>
+        <small>04 / 07 · Verify</small>
+        <h2>Check the sample</h2>
+        <p>I compared the saved observation with the reference file. All nine readable bytes in that sample matched. I can’t draw a conclusion about anything outside that range.</p>
+        <a href="#step-5">Next · Follow the calculation →</a>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/guides/insight-4.png?v=3a9fa5422954" aria-label="Insight displays the nine captured bytes next to their matching DLL bytes at RVA 0x1010." src="assets/guides/insight-4.mp4?v=3a9fa5422954"></video>
+        <figcaption>Silent recording · <a href="assets/guides/insight-4.png?v=3a9fa5422954">Open full-size screenshot</a></figcaption>
+      </figure>
+    </section>
+    <section class="step" id="step-5">
+      <div>
+        <small>05 / 07 · Trace</small>
+        <h2>Follow the calculation</h2>
+        <p>The instructions show a series of arithmetic operations. I wrote down what the code would do if it ran. I kept that interpretation separate from the memory comparison.</p>
+        <a href="#step-6">Next · Attach a finding →</a>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/guides/insight-5.png?v=3a9fa5422954" aria-label="Insight previews the approved finding and the cited XOR and ADD instructions." src="assets/guides/insight-5.mp4?v=3a9fa5422954"></video>
+        <figcaption>Silent recording · <a href="assets/guides/insight-5.png?v=3a9fa5422954">Open full-size screenshot</a></figcaption>
+      </figure>
+    </section>
+    <section class="step" id="step-6">
+      <div>
+        <small>06 / 07 · Attach</small>
+        <h2>Attach a finding</h2>
+        <p>The recording shows the companion receiver saving a reviewed finding as E1. Its fingerprint ties the observation to the file I examined.</p>
+        <a href="#step-7">Next · Read the finished report →</a>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/guides/insight-6.png?v=3a9fa5422954" aria-label="Surge shows the pinned E1 Insight finding and its citation in Observations." src="assets/guides/insight-6.mp4?v=3a9fa5422954"></video>
+        <figcaption>Silent recording · <a href="assets/guides/insight-6.png?v=3a9fa5422954">Open full-size screenshot</a></figcaption>
+      </figure>
+    </section>
+    <section class="step" id="step-7">
+      <div>
+        <small>07 / 07 · Report</small>
+        <h2>Read the finished report</h2>
+        <p>The E1 citation opens the supporting evidence from the report. It shows which revision I reviewed and exactly what I compared.</p>
+        <a href="#paper-02-surge-handoff">Inspect the sample</a>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/guides/insight-7.png?v=3a9fa5422954" aria-label="E1 evidence appendix in the offline Surge report" src="assets/guides/insight-7.mp4?v=3a9fa5422954"></video>
+        <figcaption>Silent recording · <a href="assets/guides/insight-7.png?v=3a9fa5422954">Open full-size screenshot</a></figcaption>
+      </figure>
+    </section>
+    <section class="note" id="paper-01-cooldown">
+      <small>Experiment 01 · Compiled timer</small>
+      <h2>How did a backwards rule pass three tests?</h2>
+      <p>The rule I wrote was <code>now &gt;= deadline</code>. Qwen3 8B recovered <code>now &lt;= deadline</code>. At eight seconds, both rules say I can dash again.</p>
+      <table>
+        <caption>One deadline at eight seconds</caption>
+        <thead><tr><th scope="col">Clock</th><th scope="col">Game</th><th scope="col">Model</th></tr></thead>
+        <tbody><tr><th scope="row">7.75 s</th><td>Wait</td><td>Ready</td></tr>
+        <tr><th scope="row">8.00 s</th><td>Ready</td><td>Ready</td></tr>
+        <tr><th scope="row">8.25 s</th><td>Ready</td><td>Wait</td></tr></tbody>
+      </table>
+      <p>The plain build compares the deadline with the current time. The <code>setbe</code> instruction includes equality. The encoded build takes a different route to the same result. I checked nine inputs. Only the three equality cases agreed with the model. Both its initial answer and its revision scored 3/9 on each build.</p>
+      <div class="links"><a href="https://github.com/seaboose/Insight/blob/main/examples/01-cooldown/Field%20guide.md">Open the exercise</a><a href="https://github.com/seaboose/security-portfolio/tree/main/cases/survive-cooldown">Compare the original rule</a></div>
+    </section>
+    <section class="note" id="paper-02-surge-handoff">
+      <small>Experiment 02 · Saved observation</small>
+      <h2>What did Surge actually observe?</h2>
+      <p>At offset <code>0x1010</code>, I matched all nine bytes of the LabCodeProbe sample to the reference DLL. The comparison answers one narrow question about the bytes at capture time. I’d need a separate execution trace to say the code ran.</p>
+      <p>These clips document a paired preview with the Surge 0.4.5-acceptance.1 receiver. For a repeatable check with the current standalone version, use the saved-file exercise below. It works without a running Surge session.</p>
+      <div class="links"><a href="https://github.com/seaboose/Insight/blob/main/docs/offline-exchange.md">Check a saved file</a><a href="https://github.com/seaboose/Insight/tree/main/cases/surge-detection">Inspect the timing study</a></div>
+    </section>
+  </main>
+  <footer class="links">
+    <a href="index.html#insight">Back to my Insight notes</a>
+    <a href="index.html#investigations">Investigations</a>
+  </footer>
+  <script defer src="connection.js?v=3a9fa5422954"></script>
+</body>
+</html>

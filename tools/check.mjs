@@ -1,51 +1,51 @@
 import assert from 'node:assert/strict';
-import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(resolve(root, file), 'utf8').replaceAll('\r\n', '\n');
-const {projects} = JSON.parse(read('project-catalog.json'));
-const profile = read('assets/profile-sections.html');
-const slot = /<!-- SHARED PROFILE START -->\n([\s\S]*?)\n<!-- SHARED PROFILE END -->/;
-const shared = ['index.html', 'act.html', 'learn.html'];
-const pages = [...shared, 'resume.html', 'surge.html', 'studystep.html', 'investigation/index.html'];
+const projects = [
+  ['Surge','v0.4.5',5],
+  ['Insight','v0.1.0-preview.1',7],
+  ['StudyStep','v0.3.2',6]
+].map(([name,version,count]) => ({id:name.toLowerCase(),source:'https://github.com/seaboose/'+name,version,count}));
+const pages = ['index.html','resume.html','investigation/index.html',...projects.map(p=>p.id+'.html')];
 
-for (const file of shared) {
-  const html = read(file);
-  const match = html.match(slot);
-  assert(match, file + ' needs a shared profile slot');
-  if (match[1] !== profile && process.argv.includes('--sync')) {
-    writeFileSync(resolve(root, file), html.replace(slot, () =>
-      '<!-- SHARED PROFILE START -->\n' + profile + '\n<!-- SHARED PROFILE END -->'));
-  }
-  assert.equal(read(file).match(slot)[1] === profile, true, file + ' profile drift. Run node tools/check.mjs --sync');
-}
-
-function localLink(file, link) {
+function localLink(file, link, navigation = false) {
   const url = new URL(link, 'https://portfolio.invalid/' + file);
-  if (url.origin !== 'https://portfolio.invalid') return;
-  const path = decodeURIComponent(url.pathname.slice(1)) + (url.pathname.endsWith('/') ? 'index.html' : '');
-  assert(existsSync(resolve(root, path)), file + ' missing ' + link);
-  const project = url.searchParams.get('project');
-  if (project) {
-    const entry = projects.find(p => p.id === project && path === p.category + '.html');
-    assert(entry, file + ' invalid project ' + link);
-    if (url.hash.startsWith('#step-')) {
-      const step = Number(url.hash.slice(6));
-      assert(Number.isInteger(step) && step > 0 && step <= entry.steps.length, file + ' invalid step ' + link);
-      return;
-    }
+  if (url.origin !== 'https://portfolio.invalid') {
+    assert(navigation && /^(?:https:|mailto:)$/.test(url.protocol) && !url.username && !url.password,
+      file + ' unexpected external resource or navigation scheme');
+    return;
   }
+  const path = decodeURIComponent(url.pathname.slice(1)) + (url.pathname.endsWith('/') ? 'index.html' : '');
+  assert(resolve(root, path).startsWith(root), file + ' link outside the release');
+  assert(existsSync(resolve(root, path)), file + ' missing ' + link);
   if (!url.hash || !path.endsWith('.html')) return;
   const id = decodeURIComponent(url.hash.slice(1));
-  if (path === 'index.html' && ['act','learn'].includes(id)) return;
   assert(read(path).includes('id="' + id + '"'), file + ' missing anchor ' + link);
 }
 
 for (const page of pages) {
   const html = read(page);
-  for (const [, link] of html.matchAll(/\b(?:href|src|poster)="([^"]+)"/g)) localLink(page, link.replaceAll('&amp;', '&'));
+  const policy = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1] || '';
+  const rules = policy.split('; ');
+  for (const required of ["default-src 'self'","script-src 'self'","object-src 'none'","base-uri 'none'","form-action 'none'","frame-src 'none'"]) {
+    assert(rules.includes(required),page+' missing '+required);
+  }
+  assert(!/unsafe-inline|unsafe-eval/.test(policy),page+' unsafe policy');
+  assert(html.includes('<meta name="referrer" content="no-referrer">'),page+' missing referrer policy');
+  for (const [tag, type] of html.matchAll(/<([a-z][\w-]*)\b[^>]*>/gi)) {
+    if (type === 'link' && /\brel="canonical"/.test(tag)) continue;
+    if (type === 'a' && /\btarget="_blank"/.test(tag)) {
+      assert(/\brel="[^"]*\b(?:noopener|noreferrer)\b/.test(tag), page + ' new tab needs an explicit rel');
+    }
+    for (const [, attr, , raw] of tag.matchAll(/\s(href|src|poster)\s*=\s*(["'])(.*?)\2/gi)) {
+      localLink(page, raw.replaceAll('&amp;', '&'), type === 'a' && attr === 'href');
+    }
+  }
   for (const [, repo, tag] of html.matchAll(/github\.com\/seaboose\/([\w-]+)\/releases\/(?:tag|download)\/([^"/]+)/g)) {
     assert.equal(tag, projects.find(p => p.source.endsWith('/' + repo))?.version, page + ' release tag for ' + repo);
   }
@@ -56,34 +56,134 @@ assert.match(release, /^[a-f0-9]{12}$/);
 for (const page of pages) {
   assert(read(page).includes(`name="portfolio-release" content="${release}"`), page + ' version');
 }
-for (const file of [...pages, 'main.js', 'category.js', 'project-catalog.json']) {
-  for (const [, version] of read(file).matchAll(/[?&]v=([a-f0-9]{12})\b/g)) {
+for (const file of [...pages,'investigation/chapters.js']) {
+  const source = read(file);
+  for (const [, version] of source.matchAll(/[?&]v=([a-f0-9]{12})\b/g)) {
     assert.equal(version, release, file + ' cached asset belongs to another version');
   }
+  for (const [, target] of source.matchAll(/(?:from |fetch\()['"](\.\/[^'"]+)['"]/g)) localLink(file, target);
 }
 const home = read('index.html');
-const readme = read('README.md');
-const intro = home.split('id="evidence"')[1].split('id="story"')[0];
-const walking = projects.find(p => p.id === 'surge');
-assert(intro.includes('Surge ' + walking.version + ' '), 'Check featured Surge version');
-assert(!home.includes('LIVE CYBERATTACK MAP') && home.includes('SIMULATED NETWORK ACTIVITY'));
-assert.equal(home.match(/data-project-total>([0-9]+)/)?.[1], String(projects.length).padStart(2, '0'));
-for (const p of projects) {
-  const page = read(p.category + '.html');
-  const tour = page.split('data-tour-project="' + p.id + '"')[1]?.split('</section>')[0];
-  assert(tour?.includes(p.release) && p.release === p.source + '/releases/tag/' + p.version, 'Release for ' + p.id);
-  assert(tour.includes('>' + (p.previewVersion || p.version) + ' ·'), 'Walkthrough version for ' + p.id);
-  assert(home.split('id="projects"')[1].split('</nav>')[0].includes('?project=' + p.id + '#step-1'), 'Home link for ' + p.id);
-  assert(readme.includes(p.console.name) && readme.includes(p.version), 'README release for ' + p.name);
-  if (p.previewVersion) {
-    const detail = read(p.info.split('#')[0]);
-    assert(detail.includes('Download ' + p.version + ' for Windows') &&
-      detail.includes('Explore ' + p.previewVersion), 'StudyStep detail labels');
-    assert(readme.includes(p.previewVersion), 'README preview label');
+const resume = read('resume.html');
+for (const source of [resume, home]) {
+  for (const label of ['B.S. in Business Administration','Computer Information Systems option','Cyber Security minor','Las Trancas Banquet Hall']) {
+    assert(source.includes(label),'Missing resume fact: '+label);
   }
-  if (p.previewVersion) assert(tour.toLowerCase().includes(p.previewVersion + ' · download ' + p.version), 'Identify preview beside download');
-  for (const {visual} of p.steps) {
-    for (const asset of [visual.video, visual.screenshot, visual.before?.screenshot, visual.src].filter(Boolean)) localLink('index.html', asset);
+  assert(!/class="grade"|\bgrade\s+[A-F]\b/i.test(source),'Individual grades do not belong in the portfolio');
+}
+for (const source of [resume,home]) {
+  assert(source.includes('Fullerton College') && source.includes('Overall GPA 3.31'), 'School or GPA missing');
+}
+for (const [id,count] of [['undergrad',22],['community',6]]) {
+  const article = home.split('<article aria-labelledby="'+id+'"')[1].split('</article>')[0];
+  const codes = Array.from(article.matchAll(/<code>([A-Z]{2,4} \d{3,4})<\/code>/g),m=>m[1]);
+  assert.equal(codes.length,count,id+' course count');
+  assert.equal(new Set(codes).size,count,id+' duplicate code');
+}
+assert(home.includes('href="fonts/Oxanium.woff2" as="font" type="font/woff2" crossorigin'));
+assert(read('style.css').includes('url("fonts/Oxanium.woff2") format("woff2")'));
+const sprite = read('assets/skills.svg');
+assert.doesNotMatch(sprite, /<script|<foreignObject|\son\w+=|href=|url\(/i, 'Skill icons must be self-contained');
+const symbols = [...sprite.matchAll(/<symbol id="([^"]+)"/g)].map(m => m[1]);
+const marks = [...home.matchAll(/<use data-href="assets\/skills\.svg\?v=([^#]+)#([^"]+)"/g)];
+assert.equal(marks.length, 26);
+assert.equal(new Set(symbols).size, symbols.length, 'Duplicate skill symbol');
+assert.deepEqual(marks.map(m => m[2]).sort(), symbols.sort());
+assert(marks.every(m => m[1] === release), 'Stale skill icon');
+for (const [, id] of home.matchAll(/class="skill-evidence" href="#([^"]+)"/g)) {
+  assert(home.includes('id="' + id + '"'), 'Broken skill evidence for ' + id);
+}
+const practice = home.match(/<nav[^>]+aria-label="Practice profiles">([\s\S]*?)<\/nav>/)?.[1];
+assert(practice?.includes('href="https://crackmes.one/user/seaboose"'), 'Personal Crackmes.one profile');
+for (const [, url] of resume.matchAll(/href="(https:\/\/(?:github\.com|www\.hackerrank\.com|tryhackme\.com|profile\.hackthebox\.com)\/[^"]+)"/g)) {
+  assert(practice.includes('href="' + url + '"'), 'Practice profile differs from print ' + new URL(url).hostname);
+}
+for (const file of ['index.html', 'resume.html']) {
+  const downloads = Array.from(read(file).matchAll(/href="assets\/sebastian-marquez-resume\.(pdf|docx)([^"]*)"/g));
+  assert.equal(new Set(downloads.map(m => m[1])).size, 2, file + ' needs PDF and Word');
+  for (const [, format, query] of downloads) assert.equal(query, '?v=' + release, file + ' stale ' + format);
+}
+// Check each term and its course list together so an accurate count cannot
+// hide a course that moved to the wrong term or is still marked in progress.
+const paper = 'assets/cpp-genai-audit.pdf';
+assert.equal(createHash('sha256').update(readFileSync(resolve(root,paper))).digest('hex'),
+  'c7bd7ca12f2e60208bda2be1544e4c6cef652e74fe2d64027b6d5fbb9f70729d','Check the student report before replacing the verified copy');
+const paperUrl = paper + '?v=' + release;
+const coursePage = home.split('<article aria-labelledby="coursework"')[1].split('</article>')[0];
+const [auditClass,networkClass] = coursePage.split('GBA 6270');
+for (const anchor of ['#page=9','#page=3','#page=10','#page=13']) {
+  assert(auditClass.includes('href="' + paperUrl + anchor + '"'), 'Missing report link ' + anchor);
+}
+assert(auditClass.includes('href="' + paperUrl + '" download'), 'Missing full audit download');
+const repos = new Set(Array.from(networkClass.matchAll(/href="https:\/\/github\.com\/seaboose\/([\w-]+)/g),m=>m[1]));
+assert.deepEqual(repos,new Set(['ci-cd-webex-demo','security-ci-assignment']),'Check repository visibility before adding coursework');
+const plan = JSON.parse(read('course-catalog.json'));
+assert.deepEqual(Object.keys(plan).sort(),['cohort','expectedGraduation','institution','program','source','standingSource','terms','updated']);
+const terms = home.split('<ol class="timeline">')[1].split('</ol>')[0].split('<li class="journal">').slice(1);
+const status = {completed:'Complete','in-progress':'In progress',planned:'Planned'};
+assert.equal(terms.length,plan.terms.length,'Semester count');
+for (const [i,term] of plan.terms.entries()) {
+  assert.deepEqual(Object.keys(term).sort(),['courses','id','label','year']);
+  assert(term.courses.every(c=>c.status===term.courses[0].status),'Review mixed term status for '+term.label);
+  assert(terms[i].includes(term.label+' <span>· '+status[term.courses[0].status]+'</span>'),term.label+' standing');
+  const entries = [...terms[i].matchAll(/<summary><span><small>(GBA \d+)(.*?)<\/small> ([^<]+)<\/span><\/summary>/g)];
+  assert.deepEqual(entries.map(m=>[m[1],m[3]]),term.courses.map(c=>[c.code,c.title]),term.label+' course list');
+  for (const [k,course] of term.courses.entries()) {
+    assert.deepEqual(Object.keys(course).sort(),['code','status','title','units'],'Check public fields for '+course.code);
+    assert.equal(entries[k][2],'','Unexpected grade for '+course.code);
+  }
+}
+const courses = plan.terms.flatMap(t=>t.courses);
+const done = courses.filter(c=>c.status==='completed');
+const list = new Intl.ListFormat('en-US');
+for (const course of done) assert(resume.includes(course.title),'Missing completed course in print');
+const readme = read('README.md');
+assert.equal(read('CNAME').trim(), 'seaboose.me');
+assert(home.includes('rel="canonical" href="https://seaboose.me/"'));
+assert(home.includes('name="description"') && home.includes('rel="icon"'));
+for (const asset of ['style.css', 'travel.css', 'work.css', 'icon.svg', 'headline.js', 'eye.js', 'sound.js', 'panorama.js', 'navigation.js', 'reading.js']) {
+  assert(home.includes('"' + asset + '?v=' + release + '"'), 'Missing or stale home asset ' + asset);
+}
+const ids = [...home.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+assert.equal(new Set(ids).size, ids.length, 'Duplicate home ID');
+for (const id of ['software', 'investigations', 'academics', 'experience', 'about']) {
+  assert(home.includes('<section id="' + id + '"'), 'Missing section ' + id);
+}
+for (const dir of ['', 'investigation/']) {
+  for (const name of readdirSync(resolve(root, dir)).filter(name => name.endsWith('.css'))) {
+    const file = dir + name;
+    const css = read(file);
+    assert(!/@import\b/i.test(css), file + ' load styles with local stylesheet links');
+    for (const [, asset] of css.matchAll(/url\(\s*["']?([^)"'\s]+)["']?\s*\)/gi)) localLink(file, asset);
+  }
+}
+localLink('index.html', 'fonts/OFL.txt');
+localLink('index.html', 'assets/vendor/THREE-LICENSE.txt');
+localLink('lens.js', 'assets/vendor/three-eye.js');
+localLink('eye.js', 'assets/stroma.jpg');
+localLink('eye.js', 'assets/stroma-small.jpg');
+assert(read('lens.js').includes("three-eye.js?v=" + release + "'"), 'Stale lens dependency');
+for (const page of pages) {
+  assert(read(page).includes('connection.js?v=' + release),page+' missing HTTP notice');
+}
+assert(readme.includes('https://seaboose.me/'));
+for (const project of projects) {
+  const {source,id,version,count}=project;
+  const article = home.split('<h3 id="' + id + '"')[1]?.split('</article>')[0];
+  const guide = read(id+'.html');
+  assert(article?.includes('href="' + id + '.html#step-'), id+' project guide');
+  const screenshot = article.match(/<img src="(assets\/work\/[\w-]+\.webp\?v=[a-f0-9]{12})"[^>]+loading="lazy"[^>]+alt="[^"]+"/)?.[1];
+  assert(screenshot && article.includes('href="' + screenshot + '"'), id + ' screenshot preview');
+  for (const url of [source,source+'/releases/tag/'+version]) {
+    for (const content of [article,guide]) assert(content.includes('href="' + url + '"'), 'Missing project link ' + url);
+    assert(readme.includes(']('+url+')'), 'Missing repository documentation link '+url);
+  }
+  for (let n=1;n<=count;n++) {
+    assert(guide.includes('id="step-'+n+'"'), id+' step '+n);
+    const asset = 'assets/guides/'+id+'-'+n;
+    for (const ext of ['.png',id==='studystep'?'-before.png':'.mp4']) {
+      assert(guide.includes(asset + ext + '?v=' + release), asset+' media');
+    }
   }
 }
 const chapters = JSON.parse(read('investigation/chapters.json'));
@@ -92,14 +192,29 @@ const report = read('investigation/evidence/v0.4.5/demonstration-report.html');
 const {constraint, interval_start_record: start, raw_record: end} = JSON.parse(report.match(/<pre>(.*?)<\/pre>/s)[1].replaceAll('&quot;', '"'));
 const distance = Math.hypot(end.x_cm - start.x_cm, end.y_cm - start.y_cm);
 assert(Math.abs(distance - constraint.observed) < 1e-8 && distance > constraint.allowed && constraint.coverage === 'eligible');
-for (const sample of [start, end]) {
-  const row = [sample.elapsed_s, sample.x_cm, sample.y_cm].map(v => '<td>' + v.toFixed(3) + '</td>').join('');
-  assert(intro.includes('<th>' + sample.seq + '</th>' + row), 'Check sample ' + sample.seq + ' against E1');
+const trace = home.split('id="trace"')[1].split('</article>')[0];
+const caseNote = home.split('id="walking"')[1].split('</article>')[0];
+const ms = ((end.elapsed_s - start.elapsed_s) * 1000).toFixed(3);
+const allowed = constraint.allowed.toFixed(3) + ' cm';
+const excess = (distance - constraint.allowed).toFixed(2) + ' cm';
+const display = [start,end].map(sample => ({seq:sample.seq,x:sample.x_cm.toFixed(5),
+  y:sample.y_cm.toFixed(5),time:sample.elapsed_s.toFixed(6)}));
+for (const [i, sample] of display.entries()) {
+  const xy = 'X ' + sample.x + ' cm · Y ' + sample.y + ' cm';
+  const label = sample.seq + ' · ' + sample.time + ' s';
+  const position = i === 0 ? 'First' : 'Second';
+  assert(trace.includes('data-result="' + xy + '"><span>' + position + ' position</span>' + label + '</button>'), 'Check E1 sample ' + sample.seq);
 }
-for (const value of [start.seq, end.seq, end.elapsed_s.toFixed(3), distance.toFixed(3), constraint.allowed.toFixed(3), (distance - constraint.allowed).toFixed(2)]) {
-  assert(intro.includes(String(value)), 'Check homepage against E1: ' + value);
+const [a,b] = display;
+assert.equal(Math.hypot(b.x - a.x, b.y - a.y).toFixed(3), distance.toFixed(3), 'Round-trip E1 coordinates');
+assert.equal(((b.time - a.time)*1000).toFixed(3), ms, 'Round-trip E1 timing');
+for (const value of [ms + ' ms apart', allowed + ' allowed', '+' + excess]) {
+  assert(trace.includes(value), 'Check E1 diagram for ' + value);
 }
-assert(home.includes('https://seaboose.github.io/Surge/Example/report.html#E1'));
-assert(home.includes(walking.verifiedCommit + '/unreal/SurgeMovementLab/telemetry/prepare_v2.py#L135-L143'));
-assert(read('act.html').includes('0.4.5-acceptance.1') && projects.find(p => p.id === 'insight').steps[2].copy.includes('0.4.5-acceptance.1'));
-console.log('Checked shared profile, local links, examples, release labels, media, and E1 displacement.');
+for (const value of ['Records ' + start.seq + ' and ' + end.seq, end.elapsed_s.toFixed(3) + ' seconds',
+  ms + ' milliseconds', 'Recorded <strong>' + distance.toFixed(3) + ' cm', 'Allowed <strong>' + allowed, excess]) {
+  assert(caseNote.includes(value), 'Check SG-01 against E1 for ' + value);
+}
+assert(caseNote.includes('investigation/evidence/v0.4.5/demonstration-report.html#E1'));
+assert(home.includes('8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/telemetry/prepare_v2.py#L135-L143'));
+console.log('Checked links, coursework, downloads, project guides, media and E1 displacement.');
