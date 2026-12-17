@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self'; img-src 'self' data:"><meta name="referrer" content="no-referrer">
-  <meta name="portfolio-release" content="e5af4be8c06d">
+  <meta name="portfolio-release" content="265e24e15aad">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#000000">
@@ -12,18 +12,18 @@
   <meta property="og:title" content="Seaboose — Sebastian Marquez">
   <meta property="og:description" content="I’m Sebastian, a security engineer in the making. I’ve always loved gaming, so I started testing detection rules with gameplay I could replay.">
   <meta property="og:url" content="https://seaboose.me/">
-  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=e5af4be8c06d">
+  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=265e24e15aad">
   <link rel="preload" href="fonts/Oxanium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=e5af4be8c06d">
-  <link rel="stylesheet" href="work.css?v=e5af4be8c06d">
-  <link rel="stylesheet" href="travel.css?v=e5af4be8c06d">
-  <script defer src="headline.js?v=e5af4be8c06d"></script>
-  <script defer src="eye.js?v=e5af4be8c06d"></script>
-  <script defer src="sound.js?v=e5af4be8c06d"></script>
-  <script defer src="panorama.js?v=e5af4be8c06d"></script>
-  <script defer src="reading.js?v=e5af4be8c06d"></script>
-  <script defer src="timing.js?v=e5af4be8c06d"></script>
-  <script defer src="navigation.js?v=e5af4be8c06d"></script>
+  <link rel="stylesheet" href="style.css?v=265e24e15aad">
+  <link rel="stylesheet" href="work.css?v=265e24e15aad">
+  <link rel="stylesheet" href="travel.css?v=265e24e15aad">
+  <script defer src="headline.js?v=265e24e15aad"></script>
+  <script defer src="eye.js?v=265e24e15aad"></script>
+  <script defer src="sound.js?v=265e24e15aad"></script>
+  <script defer src="panorama.js?v=265e24e15aad"></script>
+  <script defer src="reading.js?v=265e24e15aad"></script>
+  <script defer src="timing.js?v=265e24e15aad"></script>
+  <script defer src="navigation.js?v=265e24e15aad"></script>
 </head>
 <body data-view="home" class="arriving">
   <div id="fallback" role="main">
@@ -96,8 +96,8 @@
                   <output class="comparison counts"><span>Flagged intervals<b></b></span><span>Unable to assess<b></b></span><span class="verdict"></span></output>
                 </div>
               </div>
-              <a href="assets/work/surge-review.webp?v=e5af4be8c06d">
-                <img src="assets/work/surge-review.webp?v=e5af4be8c06d" width="1360" height="920" loading="lazy" decoding="async" fetchpriority="low" alt="Surge replay of the speed change. The session summary lists 94 intervals to review and 44 it could not assess.">
+              <a href="assets/work/surge-review.webp?v=265e24e15aad">
+                <img src="assets/work/surge-review.webp?v=265e24e15aad" width="1360" height="920" loading="lazy" decoding="async" fetchpriority="low" alt="Surge replay of the speed change. The session summary lists 94 intervals to review and 44 it could not assess.">
                 <span>Inspect the speed change · 94 flags, 44 gaps</span>
               </a>
               <figcaption>
@@ -155,9 +155,11 @@
               </details>
               <details>
                 <summary>I asked Surge to read a file. It ran it.</summary>
-                <p class="byline">Virtual machine test · Follow-up verification pending</p>
+                <p class="byline">December 2026 · Import test · Surge 0.4.6 candidate</p>
                 <p>I’d only checked the bytes I got back. During a test in my virtual machine, Surge also launched the program I’d asked it to inspect. My original test could pass even with that side effect.</p>
-                <p>I still need an independent check that would catch an unexpected launch. Until I have that result, I’m leaving this open.</p>
+                <p>For the follow-up, Codex tried importing a harmless program that leaves a marker when it runs. The import worker rejected both the original .exe and a copy named .jsonl. Neither left a marker or triggered Python’s launch monitor.</p>
+                <p>Would we have noticed if it ran? Codex started the program on purpose. Both checks caught it. I still need to repeat the test through the file picker in the packaged app.</p>
+                <a href="https://github.com/seaboose/Surge/blob/d0ba9181d3ebadcf5e6e216331efff5680369bb7/native/README.md#does-importing-a-file-launch-it">See how the import test works ↗</a>
               </details>
               <details>
                 <summary>When two events share a timestamp</summary>
@@ -178,6 +180,7 @@
                 <summary>Whose movement have I actually measured?</summary>
                 <p class="byline">Limits of these trials</p>
                 <p>So far I’ve used my own gameplay and scripted trials that Codex helped me repeat. I know what to do when I get stuck. I’m curious about the perfectly ordinary things a first-time player might try that I never thought to test.</p>
+                <p>For a first pass, I’d let someone play the same level without coaching. I’d keep the rule fixed and watch the replay with them afterward. I want to count the times the rule got a fair move wrong, and separately, how often I was missing too much of the recording to tell.</p>
               </details>
             </div>
             <div class="pending">
@@ -187,7 +190,7 @@
                 <li>Measure false alarms with people playing <em>Survive</em> for the first time.</li>
                 <li>Compare my gameplay with a model’s inputs in the same test level. Which detection rules flag both?</li>
                 <li>Give an AI reviewer the same replay with some fields obscured. Measure missed alerts and false alarms against the original.</li>
-                <li>Check that reading a harmless test program never launches it.</li>
+                <li>Repeat the import test through the packaged app’s file picker and check for both signs of a launch.</li>
               </ul>
               <p>Eventually I’d like to give an AI reviewer a mix of human and model-assisted sessions without telling it which is which. I want to know what it picks up on and how often it gets a human player wrong.</p>
             </div>
@@ -219,8 +222,8 @@
                   <output class="comparison"><span>My timer<b>—</b></span><span>Qwen3’s rule<b>—</b></span><span class="verdict">Pick a time to compare the two answers.</span></output>
                 </div>
               </div>
-              <a href="assets/work/insight-boundary.webp?v=e5af4be8c06d">
-                <img src="assets/work/insight-boundary.webp?v=e5af4be8c06d" width="1104" height="768" loading="lazy" decoding="async" fetchpriority="low" alt="Insight shows the instruction at offset 0x1C beside the line of code that checks the timer.">
+              <a href="assets/work/insight-boundary.webp?v=265e24e15aad">
+                <img src="assets/work/insight-boundary.webp?v=265e24e15aad" width="1104" height="768" loading="lazy" decoding="async" fetchpriority="low" alt="Insight shows the instruction at offset 0x1C beside the line of code that checks the timer.">
                 <span>Inspect the timer</span>
               </a>
               <figcaption>
@@ -240,6 +243,8 @@
                 <p class="byline">Insight v0.1.0-preview.1 · Recorded Qwen3 8B responses</p>
                 <p>I gave the model two builds of the same timer without the source code. It reversed which side of the deadline let the player move. It only got the three cases right where the clock landed exactly on the deadline.</p>
                 <p>All four answers scored 3 out of 9, even after feedback. Codex replayed the saved answers locally to check the scores. I still can’t tell what difference the obfuscation made.</p>
+                <p>I went back to the explanations with Codex. The model had found the right instructions. It had the comparison backwards. I wanted to give it credit for the part it got right without changing the score on the timer.</p>
+                <a href="#harness">Check the explanation and try the second exercise →</a>
                 <details class="measurement">
                   <summary>How I measured it</summary>
                   <p>The four recorded requests took 5.16 seconds in total. The local evaluator took a median of 353 ms and used up to 23.5 MiB. I don’t have a memory reading for the model itself.</p>
@@ -279,7 +284,8 @@
               <h4>Pending updates &amp; research</h4>
               <ul>
                 <li>Show the first input that contradicts a model’s answer next to the instruction it cites.</li>
-                <li>Compare how models explain the same timer before and after obfuscation. Which detection rule does each infer from the bytes?</li>
+                <li>Give a model the batch size exercise. Can it tell me why a batch of one is too small?</li>
+                <li>Start with a rule two models can read reliably in plain form. Does obfuscation change which detection rule they infer under the same time limit?</li>
                 <li>Ask one model to suggest a case that could disprove the rule. See whether an independent reviewer spots the error in a recorded test.</li>
                 <li>Deliberately break the timer and check whether my grading code catches it.</li>
                 <li>Compare an instruction I found in memory with a trace of what actually ran.</li>
@@ -327,8 +333,8 @@
                   </output>
                 </div>
               </div>
-              <a href="assets/work/studystep-practice.webp?v=e5af4be8c06d">
-                <img src="assets/work/studystep-practice.webp?v=e5af4be8c06d" width="1440" height="1000" loading="lazy" decoding="async" fetchpriority="low" alt="StudyStep marks the DNS answer correct with a hint and repeats the same explanation under all three choices.">
+              <a href="assets/work/studystep-practice.webp?v=265e24e15aad">
+                <img src="assets/work/studystep-practice.webp?v=265e24e15aad" width="1440" height="1000" loading="lazy" decoding="async" fetchpriority="low" alt="StudyStep marks the DNS answer correct with a hint and repeats the same explanation under all three choices.">
                 <span>Inspect the original DNS card</span>
               </a>
               <figcaption>
@@ -456,12 +462,12 @@
                   <p>I reviewed the policy itself. I didn’t test how campus departments applied it.</p>
                   <div class="course-paper">
                     <small>Student report · December 2, 2026 · 14 pages</small>
-                    <a class="paper-title" href="assets/cpp-genai-audit.pdf?v=e5af4be8c06d#page=9">Read the CPP GenAI policy audit ↗</a>
+                    <a class="paper-title" href="assets/cpp-genai-audit.pdf?v=265e24e15aad#page=9">Read the CPP GenAI policy audit ↗</a>
                     <div class="project-links">
-                      <a href="assets/cpp-genai-audit.pdf?v=e5af4be8c06d#page=3">Workpaper 01 ↗</a>
-                      <a href="assets/cpp-genai-audit.pdf?v=e5af4be8c06d#page=10">Finding 01 ↗</a>
-                      <a href="assets/cpp-genai-audit.pdf?v=e5af4be8c06d#page=13">Management letter ↗</a>
-                      <a href="assets/cpp-genai-audit.pdf?v=e5af4be8c06d" download>Download full PDF ↓</a>
+                      <a href="assets/cpp-genai-audit.pdf?v=265e24e15aad#page=3">Workpaper 01 ↗</a>
+                      <a href="assets/cpp-genai-audit.pdf?v=265e24e15aad#page=10">Finding 01 ↗</a>
+                      <a href="assets/cpp-genai-audit.pdf?v=265e24e15aad#page=13">Management letter ↗</a>
+                      <a href="assets/cpp-genai-audit.pdf?v=265e24e15aad" download>Download full PDF ↓</a>
                     </div>
                   </div>
                 </details>
@@ -797,7 +803,7 @@
               </details>
             </div>
             <div class="project-links">
-              <a id="trial-data" href="assets/score-trials.json?v=e5af4be8c06d" download="measurements.json">100 trials · JSON ↓</a>
+              <a id="trial-data" href="assets/score-trials.json?v=265e24e15aad" download="measurements.json">100 trials · JSON ↓</a>
               <a href="https://github.com/seaboose/Insight/tree/ea1f4da0d7a050cbf192cd4b6c41c1512f59308d/cases/surge-detection">Study and checker ↗</a>
               <a href="https://github.com/seaboose/Surge/blob/main/docs/insight-score-study.md">Timing notes ↗</a>
               <a href="mailto:sebastianmarquez.official@gmail.com?subject=Surge%20and%20Insight%20scoring%20study">Tell me what you noticed ↗</a>
@@ -868,19 +874,21 @@
             <h3 id="resume" tabindex="-1">Resume</h3>
             <p class="byline">Sebastian Marquez · Information Security · Cal Poly Pomona</p>
             <div class="project-links">
-              <a href="assets/sebastian-marquez-resume.pdf?v=e5af4be8c06d" download>PDF ↓</a>
-              <a href="assets/sebastian-marquez-resume.docx?v=e5af4be8c06d" download>Word ↓</a>
+              <a href="assets/sebastian-marquez-resume.pdf?v=265e24e15aad" download>PDF ↓</a>
+              <a href="assets/sebastian-marquez-resume.docx?v=265e24e15aad" download>Word ↓</a>
               <a href="resume.html">Print version ↗</a>
             </div>
             <p>Pick an entry to see the work behind it.</p>
             <nav class="resume-work" aria-label="Evidence for my resume">
               <h4>Selected projects</h4>
+              <a href="#harness"><strong>Insight</strong><small>AI-assisted reverse engineering</small>
+                <span>Qwen3 8B reversed the comparison in both builds of my C++ timer. See why it still passed 3 of 9 checks and what happened after feedback.</span></a>
+              <a href="surge.html#systems-evidence"><strong>Surge</strong><small>Windows C++ collector</small>
+                <span>Compared bytes in a loaded DLL with the file on disk. Ten matches covered just 15 distinct bytes. One range went unmeasured.</span></a>
               <a href="#timing"><strong>Surge × Insight</strong><small>100 controlled trials</small>
                 <span>Tested whether a correct match arrived in time to affect the score. A harmless look-alike cost the player zero points in 20 repeats.</span></a>
               <a href="#walking"><strong>Surge</strong><small>Detection engineering</small>
                 <span>Traced a movement alert to two recorded positions. The normal run raised no alerts and left 53 intervals the rule couldn’t assess.</span></a>
-              <a href="#insight"><strong>Insight</strong><small>Reverse engineering</small>
-                <span>Tested Qwen3 8B on two compiled versions of a C++ timer. It scored 3/9 on each, even after feedback.</span></a>
               <a href="#studystep"><strong>StudyStep</strong><small>Learning tools</small>
                 <span>Built a study app that links practice questions to the passages they came from.</span></a>
               <h4>Experience</h4>
@@ -894,7 +902,7 @@
               <a href="#coursework"><strong>M.S. in Information Security</strong><small>Expected June 2028</small>
                 <span>I reviewed the university’s AI guidelines and documented when a team might need approval.</span></a>
               <a href="#undergrad"><strong>B.S. in Business Administration</strong><small>August 2023</small>
-                <span>Cal Poly Pomona · Computer Information Systems option · Cyber Security minor</span></a>
+                <span>Computer Information Systems option · Cyber Security minor. Coursework included Contemporary Operating Systems and Secure Web Applications.</span></a>
               <a href="#community"><strong>Fullerton College</strong><small>Transfer coursework</small>
                 <span>Cyber Security Technician certificate program · Six courses</span></a>
             </nav>
@@ -996,7 +1004,7 @@
             <div id="tools-0" class="journal skill-list" role="group" aria-label="Build">
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#unrealengine"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#unrealengine"/></svg>
                   <span><b>Unreal Engine</b><small>Gameplay telemetry</small></span>
                 </summary>
                 <p>Changing my character’s walking speed in Unreal gave me a way to check whether Surge flagged the movement I expected it to.</p>
@@ -1004,7 +1012,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#cplusplus"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#cplusplus"/></svg>
                   <span><b>C++</b><small>Windows memory checks</small></span>
                 </summary>
                 <p>I built a collector for Surge that checks parts of a loaded Windows library against known hashes. When my test made one of two ranges unreadable, the report needed to preserve that gap.</p>
@@ -1012,7 +1020,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#ghidra"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#ghidra"/></svg>
                   <span><b>Ghidra</b><small>Reverse engineering</small></span>
                 </summary>
                 <p>Ghidra gives me a starting point. I compare its reconstruction with the instructions in the file. I’d need a trace to tell which ones actually ran.</p>
@@ -1020,7 +1028,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#python"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#python"/></svg>
                   <span><b>Python</b><small>Replay and verification</small></span>
                 </summary>
                 <p>I use Python to check an alert against the original recording. Codex helped me write a test that repeats the distance calculation. I also used Python to parse XML, JSON and YAML in my networking labs.</p>
@@ -1028,7 +1036,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#visualstudiocode"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#visualstudiocode"/></svg>
                   <span><b>VS Code</b><small>Python development</small></span>
                 </summary>
                 <p>In the DEVASC lab I changed the inputs to my Python functions and reran them in the VS Code terminal.</p>
@@ -1038,7 +1046,7 @@
             <div id="tools-1" class="journal skill-list" role="group" aria-label="Networks" hidden>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#cisco"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#cisco"/></svg>
                   <span><b>Cisco DevNet</b><small>Developer labs</small></span>
                 </summary>
                 <p>In Cisco’s DEVASC environment I practiced pulling the same device information from XML, JSON and YAML with Python.</p>
@@ -1046,7 +1054,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#flask"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#flask"/></svg>
                   <span><b>Flask</b><small>Local API service</small></span>
                 </summary>
                 <p>My Flask service did the same math for REST, SOAP and RPC requests. That let me focus on how the message changed when the answer stayed the same.</p>
@@ -1054,7 +1062,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#curl"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#curl"/></svg>
                   <span><b>curl</b><small>API requests</small></span>
                 </summary>
                 <p>Before writing code to interpret the response, I used curl to see exactly what the service sent back.</p>
@@ -1062,7 +1070,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#gnubash"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#gnubash"/></svg>
                   <span><b>Linux shell</b><small>Log analysis</small></span>
                 </summary>
                 <p>I used grep to find relevant lines and awk and sed to extract fields. I checked the counts with sort, uniq and wc before writing a short report.</p>
@@ -1070,7 +1078,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#ansible"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#ansible"/></svg>
                   <span><b>Ansible</b><small>Host automation</small></span>
                 </summary>
                 <p>My playbooks collected host information and made a dated archive. I checked the files on the target machine after the playbook finished.</p>
@@ -1078,7 +1086,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#jinja"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#jinja"/></svg>
                   <span><b>Jinja2</b><small>Dashboard templates</small></span>
                 </summary>
                 <p>The dashboard drew its values from Ansible. I used a Jinja2 template to show which machine each value came from.</p>
@@ -1088,7 +1096,7 @@
             <div id="tools-2" class="journal skill-list" role="group" aria-label="Delivery" hidden>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#git"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#git"/></svg>
                   <span><b>Git</b><small>Version control</small></span>
                 </summary>
                 <p>A diff between the two builds in my security assignment showed that only the package versions had changed.</p>
@@ -1096,7 +1104,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#github"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#github"/></svg>
                   <span><b>GitHub</b><small>Source and history</small></span>
                 </summary>
                 <p>The commit that added squaring to my calculator also includes my test for it. You can read them side by side.</p>
@@ -1104,7 +1112,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#githubactions"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#githubactions"/></svg>
                   <span><b>GitHub Actions</b><small>Continuous integration</small></span>
                 </summary>
                 <p>In my first security workflow a failed test stopped the job. A failed scan could still leave it green.</p>
@@ -1112,7 +1120,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#jenkins"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#jenkins"/></svg>
                   <span><b>Jenkins</b><small>Build pipelines</small></span>
                 </summary>
                 <p>Jenkins checked out my calculator, compiled it and ran the Python tests. Compiling alone wouldn’t catch a wrong answer.</p>
@@ -1120,7 +1128,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#webex"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#webex"/></svg>
                   <span><b>Webex</b><small>Build notifications</small></span>
                 </summary>
                 <p>I put the Webex notification in the part of the pipeline that runs even when a test fails. That’s the message I’d most want to see.</p>
@@ -1128,7 +1136,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#docker"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#docker"/></svg>
                   <span><b>Docker and Docker Hub</b><small>Container packaging</small></span>
                 </summary>
                 <p>For my weather app, the test was whether I could pull the image back down from my private Docker Hub repository and still get a forecast.</p>
@@ -1138,7 +1146,7 @@
             <div id="tools-3" class="journal skill-list" role="group" aria-label="Testing" hidden>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#pytest"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#pytest"/></svg>
                   <span><b>pytest</b><small>Python tests</small></span>
                 </summary>
                 <p>One test checks that a username comes back in lowercase. The other checks that a name made up of whitespace is rejected.</p>
@@ -1146,7 +1154,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#safety"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#safety"/></svg>
                   <span><b>Safety</b><small>Dependency scanning</small></span>
                 </summary>
                 <p>Safety checked the Python packages in my original assignment. I’ve since replaced its deprecated <code>check</code> command with pip-audit.</p>
@@ -1154,7 +1162,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#bandit"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#bandit"/></svg>
                   <span><b>Bandit</b><small>Static analysis</small></span>
                 </summary>
                 <p>Bandit checked the Python source. In this assignment its findings were advisory, so I had to open the scan results to see what it found.</p>
@@ -1162,7 +1170,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#trivy"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#trivy"/></svg>
                   <span><b>Trivy</b><small>Container scanning</small></span>
                 </summary>
                 <p>Our group added Trivy to a Docker workflow. I helped explain how an image scan could affect the release decision and what the notification should tell the team.</p>
@@ -1172,7 +1180,7 @@
             <div id="tools-4" class="journal skill-list" role="group" aria-label="Home lab" hidden>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#virtualbox"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#virtualbox"/></svg>
                   <span><b>VirtualBox</b><small>Virtual networks</small></span>
                 </summary>
                 <p>Four machines share a host-only network. My recovery clone stays disconnected because it has the same identity as the original Windows client.</p>
@@ -1180,7 +1188,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#windows11"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#windows11"/></svg>
                   <span><b>Windows</b><small>Domain administration</small></span>
                 </summary>
                 <p>I practiced delegating password resets in Active Directory and checking Group Policy on a client. I also moved DHCP to the domain controller.</p>
@@ -1188,7 +1196,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#ubuntu"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#ubuntu"/></svg>
                   <span><b>Ubuntu</b><small>Linux administration</small></span>
                 </summary>
                 <p>One Ubuntu machine runs Ansible. The other is its target. I set up the firewall and key-based SSH access between them.</p>
@@ -1196,7 +1204,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#wireshark"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#wireshark"/></svg>
                   <span><b>Wireshark</b><small>Traffic analysis</small></span>
                 </summary>
                 <p>After checking which services I could reach in my lab, I opened Wireshark to see the traffic behind those results.</p>
@@ -1204,7 +1212,7 @@
               </details>
               <details name="skill">
                 <summary>
-                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=e5af4be8c06d#nmap"/></svg>
+                  <svg aria-hidden="true"><use data-href="assets/skills.svg?v=265e24e15aad#nmap"/></svg>
                   <span><b>Nmap</b><small>Network access checks</small></span>
                 </summary>
                 <p>In my lab I used Nmap to compare which services I could reach with the ones I meant to allow.</p>
@@ -1228,20 +1236,34 @@
             <h3 id="harness" tabindex="-1">Agentic Harness</h3>
             <p class="byline">Completed experiment · Insight</p>
             <p>I let Qwen3 8B revise its answer. I was curious whether feedback would help it figure out which side of a deadline lets me dash.</p>
-            <p>Each build got a fresh session and one revision. All four answers scored 3/9. I’d been looking for a difference between the builds. Instead, the model made the same mistake on both.</p>
+            <p>Each build got a fresh session and one revision. All four answers scored 3/9. At exactly eight seconds, “at or before” and “at or after” both let me dash. A quarter of a second earlier, only the model would let me through.</p>
+            <p>The model got the plain build backwards too. That leaves my original question open. Did encoding the rule make any difference?</p>
             <div class="demo review-loop">
               <div class="caption">Saved attempts <span>Plain and encoded builds</span></div>
               <div class="choices" role="group" aria-label="Inspect the timer evaluation">
-                <button aria-pressed="true" data-result="In an earlier run the model skipped the question and gave an answer in the same reply. The grader rejected it. That run has no score.">Rejected run</button>
-                <button aria-pressed="false" data-result="For each build the model got the compiled instructions without my source code. Both first answers reversed the comparison. Only the three tests exactly on a deadline passed.">First answer</button>
+                <button aria-pressed="true" data-result="For each build the model got the compiled instructions without my source code. Both first answers reversed the comparison. Only the three tests exactly on a deadline passed.">First answer</button>
                 <button aria-pressed="false" data-result="I gave each session its own answer and feedback. Neither revision corrected the comparison. Codex replayed the saved answers to verify the scores without asking the model again.">Revision</button>
+                <button aria-pressed="false" data-result="After the run I used Codex to check each explanation. All four earned 1/2. The model traced the final result, but reversed the operands in the plain build and misread the condition for a move in the encoded one.">Explanation</button>
+                <button aria-pressed="false" data-result="In an earlier run the model skipped the question and gave an answer in the same reply. The grader rejected it. That run has no score.">Unscored run</button>
               </div>
               <output></output>
             </div>
             <div class="project-links">
               <a href="#insight">Try the timer →</a>
-              <a href="https://github.com/seaboose/Insight/blob/main/examples/01-cooldown/Worked%20paper.md#blind-comparison-on-the-published-objects">Read the evaluation ↗</a>
+              <a href="https://github.com/seaboose/Insight/blob/8d8a5394df027b35356e9afa15c4f9a910c99ad5/docs/decision-checks.md">Read the scoring rules ↗</a>
             </div>
+            <h4>Would my grader catch a different mistake?</h4>
+            <p>My next C++ example takes batches of two to five items. Try a batch of one. The compiled code subtracts two from the count and checks whether the result is at most three. What happens to that minus one?</p>
+            <div class="demo batch-check">
+              <div class="caption">One item <span>Synthetic controls</span></div>
+              <div class="choices" role="group" aria-label="Interpret the adjusted batch size">
+                <button aria-pressed="false" data-result="A signed comparison treats the result as −1. That’s below three, so it lets a batch of one through. This control got 6/9 decisions right and 1/2 for its explanation.">Signed</button>
+                <button aria-pressed="false" data-result="In an unsigned 32-bit count, one minus two wraps to 4,294,967,295. That’s too large, so the program rejects this batch. This control scored 9/9 for decisions and 2/2 for its explanation.">Unsigned</button>
+              </div>
+              <output>Choose how to read the result.</output>
+            </div>
+            <p>These are two answers I used to test the grader. I haven’t recorded a model’s answer to this exercise yet.</p>
+            <a href="https://github.com/seaboose/Insight/blob/8d8a5394df027b35356e9afa15c4f9a910c99ad5/examples/03-batch/batch.cpp">See the four lines of C++ ↗</a>
             <h4>How I checked the scoring study</h4>
             <p>When I put the <a href="#timing">100 trials</a> on this site, I had Codex work from the original measurements. A separate Codex review caught a detail that mattered. A dot just a few pixels off could make an event look like it happened before the deadline.</p>
             <p>The browser check now compares the center of every dot with its recorded time. That checks the replay. It doesn’t rerun the game.</p>
@@ -1361,11 +1383,11 @@
         <nav class="bio-links" id="bio-links" aria-label="Resume and contact" tabindex="-1">
           <div class="files">
             <span>Resume</span>
-            <a href="assets/sebastian-marquez-resume.docx?v=e5af4be8c06d" download aria-label="Download resume (DOCX)">
+            <a href="assets/sebastian-marquez-resume.docx?v=265e24e15aad" download aria-label="Download resume (DOCX)">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.65"><path d="M4 2h11l5 5v15H4zM15 2v6h5M7.5 10l2.2 8 2.3-6.5 2.3 6.5 2.2-8"/></svg>
               DOCX
             </a>
-            <a href="assets/sebastian-marquez-resume.pdf?v=e5af4be8c06d" download aria-label="Download resume (PDF)">
+            <a href="assets/sebastian-marquez-resume.pdf?v=265e24e15aad" download aria-label="Download resume (PDF)">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.65"><path d="M4 2h11l5 5v15H4zM15 2v6h5"/><path stroke-width="1.25" d="M11 7c-2 0 1 9 5 9 3 0 0-4-7 0-4 2-2 5 0 2 2-3 5-11 2-11Z"/></svg>
               PDF
             </a>

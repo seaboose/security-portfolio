@@ -250,9 +250,9 @@
 @media (min-width: 750px) and (min-aspect-ratio: 1/1) {
   #experience:not(.open) > .intro { align-self: center }
 }
-.stack-flow .choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.stack-flow .choices, .review-loop .choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) }
 @media (max-width: 780px) {
-  .stack-flow .choices { grid-template-columns: 1fr 1fr }
+  .stack-flow .choices, .review-loop .choices { grid-template-columns: 1fr 1fr }
 }
 article .course-list { list-style: none; margin: .45em 0; padding: 0 }
 .course-list li { display: grid; grid-template-columns: 5.5em 1fr; gap: .6em; padding: .42em 0; line-height: 1.4 }

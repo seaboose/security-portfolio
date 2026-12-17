@@ -2,7 +2,7 @@
 
 I’m a master’s student in Information Security at Cal Poly Pomona. I wanted hands-on experience with detection engineering. I’ve been gaming since my brother and I took over my father’s Nintendo 64, so anti-cheat was an easy place to start.
 
-[Portfolio](https://seaboose.me/) · [Software](https://seaboose.me/#software) · [Investigations](https://seaboose.me/#investigations) · [Academics](https://seaboose.me/#academics) · [Experience](https://seaboose.me/#experience) · [Resume](https://seaboose.me/resume.html)
+[Portfolio](https://seaboose.me/) · [Interactive resume](https://seaboose.me/#resume) · [Software](https://seaboose.me/#software) · [Investigations](https://seaboose.me/#investigations) · [Academics](https://seaboose.me/#academics) · [Experience](https://seaboose.me/#experience)
 
 ## A few things you can try in your browser
 

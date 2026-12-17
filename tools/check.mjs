@@ -154,9 +154,18 @@ for (const [, id] of home.matchAll(/class="skill-evidence" href="#([^"]+)"/g)) {
   assert(home.includes('id="' + id + '"'), 'Broken skill evidence for ' + id);
 }
 const practice = home.match(/<nav[^>]+aria-label="Practice profiles">([\s\S]*?)<\/nav>/)?.[1];
-assert(practice?.includes('href="https://crackmes.one/user/seaboose"'), 'Personal Crackmes.one profile');
-for (const [, url] of resume.matchAll(/href="(https:\/\/(?:github\.com|www\.hackerrank\.com|tryhackme\.com|profile\.hackthebox\.com)\/[^"]+)"/g)) {
-  assert(practice.includes('href="' + url + '"'), 'Practice profile differs from print ' + new URL(url).hostname);
+const interactiveResume = home.split('<article aria-labelledby="resume"')[1].split('</article>')[0];
+for (const host of ['crackmes.one','www.hackerrank.com','tryhackme.com','profile.hackthebox.com']) {
+  assert(practice?.includes('href="https://' + host + '/'), 'Missing practice profile ' + host);
+  assert(!resume.includes(host) && !interactiveResume.includes(host), 'Keep practice profiles in Skills');
+}
+for (const destination of ['#harness','#timing','#undergrad','surge.html#systems-evidence']) {
+  const printed = destination.startsWith('#') ? 'index.html' + destination : destination;
+  assert(resume.includes('href="' + printed + '"'), 'Print resume link ' + printed);
+  assert(interactiveResume.includes('href="' + destination + '"'), 'Interactive resume link ' + destination);
+}
+for (const course of ['Contemporary Operating Systems','Secure Web Applications']) {
+  assert(resume.includes(course) && interactiveResume.includes(course), 'Missing resume coursework ' + course);
 }
 for (const file of ['index.html', 'resume.html']) {
   const downloads = Array.from(read(file).matchAll(/href="assets\/sebastian-marquez-resume\.(pdf|docx)([^"]*)"/g));
@@ -227,6 +236,7 @@ localLink('eye.js', 'assets/stroma.jpg');
 localLink('eye.js', 'assets/stroma-small.jpg');
 assert(read('lens.js').includes("three-eye.js?v=" + release + "'"), 'Stale lens dependency');
 assert(readme.includes('https://seaboose.me/'));
+assert(readme.includes('https://seaboose.me/#resume'));
 assert(readme.includes('https://seaboose.me/#timing'));
 for (const project of projects) {
   const {source,id,version,count}=project;
