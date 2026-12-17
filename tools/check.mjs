@@ -78,6 +78,19 @@ for (const file of [...pages,'investigation/chapters.js']) {
   for (const [, target] of source.matchAll(/(?:from |fetch\()['"](\.\/[^'"]+)['"]/g)) localLink(file, target);
 }
 const home = read('index.html');
+const puzzles = home.split('<article class="puzzles" aria-labelledby="crackmes" hidden>')[1]?.split('</article>')[0];
+assert(puzzles && home.includes('href="#crackmes"'), 'Missing puzzle tracker');
+const solved = [...puzzles.matchAll(/<details data-points="(unscored|[1-9][0-9]*)">/g)].map(m => m[1]);
+const scored = solved.filter(n => n !== 'unscored').map(Number);
+const challengeIds = [...puzzles.matchAll(/href="https:\/\/crackmes\.one\/crackme\/([0-9a-f]{24})"/g)].map(m => m[1]);
+assert.equal(challengeIds.length, solved.length);
+assert.equal(new Set(challengeIds).size, solved.length, 'Duplicate challenge');
+assert.deepEqual([...puzzles.matchAll(/<dd>(\d+)<\/dd>/g)].map(m => Number(m[1])),
+  [solved.length, scored.length, scored.reduce((a,b) => a + b, 0)], 'Reconcile the puzzle totals');
+assert.doesNotMatch(puzzles, /<details[^>]*\bopen\b|\bdownload\b|\.exe\b|\.zip\b/i);
+for (const name of ['string','range']) {
+  assert(puzzles.includes('src="assets/work/cm-' + name + '.png?v=' + release + '"'));
+}
 const resume = read('resume.html');
 // Public measurement set from seaboose/Insight, ea1f4da. Check the artifact
 // and independently reconcile the point changes against the recorded clock.

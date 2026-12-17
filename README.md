@@ -6,6 +6,10 @@ I’m a master’s student in Information Security at Cal Poly Pomona. I wanted 
 
 ## A few things you can try in your browser
 
+### [Crackmes.one investigations](https://seaboose.me/#crackmes)
+
+Predict what a program’s exit code can tell you, then compare your answer with five recorded runs. Try selecting a string and a byte range to see why two of my analysis tools appeared to disagree. The walkthroughs keep the answers private.
+
 ### [Who gets the point?](https://seaboose.me/#timing)
 
 I delayed a correct file match to see what would happen to a player’s score. Pick one of 100 recorded trials from an earlier game build and make a prediction. The [measurements and checker](https://github.com/seaboose/Insight/tree/ea1f4da0d7a050cbf192cd4b6c41c1512f59308d/cases/surge-detection) are available for anyone who wants to check the results.

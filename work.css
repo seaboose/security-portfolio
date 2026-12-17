@@ -546,3 +546,53 @@ body:not(.paused) #folder-fibers .lit:not(.growing) path:last-child {
   .lab-map .lab-switch { width: 88% }
   .lab-map .lab-clone small { flex-basis: 100% }
 }
+
+/* Keep the challenge results visible with all method spoilers closed. */
+.puzzles { container-type: inline-size; overflow-wrap: anywhere }
+.puzzle-tally {
+  display: flex; flex-wrap: wrap; gap: .75em 7%;
+  border-block: 1px solid var(--divider);
+  margin: 1.3em 0; padding: 1em 0;
+}
+.puzzle-tally div { display: flex; flex-direction: column-reverse }
+.puzzle-tally dt, .puzzle-log small {
+  font: clamp(13px,1.02vw,17px)/1.5 Consolas, monospace;
+  color: var(--muted);
+}
+.puzzle-tally dd { margin: 0; font: 500 clamp(28px,5.2cqi,40px)/1.1 Oxanium,sans-serif }
+.puzzle-tally div:last-child dd, .puzzles .puzzle-log a { color: var(--accent) }
+.puzzles .puzzle-guide, .puzzle-log figcaption, .puzzle-log summary span span {
+  color: var(--muted); font-size: clamp(14px,1.1vw,18px); line-height: 1.5;
+}
+.puzzles .puzzle-log { margin: .75em 0 1.6em }
+.puzzle-log summary { gap: .65em; min-height: 52px }
+.puzzle-log summary > span { display: grid; gap: .2em; flex: 1 }
+.puzzle-log summary strong { font: 500 clamp(19px,3.6cqi,27px)/1.24 Oxanium,sans-serif }
+.puzzle-log summary b { color: var(--accent-soft); font: clamp(13px,1.05vw,17px) Consolas,monospace }
+.puzzle-log [data-points="unscored"] b { color: var(--muted) }
+.puzzle-log p strong, .puzzle-log .puzzle-question { color: var(--ink); font-weight: 600 }
+.puzzle-log .puzzle-question { margin-top: 1.4em }
+.puzzle-log output { display: block; color: var(--accent-soft); line-height: 1.5 }
+.puzzle-log table { width: 100%; border-collapse: collapse; color: var(--copy) }
+.puzzle-log caption { text-align: left; color: var(--ink); padding: .8em 0 }
+.puzzle-log :is(td,th) { padding: .65em .35em; text-align: left; border-top: 1px solid var(--divider) }
+.puzzle-log tbody th { font-weight: 400 }
+.puzzle-log tbody tr:last-child { color: var(--accent) }
+.puzzle-log figure { margin: 1em 0 1.75em }
+.puzzle-log figure a { display: block; width: fit-content; max-width: 100%; padding: 0; margin: 0 0 .6em }
+.puzzle-log img { display: block; height: auto; max-width: 100%; border: 1px solid var(--divider) }
+.span-demo { margin-block: 1.5em }
+.byte-strip { display: grid; grid-template-columns: repeat(6,1fr); gap: 4px; margin: 1em 0 .75em }
+.byte-strip span {
+  font: clamp(16px,4cqi,26px) Consolas,monospace;
+  text-align: center; padding: .5em 0; background: #102933; border-bottom: 2px solid var(--accent);
+}
+.span-demo:has(button:first-child[aria-pressed="true"]) .byte-strip span:nth-child(-n+2) {
+  background: transparent; color: var(--muted); border-bottom: 2px dashed var(--muted);
+}
+@container (width < 410px) {
+  .puzzle-log [data-points] summary { display: grid; grid-template-columns: 1fr auto; gap: .35em }
+  .puzzle-log [data-points] summary::after { grid-column: 2; grid-row: 1 / 3 }
+  .puzzle-log table { font-size: 14px }
+  .puzzle-tally { justify-content: space-between; gap: .5em }
+}
