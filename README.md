@@ -16,6 +16,8 @@ I delayed a correct file match to see what would happen to a player’s score. P
 
 ### [Surge](https://seaboose.me/surge.html)
 
+I froze the mechanics in [Survival 9.3.4](https://seaboose.me/surge.html#survival-934) to collect better data for AI behavioral analysis. The [study](https://github.com/seaboose/Surge/tree/main/docs/survive-research) pairs each AI action with the frame it saw and checks timing separately from the outcome.
+
 Find the step that went 3.83 cm too far in the [recorded trial](https://seaboose.me/investigation/#recorded-tour). You can [check my math](https://seaboose.me/investigation/evidence/v0.4.5/demonstration-report.html#E1) using the two positions Surge recorded.
 
 [Public release v0.4.5](https://github.com/seaboose/Surge/releases/tag/v0.4.5) · [v0.4.6 candidate under review](https://github.com/seaboose/Surge)

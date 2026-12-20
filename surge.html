@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self'"><meta name="referrer" content="no-referrer">
-  <meta name="portfolio-release" content="8bbbf2537999">
+  <meta name="portfolio-release" content="384fa3c9e414">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Surge | Sebastian Marquez</title>
-  <meta name="description" content="I use gameplay recordings to study detection engineering. Follow a Surge alert back to two positions and check why my movement rule flagged a step.">
+  <meta name="description" content="Trace a Surge movement alert back to two recorded positions. See how I use Survival 9.3.4 to study AI behavior from on-screen cues and actions.">
   <link rel="canonical" href="https://seaboose.me/surge.html">
-  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=8bbbf2537999">
-  <link rel="stylesheet" href="guides.css?v=8bbbf2537999">
-  <script defer src="guides.js?v=8bbbf2537999"></script>
+  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=384fa3c9e414">
+  <link rel="stylesheet" href="guides.css?v=384fa3c9e414">
+  <script defer src="guides.js?v=384fa3c9e414"></script>
 </head>
 <body>
   <header>
@@ -22,6 +22,7 @@
       <h1>One step past the limit</h1>
       <p>I wanted to learn how to write a detection rule and see where it fell short. I’ve spent enough time gaming to be curious about what my own movement would look like to someone reviewing an alert. That’s where I started with Surge.</p>
       <div class="links">
+        <a href="#survival-934">Current research · Survival 9.3.4 ↓</a>
         <a href="https://github.com/seaboose/Surge">v0.4.6 candidate source ↗</a>
         <a href="https://github.com/seaboose/Surge/releases/tag/v0.4.5">Public release v0.4.5 ↗</a>
         <a href="investigation/#recorded-tour">Watch the full replay</a>
@@ -42,8 +43,8 @@
         <a href="#step-2">Next · Check the recording →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-1.png?v=8bbbf2537999" aria-label="Surge round setup with Controlled speed violation selected and seed 1337" src="assets/guides/surge-1.mp4?v=8bbbf2537999"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-1.png?v=8bbbf2537999">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-1.png?v=384fa3c9e414" aria-label="Surge round setup with Controlled speed violation selected and seed 1337" src="assets/guides/surge-1.mp4?v=384fa3c9e414"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-1.png?v=384fa3c9e414">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-2">
@@ -54,8 +55,8 @@
         <a href="#step-3">Next · Find the flagged step →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-2.png?v=8bbbf2537999" aria-label="Surge's Recording view with game time and recording diagnostics" src="assets/guides/surge-2.mp4?v=8bbbf2537999"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-2.png?v=8bbbf2537999">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-2.png?v=384fa3c9e414" aria-label="Surge's Recording view with game time and recording diagnostics" src="assets/guides/surge-2.mp4?v=384fa3c9e414"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-2.png?v=384fa3c9e414">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-3">
@@ -66,8 +67,8 @@
         <a href="#step-4">Next · Write up the alert →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-3.png?v=8bbbf2537999" aria-label="Surge replay at 20.006 seconds with the observed distance, allowance, and source record range" src="assets/guides/surge-3.mp4?v=8bbbf2537999"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-3.png?v=8bbbf2537999">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-3.png?v=384fa3c9e414" aria-label="Surge replay at 20.006 seconds with the observed distance, allowance, and source record range" src="assets/guides/surge-3.mp4?v=384fa3c9e414"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-3.png?v=384fa3c9e414">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-4">
@@ -78,8 +79,8 @@
         <a href="#step-5">Next · Follow the citation →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-4.png?v=8bbbf2537999" aria-label="Surge's investigation editor with analyst narrative and attached source evidence" src="assets/guides/surge-4.mp4?v=8bbbf2537999"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-4.png?v=8bbbf2537999">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-4.png?v=384fa3c9e414" aria-label="Surge's investigation editor with analyst narrative and attached source evidence" src="assets/guides/surge-4.mp4?v=384fa3c9e414"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-4.png?v=384fa3c9e414">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-5">
@@ -90,9 +91,18 @@
         <a href="investigation/evidence/v0.4.5/demonstration-report.html#E1">Inspect the exported interval</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-5.png?v=8bbbf2537999" aria-label="Surge's report export interface showing report readiness and investigation export" src="assets/guides/surge-5.mp4?v=8bbbf2537999"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-5.png?v=8bbbf2537999">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-5.png?v=384fa3c9e414" aria-label="Surge's report export interface showing report readiness and investigation export" src="assets/guides/surge-5.mp4?v=384fa3c9e414"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-5.png?v=384fa3c9e414">Open full-size screenshot</a></figcaption>
       </figure>
+    </section>
+    <section class="note" id="survival-934">
+      <small>Current research · AI behavioral analysis</small>
+      <h2>Survival 9.3.4</h2>
+      <p>What was on screen when the AI raised its shield? I froze the mechanics of Survival, my Unreal Engine game mode, to collect better data on that decision. I pair each action with the frame the AI saw and measure the delay to the command separately from whether it blocked a hit.</p>
+      <p>I tested changes to aim, defense and movement separately, then together. Direct movement let the AI pick a destination independently of its attacks.</p>
+      <p>Across six fresh Easy seeds, the unchanged detector flagged all 18 AI rounds without direct movement and missed all 12 that used it. This small study shows how strongly the result depended on play style.</p>
+      <p>I reused three archived human rounds. I still need new players on this build to estimate false alarms.</p>
+      <div class="links"><a href="https://github.com/seaboose/Surge/tree/main/docs/survive-research">Read the study on GitHub ↗</a></div>
     </section>
     <section class="note" id="systems-evidence">
       <small>Independent check · Windows</small>
