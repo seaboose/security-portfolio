@@ -16,11 +16,13 @@ const info = document.querySelector('#info');
 const instructions = document.querySelector('#instructions');
 const motion = document.querySelector('#motion');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const handheld = matchMedia('(pointer: coarse) and (max-width: 950px)');
 const body = document.body;
 const replay = document.querySelector('#replay');
 const rest = .36;
 const reach = .78;
 const peek = .74;
+const swipeDistance = 28;
 const west = {name: 'west', key: 'ArrowLeft', x: -1, y: 0};
 const east = {name: 'east', key: 'ArrowRight', x: 1, y: 0};
 const north = {name: 'north', key: 'ArrowUp', x: 0, y: -1};
@@ -548,11 +550,8 @@ document.addEventListener('click', event => {
     navigate('home');
   } else if (!event.target.closest('footer,button,summary,input') && !detail && view !== bio.id &&
              !body.classList.contains('paused')) {
-    const x = event.clientX * 2 / innerWidth - 1, y = event.clientY * 2 / innerHeight - 1;
-    // A tap has no preceding hover. Let it choose the preview first.
-    if (event.pointerType === 'touch' && Math.max(Math.abs(x),Math.abs(y)) > (facing ? .84 : .5) &&
-        !event.target.closest('.intro, .chapter-index')) {
-      previewSide(direction(x, y));
+    if (event.pointerType === 'touch' && !event.target.closest('.intro, .chapter-index')) {
+      previewSide(tappedSide(event, facing ? .84 : .5));
     } else restore();
   }
 });
@@ -626,6 +625,11 @@ window.addEventListener('keydown', event => {
 function direction(x, y) {
   const horizontal = Math.abs(x) >= Math.abs(y);
   return sides.find(side => horizontal ? side.x === Math.sign(x) : side.y === Math.sign(y));
+}
+
+function tappedSide(event, threshold) {
+  const x = event.clientX * 2 / innerWidth - 1, y = event.clientY * 2 / innerHeight - 1;
+  return Math.max(Math.abs(x), Math.abs(y)) > threshold ? direction(x, y) : null;
 }
 
 // Fractional turns keep a diagonal stroke continuous at a quadrant boundary.
@@ -896,21 +900,34 @@ window.addEventListener('pointerdown', event => {
   // Allow text selection in the introduction. Chapter links still need
   // pointer capture so releasing a short drag won't activate the link.
   if (facing && event.pointerType === 'mouse' && event.target.closest('.intro')) return;
-  drag = {id:event.pointerId, x:event.clientX, y:event.clientY, from:facing || preview,
+  const touchHome = !facing && event.pointerType === 'touch' && handheld.matches;
+  drag = {id:event.pointerId, x:event.clientX, y:event.clientY, from:facing || preview, touchHome,
     original:preview, overText:!!event.target.closest('section')};
+  // A browser can move a tap onto a nearby link. Use the actual contact
+  // point for the outer quarters, leaving the pupil and titles as links.
+  if (touchHome && (event.target === home || event.target === enter)) {
+    const side = tappedSide(event, .5);
+    if (side || event.target === home) drag.tap = side; // A central gap dismisses a preview.
+  }
 });
 
 // A stroke chooses at most one neighbor. Letting go only holds the preview.
 function pull(event) {
   const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+  const distance = Math.hypot(dx,dy);
   const horizontal = Math.abs(dx) > Math.abs(dy);
   if (!drag.active) {
-    if (Math.hypot(dx,dy) < 8) return;
+    if (distance < (drag.tap !== undefined ? swipeDistance : 8)) return;
     if (drag.overText && !horizontal && event.pointerType === 'touch') return release(false);
     drag.active = true;
     body.setPointerCapture(event.pointerId);
     body.classList.add('dragging');
     window.getSelection()?.removeAllRanges();
+  }
+  // On the landing page a thumb stroke points directly at a preview.
+  // Use the same travel on both axes, even on a tall screen.
+  if (drag.touchHome) {
+    return previewSide(distance >= swipeDistance ? direction(dx,dy) : drag.original);
   }
   const x = dx / innerWidth, y = dy / innerHeight;
   let target = drag.original;
@@ -936,7 +953,13 @@ function release(keep) {
   if (!keep) previewSide(gesture.original);
 }
 window.addEventListener('pointerup', event => {
-  if (drag?.id === event.pointerId) release(true);
+  if (drag?.id !== event.pointerId) return;
+  const {active, tap} = drag;
+  release(true);
+  if (!active && tap !== undefined) {
+    blockClick = true;
+    previewSide(tap);
+  }
 });
 window.addEventListener('pointercancel', event => {
   if (drag?.id === event.pointerId) release(false);

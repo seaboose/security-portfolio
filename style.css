@@ -183,6 +183,11 @@ footer button, .direction {
 #directions[inert] { visibility: hidden }
 #directions [data-edge], .still-help, .paused .motion-help { display: none }
 .paused .still-help { display: block }
+.touch-help { display: none }
+@media (pointer: coarse) and (max-width: 950px) {
+  .mouse-help { display: none }
+  .touch-help { display: inline }
+}
 /* Without motion, each route has a stationary, labeled target. */
 .paused[data-view="home"] #directions [data-edge] {
   position: absolute;
@@ -916,7 +921,7 @@ section :is(h3,p) { text-shadow: 0 4px 9px #000 }
   }
   /* Bring the exposed part of either side's eye above the reading column.
      Keep the touch target bright and mute only what sits behind the text. */
-  .camera { --across: -35vw; --lift: calc(var(--lateral) * 53svh - max(var(--pan-y),0) * 7svh) }
+  .camera { --across: -35vw; --lift: calc(var(--lateral) * 53svh - max(var(--pan-y),0) * var(--return-inset, 7svh)) }
   body[data-side] .panorama {
     --shade: rgb(0 0 0 / clamp(.14, 1 - (var(--amount) - .46) * 2.3, 1));
     mask-image: linear-gradient(black 8%, var(--shade) 14% 86%, black 92%);
@@ -945,6 +950,18 @@ section :is(h3,p) { text-shadow: 0 4px 9px #000 }
   .bio-links a { gap: 5px }
   .bio-links svg { width: 17px; height: 17px }
   .action { padding: 12px 14px; gap: 12px }
+}
+/* Leave a thumb-width gap beside the resting eye. Zoom back in as
+   the title appears, keeping the same clearance above the words. */
+@media (pointer: coarse) and (max-width: 650px) and (orientation: portrait) {
+  :root { --size: min(60vw, 46svh) }
+  #enter { --diameter: min(50vw, calc(var(--size) * .84)) }
+  .camera {
+    --preview-scale: min(1 + var(--amount) * 1.25, var(--preview-limit, 1.93));
+    /* Offset the upward rise so both vertical turns leave the same
+       amount of the smaller eye exposed for the trip home. */
+    --return-inset: 17svh;
+  }
 }
 @media (max-width: 360px) {
   .chapter-index a { padding-block: 10px; gap: .25em }
