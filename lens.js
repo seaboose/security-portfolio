@@ -3,7 +3,7 @@
 import {WebGLRenderer, PerspectiveCamera, Scene, Vector2, Mesh, ShaderMaterial,
   InstancedBufferGeometry, InstancedBufferAttribute, Float32BufferAttribute,
   RingGeometry, CanvasTexture, DoubleSide}
-  from './assets/vendor/three-eye.js?v=b4b6e613bf36';
+  from './assets/vendor/three-eye.js?v=bf38675b3ae5';
 
 const frame = `
   uniform vec2 gaze, inertia;
