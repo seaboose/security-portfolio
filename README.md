@@ -4,7 +4,7 @@ I’m a master’s student in Information Security at Cal Poly Pomona. I wanted 
 
 [Portfolio](https://seaboose.me/) · [Interactive resume](https://seaboose.me/#resume) · [Software](https://seaboose.me/#software) · [Investigations](https://seaboose.me/#investigations) · [Academics](https://seaboose.me/#academics) · [Experience](https://seaboose.me/#experience)
 
-## A few things you can try in your browser
+## Project notes
 
 ### [Crackmes.one investigations](https://seaboose.me/#crackmes)
 
@@ -16,7 +16,7 @@ I delayed a correct file match to see what would happen to a player’s score. P
 
 ### [Surge](https://seaboose.me/surge.html)
 
-I froze the mechanics in [Survival 9.3.4](https://seaboose.me/surge.html#survival-934) to collect better data for AI behavioral analysis. The [study](https://github.com/seaboose/Surge/tree/main/docs/survive-research) pairs each AI action with the frame it saw and checks timing separately from the outcome.
+In a follow-up to Study 22, my simulator said the bot survived. The replay showed a fatal hit. I traced the difference back to [an extra dodge in Survival 9.3.4](https://seaboose.me/surge.html#survival-934). The [notes on all 22 studies](https://github.com/seaboose/Surge/tree/main/docs/survive-research) explain which results I could verify from the original recordings.
 
 Find the step that went 3.83 cm too far in the [recorded trial](https://seaboose.me/investigation/#recorded-tour). You can [check my math](https://seaboose.me/investigation/evidence/v0.4.5/demonstration-report.html#E1) using the two positions Surge recorded.
 
@@ -34,7 +34,7 @@ I got the DNS question right with a hint. Would I know what to check if I could 
 
 [v0.4.0 preview shown in the screenshots](https://github.com/seaboose/StudyStep) · [Public release v0.3.2](https://github.com/seaboose/StudyStep/releases/tag/v0.3.2)
 
-## How do I check the site?
+## Checking the site locally
 
 Run `node tools/check.mjs` with Node 22 or newer. It checks local links, coursework and release labels. It also recalculates the movement in the interactive E1 example from the exported report.
 
