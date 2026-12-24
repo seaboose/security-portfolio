@@ -1,12 +1,12 @@
-# When can a player dash again?
+# Survive’s dash timer clears at the deadline in both x64 builds
 
-I wanted a rule I knew well enough to check a model’s reading of the compiled code. I picked the [cooldown in Survive](https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/Source/SurgeMovementLab/LabCharacter.cpp#L310-L320). If I try to dash too soon, the timer makes me wait. What happens at exactly eight seconds?
+The [dash timer in Survive](https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/Source/SurgeMovementLab/LabCharacter.cpp#L310-L320) allowed a dash at eight seconds and refused it a quarter-second earlier. Qwen3 8B got the exact deadline right even though it reversed the comparison.
 
-This example isolates the timer. In the game, other checks can still stop me from dashing again, for instance if I’m already mid-dash.
+I isolated the timer for this test. A player who’s already mid-dash can still fail a separate check in the game.
 
-## Read the plain build
+## How the plain build compares the clock and deadline
 
-The two x64 builds take the same inputs. In this Windows build, `xmm0` holds the current time and `xmm1` holds the deadline. MSVC compiled `!(now < deadline)` into the following instructions.
+On Windows x64, `xmm0` holds the current time and `xmm1` holds the deadline in this function. MSVC compiled `!(now < deadline)` into these instructions.
 
 ```asm
 comisd xmm1, xmm0  ; compare the deadline with the current time
@@ -14,11 +14,11 @@ setbe  al          ; return true if the deadline is below or equal (finite input
 ret
 ```
 
-When both inputs are eight seconds, the comparison sets the zero flag. The function returns true in `al`. I can dash as soon as the timer reaches the deadline.
+At eight seconds both inputs are equal, so the comparison sets the zero flag and `setbe` returns true in `al`.
 
-## What survived compilation?
+## Encoding the result increased the function from 8 to 32 bytes
 
-The second version represents “waiting” as byte `0x5A` and “ready” as `0xC3`. A volatile local keeps the intermediate store visible in optimized code. The same ordered comparison now selects a byte with a conditional move. At equality the move does not fire, so the function stores `0xC3` and later returns true.
+A volatile local keeps the intermediate store in the optimized build. The conditional move selects `0x5A` for “waiting” if the deadline exceeds the current time. At equality it leaves `0xC3` for “ready”, so the function stores that byte and later returns true.
 
 ```asm
 comisd xmm1, xmm0
@@ -32,13 +32,13 @@ sete   al
 ret
 ```
 
-With `/O2 /fp:precise`, MSVC 19.44.35229 for Windows x64 emitted 8 bytes for the plain function and 32 for the encoded one. The extra instructions survived optimization.
+I measured the function sizes with MSVC 19.44.35229 for Windows x64 using `/O2 /fp:precise`. Another compiler version may emit different instructions.
 
-Both executables passed the same nine checks. For each deadline (1, 8 and 64 seconds), the test program checks the timer a quarter-second early, exactly on time and a quarter-second late. These inputs are finite and exactly representable.
+Both executables passed all nine checks. At each deadline (1, 8 or 64 seconds), I tested offsets of −0.25, 0 and +0.25 seconds. All inputs are finite and exactly representable.
 
-## Reproduce on Windows
+## Reproduce the comparison on Windows
 
-From an x64 developer shell for Visual Studio with the C++ tools installed, open PowerShell in this case directory and run the following block. It only builds the included source. A different compiler version can emit different instructions.
+Open PowerShell in this directory from a Visual Studio x64 developer shell with the C++ tools installed. The commands build and test both variants of the included source, then show the instructions for `ready`.
 
 ```powershell
 foreach ($variant in 0, 1) {
@@ -50,10 +50,10 @@ foreach ($variant in 0, 1) {
 }
 ```
 
-## What the model got wrong
+## Qwen3 8B passed only the exact deadlines
 
-I gave Qwen3 8B each compiled timer without the source. It read the rule as `now <= deadline`. I’d written `now >= deadline`. If I’d only tested the exact deadline, I would’ve given it full credit.
+I gave the model the compiled instructions without the source. It read `now >= deadline` as `now <= deadline`. Testing equality alone would have given it full credit.
 
-Across all nine inputs, the model scored **3/9 on each build**, even after feedback. It read the plain version backwards too, so I still can’t say how much the extra instructions mattered.
+Each build scored 3/9 before and after feedback. Because the model also misread the plain build, I can’t isolate the effect of the extra instructions.
 
 [Compare the predictions in Insight](https://seaboose.me/insight.html#paper-01-cooldown) · [Read the test results](https://github.com/seaboose/Insight/blob/main/examples/01-cooldown/Worked%20paper.md#L25)

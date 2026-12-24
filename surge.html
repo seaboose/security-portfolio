@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self'"><meta name="referrer" content="no-referrer">
-  <meta name="portfolio-release" content="839c9fffdc70">
+  <meta name="portfolio-release" content="35b8f7b6e9f5">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Surge | Sebastian Marquez</title>
-  <meta name="description" content="A speed alert traced to two positions, and a Survival replay that showed why my forecast missed a fatal hit.">
+  <meta name="description" content="A scripted player exceeded the walking limit by 3.83 cm. A separate Survival replay exposed a missed fatal hit in my forecast.">
   <link rel="canonical" href="https://seaboose.me/surge.html">
-  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=839c9fffdc70">
-  <link rel="stylesheet" href="guides.css?v=839c9fffdc70">
-  <script defer src="guides.js?v=839c9fffdc70"></script>
+  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=35b8f7b6e9f5">
+  <link rel="stylesheet" href="guides.css?v=35b8f7b6e9f5">
+  <script defer src="guides.js?v=35b8f7b6e9f5"></script>
 </head>
 <body>
   <header>
@@ -19,8 +19,8 @@
   <main>
     <div class="intro">
       <small>Surge · Recorded in v0.4.4 · Reviewed in v0.4.5</small>
-      <h1>One step past the limit</h1>
-      <p>I gave a scripted player a little extra walking speed. Here’s how I followed one alert back to the two positions that set it off.</p>
+      <h1>A scripted step exceeded the limit by 3.83 cm</h1>
+        <p>Surge flagged a step at 20.006 seconds in a trial where I’d raised the walking speed. Two recorded positions let me check the alert.</p>
       <div class="links">
         <a href="#survival-934">Current research · Survival 9.3.4 ↓</a>
         <a href="https://github.com/seaboose/Surge">v0.4.6 candidate source ↗</a>
@@ -38,85 +38,85 @@
     <section class="step" id="step-1">
       <div>
         <small>01 / 05 · Play · Survive · 60 seconds · Seed 1337</small>
-        <h2>Watch the player</h2>
-        <p>I changed the walking speed for one scripted round. Since I knew what I’d changed, I could check whether my rule picked it up.</p>
+        <h2>Set the walking speed for a scripted round</h2>
+        <p>I ran the same 60-second test with the normal walking speed and with a higher setting. The recording below shows the faster run.</p>
         <a href="#step-2">Next · Check the recording →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-1.png?v=839c9fffdc70" aria-label="Surge round setup with Controlled speed violation selected and seed 1337" src="assets/guides/surge-1.mp4?v=839c9fffdc70"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-1.png?v=839c9fffdc70">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-1.png?v=35b8f7b6e9f5" aria-label="Surge round setup with Controlled speed violation selected and seed 1337" src="assets/guides/surge-1.mp4?v=35b8f7b6e9f5"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-1.png?v=35b8f7b6e9f5">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-2">
       <div>
         <small>02 / 05 · Record</small>
-        <h2>Check the recording</h2>
-        <p>Surge got 2,078 records in that minute. Before looking at the alerts, I checked whether the timestamps moved forward and how far apart the readings were. Too long a gap and I’d be guessing what happened in between.</p>
+        <h2>Check the gaps between readings</h2>
+        <p>Surge saved 2,078 records in one minute. I checked the order of the timestamps and the gaps between them before deciding which steps I could measure.</p>
         <a href="#step-3">Next · Find the flagged step →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-2.png?v=839c9fffdc70" aria-label="Surge's Recording view with game time and recording diagnostics" src="assets/guides/surge-2.mp4?v=839c9fffdc70"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-2.png?v=839c9fffdc70">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-2.png?v=35b8f7b6e9f5" aria-label="Surge's Recording view with game time and recording diagnostics" src="assets/guides/surge-2.mp4?v=35b8f7b6e9f5"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-2.png?v=35b8f7b6e9f5">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-3">
       <div>
         <small>03 / 05 · Review</small>
-        <h2>Find the flagged step</h2>
-        <p>At 20.006 seconds, Surge points me to records 689 and 692. The two positions are 20 cm apart. In the 33.334 ms between them, my walking rule allowed 16.167 cm.</p>
+        <h2>Compare positions 689 and 692</h2>
+        <p>The scripted player moved 20 cm in 33.334 ms. At 20.006 seconds, the walking rule allowed 16.167 cm for that interval.</p>
         <a href="#step-4">Next · Write up the alert →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-3.png?v=839c9fffdc70" aria-label="Surge replay at 20.006 seconds with the observed distance, allowance, and source record range" src="assets/guides/surge-3.mp4?v=839c9fffdc70"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-3.png?v=839c9fffdc70">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-3.png?v=35b8f7b6e9f5" aria-label="Surge replay at 20.006 seconds with the observed distance, allowance, and source record range" src="assets/guides/surge-3.mp4?v=35b8f7b6e9f5"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-3.png?v=35b8f7b6e9f5">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-4">
       <div>
         <small>04 / 05 · Explain</small>
-        <h2>Write up the alert</h2>
-        <p>I knew why the step was too long because I’d set up the trial. If you handed me those same two records from someone else’s session, I could show you the extra 3.83 cm. I couldn’t tell you what the player intended.</p>
+        <h2>Limit the finding to the measured distance</h2>
+        <p>I can account for the extra 3.83 cm because I set the speed myself. In another player’s session, those two positions alone couldn’t establish intent.</p>
         <a href="#step-5">Next · Follow the citation →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-4.png?v=839c9fffdc70" aria-label="Surge's investigation editor with analyst narrative and attached source evidence" src="assets/guides/surge-4.mp4?v=839c9fffdc70"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-4.png?v=839c9fffdc70">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-4.png?v=35b8f7b6e9f5" aria-label="Surge's investigation editor with analyst narrative and attached source evidence" src="assets/guides/surge-4.mp4?v=35b8f7b6e9f5"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-4.png?v=35b8f7b6e9f5">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-5">
       <div>
         <small>05 / 05 · Export</small>
-        <h2>Follow the citation</h2>
-        <p>I saved the two positions and their timestamps as E1. Anyone reading the report can use that entry to check my arithmetic.</p>
+        <h2>Verify the distance in the exported report</h2>
+        <p>The report saves both coordinates and their timestamps under E1 so another reader can repeat the calculation.</p>
         <a href="investigation/evidence/v0.4.5/demonstration-report.html#E1">Inspect the exported interval</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-5.png?v=839c9fffdc70" aria-label="Surge's report export interface showing report readiness and investigation export" src="assets/guides/surge-5.mp4?v=839c9fffdc70"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-5.png?v=839c9fffdc70">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-5.png?v=35b8f7b6e9f5" aria-label="Surge's report export interface showing report readiness and investigation export" src="assets/guides/surge-5.mp4?v=35b8f7b6e9f5"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-5.png?v=35b8f7b6e9f5">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="note" id="survival-934">
       <small>Research in progress · December 23, 2026</small>
       <h2>Survival 9.3.4</h2>
-      <p>I used to count attack orders to work out how often a bot tried to move and attack. In Study 5 the bot sent 23 clicks that never became orders. The game only logged an order when it accepted the click.</p>
-      <p>Two of those clicks came during the part of the game my detector scored. Counting the missing attempt changed its answer in one of those rounds. I kept the original score. The older human recordings don’t have the same detail, so I can’t make that correction fairly for both sides.</p>
-      <h3>Why did the replay show a death when the forecast said the bot survived?</h3>
-      <p>In Study 20 I gave a forecast full credit for predicting a hit. I’d missed the second hit, the one that ended the game. I started checking deaths separately.</p>
-      <p>In a later check of Study 22, the forecast missed a death again. Playing back the recorded commands reproduced the fatal hook. Predicting the bot’s next move was harder.</p>
-      <p>The forecast delivered an attack order 50 milliseconds late. Fixing that delay alone still left the bot alive. By the time the hook warning appeared, the simulated player was already 1.21 meters away from the recorded position. A bomb looked close enough to dodge on that path. The extra move took the bot clear of the hook.</p>
-      <p>I removed the extra move and kept the later clicks fixed. The hook hit at the recorded instant. When I let the bot choose again, it raised its shield and survived. I can explain this miss. I still need to test the forecast on games I haven’t seen.</p>
+      <p>In Study 5 the bot sent 23 clicks that never became orders. I had counted accepted attack orders to measure how often the bot tried to move and attack. That left those attempts out.</p>
+      <p>Two clicks fell within the intervals my detector scored. Including the missing attempt changed the result in one of those rounds. I kept the original score because the older human recordings don’t show comparable attempts.</p>
+      <h3>Why did the replay show a death when the forecast predicted survival?</h3>
+      <p>My Study 20 scoring rule gave a forecast full credit for predicting one hit even though it missed the second hit that ended the game. I started scoring deaths separately.</p>
+      <p>In a later check of Study 22, the forecast missed a death again. Replaying the recorded commands reproduced the fatal hook at tick 3455, so I compared the two routes.</p>
+      <p>An attack order arrived 50 milliseconds late in the forecast. Fixing that delay alone still left the bot alive. Its route had put it 1.21 meters from the recorded position by the hook warning. An apparent threat from a nearby bomb prompted an extra dodge that took it clear of the hook.</p>
+      <p>When I removed that dodge and kept the later clicks fixed, the hook hit at the recorded instant. Once I let the bot choose again, it raised its shield and survived. This replay explains one miss. I haven’t measured the forecast on new games yet.</p>
       <div class="links"><a href="https://github.com/seaboose/Surge/tree/main/docs/survive-research">Corrections to all 22 studies and the path comparison ↗</a></div>
     </section>
     <section class="note" id="systems-evidence">
       <small>Independent check · Windows</small>
-      <h2>An unreadable range in memory</h2>
-      <p>My C++ collector checked two ranges of bytes in a DLL loaded in its own process. Both matched the reference in the first test. When I made one range unreadable, that range came back as <strong>Unknown</strong>. I could still check the other one.</p>
+      <h2>Surge marked an unreadable DLL range as unknown</h2>
+      <p>My C++ collector matched both ranges in a DLL loaded in its own process. When I made one range unreadable, the collector returned <strong>Unknown</strong> for that range and still checked the other.</p>
       <div class="links"><a href="https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/demos/native/expected.json">Compare the recorded verdicts</a><a href="https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/native/code_range_collector.cpp#L215-L242">Read the C++ check</a></div>
-      <h3>Ten matches across 15 bytes</h3>
-      <p>In a separate test I compared five samples with the bytes Ghidra found on disk. Each time, the same nine bytes matched in one range and six matched in another. That gave me ten matches across just 15 distinct bytes. Ghidra also showed me a third range. I had no runtime samples for it.</p>
+      <h3>Ten matches covered 15 distinct bytes</h3>
+      <p>I compared five memory samples with the DLL in Ghidra. Each sample matched the same nine bytes in one range and six in another. Ghidra showed a third range for which I had no memory sample.</p>
       <div class="links"><a href="https://github.com/seaboose/Surge/blob/d0ba9181d3ebadcf5e6e216331efff5680369bb7/docs/native-comparison.md#what-i-measured">Check the range measurements</a><a href="https://github.com/seaboose/Surge/blob/d0ba9181d3ebadcf5e6e216331efff5680369bb7/native/README.md#build-and-check-the-public-source">Build and test the C++ collector</a><a href="index.html#resume">Interactive resume</a></div>
-      <h3>The dash cooldown</h3>
-      <p>Surge could show me when a dash happened. I wanted to follow the decision back into the code. In Survive, the timer lets me dash the moment I reach the deadline. Other checks can still stop me if I’m already mid-dash.</p>
+      <h3>The dash timer clears at the deadline</h3>
+      <p>Survive’s timer allows a dash as soon as the clock reaches the deadline. The game can still reject a request if the player is already mid-dash.</p>
       <div class="links"><a href="https://github.com/seaboose/security-portfolio/tree/main/cases/survive-cooldown">See the isolated C++ example</a><a href="insight.html#paper-01-cooldown">Check the compiled timer in Insight</a></div>
     </section>
   </main>
