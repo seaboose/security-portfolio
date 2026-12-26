@@ -40,8 +40,8 @@
       "id": "explain",
       "start": 50,
       "label": "Explain",
-      "title": "What can I put in the report?",
-      "copy": "I can measure the extra 3.83 cm. I can\u2019t tell what the player intended.",
+      "title": "The step exceeded the limit by 3.83 cm",
+      "copy": "The two positions alone can\u2019t tell me what the player intended.",
       "facts": [
         "Evidence item E1"
       ]
@@ -50,8 +50,8 @@
       "id": "export",
       "start": 80,
       "label": "Export",
-      "title": "Can someone else find that step?",
-      "copy": "The E1 link in the report takes you back to both positions.",
+      "title": "E1 returns to both positions",
+      "copy": "Open the exported report and select E1 to check the distance and elapsed time.",
       "facts": [
         "Portable HTML report",
         "Draft \u00b7 awaiting review"
@@ -61,8 +61,8 @@
       "id": "compare",
       "start": 100,
       "label": "Compare",
-      "title": "What about normal speed?",
-      "copy": "Surge raised no alerts in that scripted run. It couldn\u2019t judge 53 intervals.",
+      "title": "No alerts at normal speed, 53 intervals unassessed",
+      "copy": "With the higher speed setting, Surge flagged 94 intervals and couldn\u2019t assess 44.",
       "facts": [
         "Increased speed \u00b7 94 alerts \u00b7 44 unknown intervals",
         "Normal speed \u00b7 0 alerts \u00b7 53 unknown intervals"
