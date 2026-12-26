@@ -1,8 +1,8 @@
 # Survive’s dash timer clears at the deadline in both x64 builds
 
-The [dash timer in Survive](https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/Source/SurgeMovementLab/LabCharacter.cpp#L310-L320) allowed a dash at eight seconds and refused it a quarter-second earlier. Qwen3 8B got the exact deadline right even though it reversed the comparison.
+I tested the [dash timer from Survive](https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/Source/SurgeMovementLab/LabCharacter.cpp#L310-L320) with an eight-second deadline. The isolated timer allowed a dash at eight seconds and refused it a quarter-second earlier. Qwen3 8B got the exact deadline right even though it reversed the comparison.
 
-I isolated the timer for this test. A player who’s already mid-dash can still fail a separate check in the game.
+Eight seconds is a test input. In the game, the [practice and reference profiles](https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/Source/SurgeMovementLab/SurviveProfile.h#L17-L18) use four and sixteen seconds respectively. A player who’s already mid-dash can still fail a separate check.
 
 ## How the plain build compares the clock and deadline
 
