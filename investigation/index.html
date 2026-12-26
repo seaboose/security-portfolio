@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self' 'sha256-NuVj7p21B77nCqJSIYqwfyie6DLRvVUul/lyCx5Fg3I='"><meta name="referrer" content="no-referrer">
-  <meta name="portfolio-release" content="a5c75474b950">
+  <meta name="portfolio-release" content="1ee241cf957a">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Surge | A flagged step in replay</title>
-  <link rel="icon" type="image/png" sizes="64x64" href="../iris.png?v=a5c75474b950">
+  <link rel="icon" type="image/png" sizes="64x64" href="../iris.png?v=1ee241cf957a">
   <style>
     @font-face {
       font-family: Oxanium;
@@ -65,7 +65,7 @@
       .chapter-list { grid-template-columns: repeat(2, 1fr) }
     }
   </style>
-  <script src="chapters.js?v=a5c75474b950" defer></script>
+  <script src="chapters.js?v=1ee241cf957a" defer></script>
 </head>
 <body id="recorded-tour">
   <header>
@@ -79,7 +79,7 @@
       <p>At 20.006 seconds in a scripted run with increased walking speed,
         the character moved 20.000 cm over an interval that allowed 16.167 cm.</p>
     </div>
-    <div class="player">
+    <div class="player" id="compare">
       <div>
         <video controls playsinline preload="metadata" poster="media/surge-demo-poster.jpg"
                src="media/surge-demo-short.mp4" aria-label="Reviewing the speed trial in Surge">
@@ -98,8 +98,8 @@
     </div>
     <section class="resources" aria-labelledby="evidence">
       <h2 id="evidence">Check the measurement</h2>
-      <p><a href="evidence/v0.4.5/demonstration-report.html#E1">Evidence E1</a> uses the positions in records 689 and 692
-        from the November 4 trial to show how far the player went over the limit.
+      <p>Each report labels its first piece of evidence E1. In the November 4 report,
+        <a href="evidence/v0.4.5/demonstration-report.html#E1">E1 links to records 689 and 692</a> so you can check the distance.
         I can’t infer intent from those two positions.</p>
       <div class="links">
         <a href="evidence/v0.4.5/demonstration-report.html">Draft report</a>
@@ -109,7 +109,7 @@
       </div>
       <details>
         <summary>Earlier trial / November 1</summary>
-        <p>In the November 1 trial, <a href="evidence/report.html#E1">E1</a> points to records 677–680 at 20.002 seconds.</p>
+        <p>In the November 1 report, <a href="evidence/report.html#E1">E1</a> points to records 677–680 at 20.002 seconds.</p>
         <div class="links">
           <a href="evidence/report.html">Earlier report</a>
           <a href="evidence/evidence-audit.public.json">Trial checks (JSON)</a>

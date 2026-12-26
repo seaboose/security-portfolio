@@ -24,14 +24,22 @@ function showChapters({ chapters }) {
     document.getElementById('cue-copy').textContent = chapters[index].copy;
     current = index;
   }
+  function openChapter() {
+    const chapter = chapters.find(cue => cue.id === location.hash.slice(1));
+    if (chapter) video.currentTime = chapter.start;
+  }
+
   list.replaceChildren(...buttons);
+  if (video.readyState >= 1) openChapter();
+  else video.addEventListener('loadedmetadata', openChapter, { once: true });
+  window.addEventListener('hashchange', openChapter);
   video.addEventListener('timeupdate', sync);
   video.addEventListener('seeked', sync);
   sync();
   rail.hidden = false;
 }
 
-fetch('chapters.json?v=a5c75474b950')
+fetch('chapters.json?v=1ee241cf957a')
   .then(response => response.json())
   .then(showChapters)
   .catch(() => {
