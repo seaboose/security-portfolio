@@ -52,7 +52,7 @@ foreach ($variant in 0, 1) {
 
 ## Qwen3 8B passed only the exact deadlines
 
-I gave the model the compiled instructions without the source. It read `now >= deadline` as `now <= deadline`. Testing equality alone would have given it full credit.
+When I gave Qwen3 the compiled instructions without my source, it read `now >= deadline` as `now <= deadline`. Both rules accept equality, so testing only at the deadline would have given the model full credit.
 
 Each build scored 3/9 before and after feedback. Because the model also misread the plain build, I can’t isolate the effect of the extra instructions.
 

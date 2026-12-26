@@ -12,7 +12,7 @@ Five runs returned the same exit code even though the program accepted only one 
 
 ### [How a delayed file match affected the score](https://seaboose.me/#timing)
 
-The player kept the point in all 20 trials where I delayed a correct match. When the same result arrived in time, the game withheld all 20 points. The [measurements and checker](https://github.com/seaboose/Insight/tree/ea1f4da0d7a050cbf192cd4b6c41c1512f59308d/cases/surge-detection) cover 100 trials in an earlier game build.
+Delaying a correct match let the player keep the point in all 20 trials. The game withheld the point in all 20 on-time trials. The [measurements and checker](https://github.com/seaboose/Insight/tree/ea1f4da0d7a050cbf192cd4b6c41c1512f59308d/cases/surge-detection) cover 100 trials in an earlier game build.
 
 ### [Surge](https://seaboose.me/surge.html)
 
@@ -30,13 +30,13 @@ Qwen3 8B reversed the comparison in both builds of my dash timer. It passed 3 of
 
 ### [StudyStep](https://seaboose.me/studystep.html)
 
-A hint kept my unaided DNS score at 0/1 even though I picked the right answer. I tried applying the same idea to a server I could reach by address but couldn’t find by name.
+I got the DNS question right with a hint, so my unaided score stayed at 0/1. To test my understanding, I tried explaining why I could reach a server by address but couldn’t find it by name.
 
 [v0.4.0 preview shown in the screenshots](https://github.com/seaboose/StudyStep) · [Public release v0.3.2](https://github.com/seaboose/StudyStep/releases/tag/v0.3.2)
 
 ## Checking the site locally
 
-Run `node tools/check.mjs` with Node 22 or newer. It recalculates the movement shown in the E1 example from the exported report and checks the site’s local links. It also verifies coursework and release labels.
+With Node 22 or newer, run `node tools/check.mjs` to recalculate the E1 movement from the exported report and check local links, coursework and release labels.
 
 To preview the site, serve the repository root with `python -m http.server 8000 --bind 127.0.0.1` and open the local address. GitHub Pages serves this directory directly.
 
