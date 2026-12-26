@@ -31,7 +31,7 @@ function showChapters({ chapters }) {
   rail.hidden = false;
 }
 
-fetch('chapters.json?v=5d8156c9ed7d')
+fetch('chapters.json?v=a5c75474b950')
   .then(response => response.json())
   .then(showChapters)
   .catch(() => {
