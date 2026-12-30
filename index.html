@@ -422,12 +422,11 @@
           </article>
 <article aria-labelledby="parallax" hidden>
             <h3 id="parallax" tabindex="-1" data-program="parallax">Parallax</h3>
-            <p class="tool-purpose">I built Parallax to study how well obfuscation holds up when an AI model gets more than one attempt to understand a program. Obfuscation changes how the code looks while preserving what it does.</p>
-            <p>On the offensive side, I check how much of a program’s behavior a model can infer from the compiled instructions. On defense, I want to know which protections still make that difficult after the model revises its answer. Parallax compares each saved attempt with what the program actually does.</p>
+            <p class="tool-purpose">I built Parallax to test how a model revises its predictions about obfuscated code. It checks each answer against the program.</p>
             <p class="case-skills"><span>Skills</span> Reverse engineering · Code obfuscation · Model evaluation</p>
             <h4 class="example-title">The revision that introduced 80 errors</h4>
-            <p>For this test, I used Resource tier, a small program that adds a bonus to a resource count and decides whether the total qualifies. The Toy VM version uses a virtual machine to interpret the instructions. A model called Luna got all 256 decisions right.</p>
-            <p>Parallax replays two saved reviews of that answer. In one, I showed Luna the results of eight tests. It had passed them all.</p>
+            <p>Luna correctly predicted all 256 decisions in the Toy VM version of Resource tier. I showed it eight tests it had passed. Its revised answer got 176 right.</p>
+            <p>Try <strong>Input</strong> 24, one of those eight tests. The program adds 11 and rejects the total of 35. Switch from <strong>With feedback</strong> to <strong>First answer</strong> to see where Luna had it right.</p>
             <details class="saved-review" open>
               <summary><strong>Resource tier</strong> <small>Toy VM · Luna</small></summary>
               <div class="branch-chart" role="group" aria-label="Correct predictions out of 256 inputs. Both revisions start from the first answer.">
@@ -444,12 +443,11 @@
               <div class="answer-grid" role="group" aria-label="Inputs 0 through 255. Use the arrow keys to move between squares."></div>
               <div class="grid-key"><span>0</span><span>Match</span><span>Mismatch</span><span>255</span></div>
             </details>
-            <p>At <strong>Input</strong> 24, the program and Luna’s <strong>First answer</strong> both say no. <strong>With feedback</strong>, Luna says yes. It had already passed this check.</p>
-            <p>On a <strong>Second look</strong> without the results, Luna still got all 256 right. After seeing the eight passes, it missed 80. With one saved response per condition, I can’t tell whether the feedback caused the change or how often it would happen again.</p>
+            <p>On a <strong>Second look</strong> without the test results, Luna still got all 256 right. With one saved response per condition, I can’t tell whether feedback caused the 80 errors or how often they would recur.</p>
             <details class="engineering-record" id="parallax-record">
               <summary>How I checked all 256 inputs</summary>
               <p>I saved these predictions from Luna (gpt-6-luna) in Insight Bench. Both reviews started with the first answer. Each square shows whether a prediction matched the program for one input, from 0 to 255.</p>
-              <p>The program adds 11 to the input and stores the total in one byte, so the count wraps from 255 to 0. It accepts totals from 0 to 31 and from 64 to 127. For input 24, I get 35. That falls between the two ranges. In the revision, Luna changed a constant from 64 to 2. Its new rule accepted 35.</p>
+              <p>Resource tier runs on a small virtual machine. It adds 11 to the resource count and stores the total in one byte. At input 245, the sum is 256, so the stored value wraps to 0. It accepts totals from 0 to 31 and from 64 to 127. Luna changed a constant from 64 to 2 in its feedback revision. That made it accept 35.</p>
               <table class="answer-differences">
                 <caption>Where the feedback revision disagreed</caption>
                 <thead><tr><th scope="col">Inputs</th><th scope="col">Program</th><th scope="col">With feedback</th></tr></thead>

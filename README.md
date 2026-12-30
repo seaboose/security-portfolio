@@ -22,7 +22,7 @@ Luna missed 80 of 256 inputs after feedback and none on a second pass without fe
 
 ### More experiments
 
-[Study 22 replay](https://seaboose.me/study/#missed-death) · [All 22 studies](https://github.com/seaboose/Surge/tree/main/docs/survive-research) · [100 scoring trials](https://seaboose.me/#timing) · [Measurements](https://github.com/seaboose/Insight/tree/ea1f4da0d7a050cbf192cd4b6c41c1512f59308d/cases/surge-detection) · [Crackmes.one investigations](https://seaboose.me/#crackmes)
+[Study 22 replay](https://seaboose.me/study/#missed-death) · [All 22 studies](https://github.com/seaboose/Surge/tree/main/docs/survive-research) · [100 scoring trials](https://seaboose.me/#timing) · [Measurements](https://github.com/seaboose/Insight/tree/ea1f4da0d7a050cbf192cd4b6c41c1512f59308d/cases/surge-detection) · [Crackmes.one investigations](https://seaboose.me/#crackmes) · [Windows snapshot restore](cases/windows-snapshot/README.md)
 
 [StudyStep](https://seaboose.me/studystep.html) shows how a hint affects recall scores. [0.4.0 preview](https://github.com/seaboose/StudyStep) · [Windows 0.3.2](https://github.com/seaboose/StudyStep/releases/tag/v0.3.2)
 
