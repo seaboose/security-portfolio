@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "video": "media/surge-demo-short.mp4",
+  "captions": "captions.vtt",
+  "poster": "media/surge-demo-poster.jpg",
+  "chapters": [
+    {
+      "id": "context",
+      "start": 0,
+      "label": "Start",
+      "title": "Two runs used different walking speeds",
+      "copy": "I scripted the same one-minute test twice and raised the walking speed in one run.",
+      "facts": [
+        "Survive · 60 seconds per run · Seed 1337"
+      ]
+    },
+    {
+      "id": "replay",
+      "start": 12,
+      "label": "Replay",
+      "title": "The recording links a warning to a step",
+      "copy": "I used the timeline to find the moment when the character moved farther than the rule allowed.",
+      "facts": [
+        "2,078 source records"
+      ]
+    },
+    {
+      "id": "inspect",
+      "start": 37,
+      "label": "Inspect",
+      "title": "The step ended at 20.006 seconds",
+      "copy": "Over 33.334 milliseconds the character covered 20 cm, about 3.83 cm beyond the 16.17 cm allowed.",
+      "facts": [
+        "Observed 20.000 cm",
+        "Allowed 16.167 cm",
+        "Records 689 and 692 · 33.334 ms apart"
+      ]
+    },
+    {
+      "id": "explain",
+      "start": 50,
+      "label": "Explain",
+      "title": "The step exceeded the limit by 3.83 cm",
+      "copy": "The positions measure the excess distance. They leave the reason for it open.",
+      "facts": [
+        "Evidence item E1"
+      ]
+    },
+    {
+      "id": "export",
+      "start": 80,
+      "label": "Export",
+      "title": "The first evidence link opens both positions",
+      "copy": "Select E1 in the exported report to check the distance and elapsed time.",
+      "facts": [
+        "Portable HTML report",
+        "Draft · awaiting review"
+      ]
+    },
+    {
+      "id": "compare",
+      "start": 100,
+      "label": "Compare",
+      "title": "At normal speed, 53 intervals went unchecked",
+      "copy": "Surge raised no warnings at normal speed. At the higher speed it flagged 94 intervals and couldn’t assess another 44.",
+      "facts": [
+        "Increased speed · 94 alerts · 44 unknown intervals",
+        "Normal speed · 0 alerts · 53 unknown intervals"
+      ]
+    }
+  ]
+}

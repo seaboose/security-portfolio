@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.717
+476 saved commands
+I sent Survive the model’s moves. Follow YOU in the game and the turquoise arrow in simulation.
+
+00:00:05.717 --> 00:00:09.867
+One choice every four ticks
+The model chose in simulation. Survive reads those choices from a file.
+
+00:00:09.867 --> 00:00:16.500
+A spell in flight
+Watch the turn at 10.73 seconds. Root still hits the target as the character dodges.
+
+00:00:16.500 --> 00:00:21.500
+Two hits on the move
+Bolt lands at 18.55 seconds. Root follows at 18.85.
+
+00:00:21.500 --> 00:00:27.900
+A wall in the way
+At 22.20 and 22.60 seconds, Survive adjusts the destinations I sent because of a wall.
+
+00:00:27.900 --> 00:00:34.167
+422 decisions to wait
+Waiting lets an earlier order stand. The character can keep walking without another click.
+
+00:00:34.167 --> 00:00:40.750
+The cost of a hit
+In training I awarded 0.20 points for landing Root. Getting hit cost 1.25.
+
+00:00:40.750 --> 00:00:47.200
+A gap between pictures
+I checked position 60 times a second. The camera saved about 15 images a second.
+
+00:00:47.200 --> 00:00:53.967
+Timing a response
+I set the model’s decision times. That schedule affects the delay Surge measures after a warning.
+
+00:00:53.967 --> 00:01:00.000
+All 38 hits landed on time
+I knew the moves worked. I still had to let the model choose during play.

@@ -1,0 +1,220 @@
+# Survive · Recorded comparisons in Survival 9.3.4
+
+Follow the turquoise marker in the simulation and the character marked YOU in Survive. The game clock advances 60 ticks a second. Between camera samples, the video holds the last image.
+
+Stage 16.5C · run 7301 · Inhumane · evaluation ID 7301-inhumane · step-048.npz · The training log identifies this model by run and difficulty. It gives no separate name. I used the local NumPy trainer strata165 with Proximal Policy Optimization (PPO).
+
+## Stage 16.5E.1 · Live control · Route 215179
+
+The model chose each move from positions and warnings in Survive. Its clicks took two to four ticks to arrive.
+
+00:00.000 · First move · One tick ahead
+Follow YOU in the game and the turquoise arrow in my simulation. The first click arrived at tick 7. I’d expected it at 8. That gave the character one more tick to walk before the model chose again.
+First move
+Observation · Tick 4
+Expected delivery · Tick 8
+Game log · Tick 7
+
+00:10.167 · Spell timing · Two casts came too soon
+Bolt and Root both had to recharge. Survive refused the first attempts. If I counted only the spells that eventually landed, I’d miss both refusals.
+Game log · ticks
+610 · Bolt · Denied
+626 · Root · Denied
+649 · Root · Hit
+
+00:16.667 · Model · The model aimed at pixel 374, 178
+The model had 12 options at tick 1,000. Survive supplied positions and warnings directly. The model chose where to aim without seeing the video.
+Decision log
+Run · 7301
+Training · Inhumane
+Selected pixel · 374, 178
+
+00:26.333 · Training · The price of getting hit
+The model chose Bolt. During training a hit with Bolt earned 0.10 points, while getting hit cost 1.25. Those rewards had shaped the model before this test began.
+Decision log
+Tick · 1,580
+Options · 15
+Choice · Bolt
+
+00:34.667 · Difficulty · A harder test than survival
+A finish can hide two hits. In a separate simulation I tested 32 pairs on Inhumane. Practice there yielded 175 more hit-free finishes than practice on Easy.
+Hit-free finishes across 32 model pairs.
+
+00:43.400 · Warning · Three lives before the attack
+Keep an eye on the lives in Survive. The gap from warning to launch is 37 ticks. The character has just over half a second before the attack leaves.
+Game log · ticks
+Warning · 2,604
+Launch · 2,641
+Time to launch · 0.62 s
+
+00:44.183 · Lost life · The log shows the hit first
+I used the game log to time this hit at tick 2,651. It says two lives. The picture still shows three. Step forward one tick to see the first image after the hit.
+Game log · tick 2,651
+Event · threat_hit
+Attack · anchor.86
+Lives left · 2 of 3
+
+00:54.333 · Result · Two finishes, 30 damage apart
+The live model dealt 430 damage and lost a life. The replay dealt 460 without a hit. Switch to Scheduled control to see what changed when the game waited for each move.
+End of round · damage
+Simulation · 460
+Saved commands · 460
+Live control · 430
+
+## Stage 16.5D.1 · Saved commands · Route 215179
+
+Survive followed 476 saved commands. The model made no new decisions during playback.
+
+00:00.000 · Playback · I sent the moves back to Survive
+All 476 commands came from the simulation. The game had to work out the path and score the hits. It never had to ask the model for a move.
+Script record
+Route · 215179
+Saved commands · 476
+New choices · 0
+
+00:10.467 · Cast · A bomb warning during a cast
+Root pins the target when it lands. In the 22 ticks it took to get there, a warning appeared and the character turned.
+Game log · ticks
+Root accepted · 628
+Bomb warning · 637
+Turn received · 644
+
+00:10.833 · Dodge · Two paths past the bomb
+The model expected to pass 111 cm inside the blast if it kept going. Turning gave it a predicted 38 cm to spare. It changed course again before the bomb landed.
+Game log · ticks
+Root hit · 650
+Damage dealt · 80 → 100
+Blast missed · 761
+
+00:17.500 · Model · Where the other 422 choices went
+The model had 898 chances to change course. It chose to wait 422 times. If the character was already walking, it kept going. That left 476 commands to replay.
+Simulation record
+Decisions · 898
+Waits · 422
+Commands · 476
+
+00:26.333 · Training · Training ended at update 48
+I used PPO to train one network to rank moves and another to estimate the reward still available. This recording uses the commands they helped produce.
+Training record
+Trainer · strata165
+Practice · Inhumane
+Update · 48
+
+00:34.667 · Difficulty · I picked the first finish
+I took the first success in test order so I could replay a full minute. I used other models on 48 new routes to compare training difficulties.
+Hit-free finishes across 32 model pairs.
+
+00:44.183 · No hit · Three lives at the same instant
+Switch to Live control and check the count beside the film. The game has already recorded the hit there. Here it’s still following the commands I saved.
+At tick 2,651
+Lives in simulation · 3
+Saved commands · 3
+Live control · 2
+
+00:54.333 · Result · All 38 spells hit on time
+I checked 30 Bolt hits and eight Root hits. Even a 0.000179 cm difference in warning position left their timing intact. I needed another route to check a death.
+End of round
+Bolt hits · 30
+Root hits · 8
+Damage dealt · 460
+
+## Stage 16.5E.2 · Scheduled control · Route 215179
+
+I let the clock wait for the model. Each click reached Survive four ticks after the model received the game data.
+
+00:00.000 · Study clock · A clock that can wait
+A late click can change where the character is standing when the model chooses again. I let the game wait so it could apply each click exactly four ticks after sending the positions.
+Delivery log
+Observation · Tick 4
+First move · Tick 8
+Delay · 4 ticks
+
+00:10.783 · Spell hit · Three arrival times for Root
+Compare the tick of this hit across the three recordings. The route is the same. I used a separate prediction for the scheduled run.
+Root hit · game tick
+Scheduled · 647
+Live control · 649
+Saved commands · 650
+
+00:16.667 · Model · Same model, different aim
+Both runs offered 12 options at tick 1,000. With the delay fixed, the model picked pixel 347, 185. Switch to Live control to see its other choice.
+Decision log · tick 1,000
+Scheduled · 347, 185
+Variable delivery · 374, 178
+Model run · 7301
+
+00:26.333 · Training · I kept the weights fixed
+I used the same saved model. Let a click arrive a tick sooner and the character can already be somewhere else when the model looks again.
+Scheduled round
+Decisions · 898
+Waits · 409
+Clicks · 489
+
+00:34.167 · Forecast · One forecast failed at a wall
+This route matched. Elsewhere the simulator let a move through that Survive refused. Two corrections recovered all 3,330 choices on the same four cases.
+Gameplay and model inputs across the scheduled comparisons.
+
+00:44.183 · No hit · Three lives with the model in control
+The script got through this attack too. This time I let the model decide each move using the positions and warnings it got back from Survive.
+At tick 2,651
+Scheduled · 3 lives
+Saved commands · 3 lives
+Live control · 2 lives
+
+00:54.333 · Result · 489 clicks arrived on time
+This scheduled round dealt 460 damage. The Live control film shows 430. In a later trial on this route I restored ordinary timing. The model took a hit and dealt 450.
+End of round
+Damage forecast · 460
+Damage recorded · 460
+Lives left · 3 of 3
+
+## Stage 16.5E.5 · New route · Route 679333
+
+I saved this forecast before the model played a new route. The game could wait for each decision.
+
+00:00.000 · Forecast · A prediction made before play
+I saved the path on the left for route 679333 before recording the game on the right. Survive could still wait for each decision.
+Forecast record
+Stage · 16.5E.5
+Run · 7301
+Route · 679333
+
+00:10.400 · Spell hit · Two hits, 16 ticks apart
+Root landed first and Bolt followed on schedule. After each hit the model had new information to use in its next decision.
+Game log · ticks
+Root hit · 624
+Bolt hit · 640
+Gap · 0.27 s
+
+00:16.667 · Model · From a pixel to a click
+At tick 1,000 the model picked a destination on the screen. The game received that choice at 1,004, exactly when I planned.
+Decision log
+Options · 12
+Pixel · 291, 176
+Delivery · 1,004
+
+00:26.333 · Practice · A new route for the same model
+Run 7301 lets me check another forecast. The graph answers a separate training question using 64 other models on different routes.
+Hit-free finishes across 32 model pairs.
+
+00:34.000 · Camera · Two slightly different points
+In six rounds I found 948 clicks with different coordinates. What mattered for movement was which side of the boundary they landed on. Both systems agreed every time.
+Where camera coordinates differed across six rounds.
+
+00:42.483 · Warning · Watch the bomb for one second
+The warning appears at tick 2,549. Follow the character through the explosion in both views and compare the lives left.
+Game log · ticks
+Warning · 2,549
+Launch · 2,586
+Explosion · 2,614
+
+00:43.567 · Lost life · I predicted the missed dodge
+I expected the model to lose a life at tick 2,614. The bomb hit on that tick. Even a bad move can give me a way to test the simulation.
+Game log · tick 2,614
+Event · threat_hit
+Attack · bolt.89
+Lives left · 2 of 3
+
+00:54.333 · Result · All 5,388 choices agreed
+Across six new rounds I could match every decision and its inputs. The clock could pause in all six, and none ended in a death.
+Gameplay and model inputs across the scheduled comparisons.

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self' 'sha256-NuVj7p21B77nCqJSIYqwfyie6DLRvVUul/lyCx5Fg3I='"><meta name="referrer" content="no-referrer">
+  <meta name="portfolio-release" content="71b0d52630ca">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surge | Checking a 20 cm step against the recording</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../iris.png?v=71b0d52630ca">
+  <style>
+    @font-face {
+      font-family: Oxanium;
+      src: url("../fonts/Oxanium.woff2") format("woff2");
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      --cyan: #71ecff;
+      --line: #28353c;
+      background: #000;
+      color: #c8d0d5;
+      font: 100%/1.55 Oxanium, sans-serif;
+    }
+    body { width: min(92%, 74rem); margin: auto; padding-bottom: 3rem }
+    a { color: var(--cyan); text-underline-offset: .24em }
+    a:hover { color: white }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px }
+    header, .links { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem }
+    header { justify-content: space-between; padding: 1.25rem 0; border-bottom: 1px solid var(--line) }
+    header a { text-decoration: none; font-weight: 600 }
+    h1, h2 { line-height: 1.1; color: #f0f4f6; margin: 0; font-weight: 500 }
+    h1 { font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -.04em }
+    h2 { font-size: 1.4rem }
+    .label { color: var(--cyan); font-size: .8rem; letter-spacing: .13em; text-transform: uppercase }
+    .intro { margin: clamp(1.5rem, 4vw, 3rem) 0 }
+    p { max-width: 66ch; margin: .65rem 0 }
+    .player { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2rem }
+    video { display: block; width: 100%; aspect-ratio: 34 / 23; background: #06090a }
+    .chapter-list { display: grid; margin-bottom: 1.5rem }
+    button {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      min-height: 3rem;
+      padding: .5rem .75rem;
+      border: 0;
+      border-left: 2px solid transparent;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    button span { font: .875rem ui-monospace, monospace; color: #a5b4be }
+    button:hover { background: #111b20 }
+    button[aria-current] { border-color: var(--cyan); color: var(--cyan); background: #0a2025 }
+    .resources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line) }
+    .links { margin: 1rem 0 }
+    summary { cursor: pointer; width: fit-content }
+    @media (max-width: 52rem) {
+      .player { grid-template-columns: 100%; gap: 1rem }
+      .chapter-list { grid-template-columns: repeat(3, 1fr); margin-bottom: 1rem }
+      button { flex-direction: column; gap: .2rem; padding-inline: .1rem }
+    }
+    @media (max-width: 21rem) {
+      .chapter-list { grid-template-columns: repeat(2, 1fr) }
+    }
+  </style>
+  <script src="chapters.js?v=71b0d52630ca" defer></script>
+  <link rel="stylesheet" media="screen" href="../silver-pages.css?v=71b0d52630ca">
+  <script src="../silver-theme.js?v=71b0d52630ca"></script>
+  <link rel="stylesheet" href="../programs.css?v=71b0d52630ca" media="screen">
+</head>
+<body id="recorded-tour">
+  <header>
+    <a href="../index.html#walking">← A flagged step</a>
+    <a href="../surge.html">Surge project</a>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="label" data-program="surge">Surge · Recorded in v0.4.4 · Replayed in v0.4.5</p>
+      <h1>One step behind a speed warning</h1>
+      <p>I built a game called Survive so I could give Surge, my recording analysis app, a round I knew a program had played. In this test I ran one script twice and turned up the walking speed the second time. Surge flagged 94 intervals in the faster run. At 0:37 in the video, the game clock reads 20.006 seconds. The <b>Inspect</b> chapter opens at that step.</p>
+    </div>
+    <div class="player" id="compare">
+      <div>
+        <video controls playsinline preload="metadata" poster="media/surge-demo-poster.jpg" src="media/surge-demo-short.mp4" aria-label="Reviewing the speed trial in Surge">
+          <track kind="captions" srclang="en" label="English" src="captions.vtt" default>
+        </video>
+        <div class="links">
+          <a href="transcript.txt">Read the transcript</a>
+          <a href="media/surge-demo-short.mp4">Open video (1:52)</a>
+        </div>
+      </div>
+      <aside aria-label="Replay chapters" hidden>
+        <nav class="chapter-list" aria-label="Jump to a chapter"></nav>
+        <h2 id="cue-title"></h2>
+        <p id="cue-copy"></p>
+      </aside>
+    </div>
+    <section class="resources" aria-labelledby="evidence">
+      <h2 id="evidence">Records 689 and 692 put the step 3.83 cm over the limit</h2>
+      <p>In the November 4 report, <a href="evidence/v0.4.5/demonstration-report.html#E1">open E1, the first item of evidence</a>. The two readings are 33.334 milliseconds apart. At walking speed the character could have covered 16.167 cm. I don’t know the exact path between the readings, but even a straight line measures 20.000 cm. That puts the step at least 3.83 cm over the limit. The measurements alone can’t tell me who was at the controls.</p>
+      <div class="links">
+        <a href="evidence/v0.4.5/demonstration-report.html">Draft report</a>
+        <a href="evidence/demonstration-verification.json">Evidence checks (JSON)</a>
+        <a href="evidence/v0.4.5/reexport-verification.json">Export check (JSON)</a>
+        <a href="evidence/v0.4.5/playback-verification.json">Recording details (JSON)</a>
+      </div>
+      <details>
+        <summary>Compare the earlier trial on November 1</summary>
+        <p>E1 means the first item in a particular report. I also had a warning called <a href="evidence/report.html#E1">E1 on November 1</a>. Check the game clock before comparing the two. That one came at 20.002 seconds, between records 677 and 680.</p>
+        <div class="links">
+          <a href="evidence/report.html">Earlier report</a>
+          <a href="evidence/evidence-audit.public.json">Trial checks (JSON)</a>
+        </div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,341 @@
+#motion-field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
+  pointer-events: none;
+}
+body[data-study] .camera {
+  transition: none !important;
+  will-change: transform, opacity;
+}
+body[data-study='intro'] :is(.silver-scale, .silver-center),
+body[data-study='turn'] :is(#directions, .silver-center, .silver-scale) {
+  opacity: var(--extras, 0) !important;
+  transition: none !important;
+  pointer-events: none;
+}
+body[data-study='turn'] .silver-scale {
+  opacity: 0 !important;
+}
+#reading section[data-side].study-surface {
+  visibility: visible !important;
+  opacity: 1 !important;
+  transition: none !important;
+  transform: none !important;
+  pointer-events: none;
+}
+.study-surface .intro h2 {
+  opacity: var(--title-a, 0) !important;
+  filter: blur(var(--type-blur, 0px));
+  transition: none !important;
+}
+.study-surface .intro > p {
+  opacity: var(--panel-a, 0) !important;
+  transition: none !important;
+}
+.study-settled .chapter-index a,
+.study-settled .intro > p {
+  animation: none !important;
+  transform: none !important;
+}
+html::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  opacity: var(--exposure, 0);
+  pointer-events: none;
+  z-index: 9;
+}
+.study-hold *,
+.study-hold *::before,
+.study-hold *::after {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 650px), (max-aspect-ratio: 4/5) {
+  body[data-study='turn'] .panorama {
+    --shade: rgb(0 0 0 / calc(1 - 0.86 * var(--handoff, 0)));
+    mask-image: linear-gradient(black 8%, var(--shade) 14% 86%, black 92%);
+  }
+}
+#atmosphere,
+#instruments {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#instruments {
+  isolation: isolate;
+}
+body[data-study='intro'] #directions [data-edge] {
+  opacity: var(--chrome-in, 0) !important;
+  animation: none !important;
+  pointer-events: none;
+}
+/* Expose each real hit target as soon as its cue can be seen. */
+body[data-study='intro']:not(.opening-ready) #directions,
+body[data-study='intro']:not(.opening-menu) #help,
+body[data-study='intro']:not(.opening-menu) .silver-mast nav :is(a, button),
+body[data-study='intro']:not(.opening-name) .silver-name a {
+  pointer-events: none;
+}
+body[data-study='intro'].opening-ready #directions [data-edge],
+body[data-study='intro'].opening-eye #enter {
+  pointer-events: auto;
+}
+body[data-study] .study-surface .chapter-index {
+  opacity: 1 !important;
+  transition: none !important;
+}
+body[data-study] .study-surface .chapter-index a {
+  opacity: var(--reveal-row, 0) !important;
+  filter: blur(var(--row-soft, 3px));
+  translate: var(--row-x, 0) var(--row-y, 0);
+  transition: none !important;
+}
+body[data-study] .study-surface .intro > p {
+  filter: blur(calc((1 - var(--panel-a, 0)) * 3px));
+}
+body[data-study='turn'] #help {
+  visibility: hidden;
+}
+#directions [data-edge] {
+  text-shadow:
+    0 0 4px var(--paper),
+    0 0 9px var(--paper),
+    0 0 16px var(--paper);
+}
+
+#evidence-field,
+#veil,
+#reading-field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#directions [data-edge] .latent {
+  display: inline-block;
+  pointer-events: none;
+  opacity: var(--veil-alpha, 1);
+  filter: blur(var(--veil-blur, 0));
+  mask-image: linear-gradient(
+    100deg,
+    black 8%,
+    rgb(0 0 0 / var(--seal, 1)) 45%,
+    black 73%,
+    rgb(0 0 0 / var(--seal, 1))
+  );
+  text-shadow:
+    0 0 4px var(--paper),
+    0 0 10px var(--paper),
+    var(--echo, 0) 0 1px color-mix(in srgb, var(--ink) 24%, transparent);
+}
+body[data-view='home'] #directions [data-edge]::before {
+  color: var(--ink);
+  font-weight: 500;
+  text-shadow:
+    0 0 3px var(--paper),
+    0 0 6px var(--paper),
+    0 0 12px var(--paper);
+  font-size: clamp(11px, 0.83vw, 14px);
+  letter-spacing: 0.03em;
+}
+
+body[data-view='home']:not([data-preview]) #directions [data-edge]:is(:hover, :focus-visible) {
+  text-decoration: none;
+}
+body[data-view='home']:not([data-preview]) #directions [data-edge]:focus-visible .latent,
+body.paused #directions [data-edge] .latent {
+  opacity: 1;
+  filter: none;
+  mask: none;
+}
+body[data-study='intro'] .silver-name {
+  opacity: var(--name-in, 0) !important;
+}
+body[data-study='intro'] #help,
+body[data-study='intro'] .silver-mast nav {
+  opacity: var(--chrome-in, 0) !important;
+  transition: none !important;
+}
+body[data-travelling='west'] #directions [data-edge='west'] .latent,
+body[data-travelling='east'] #directions [data-edge='east'] .latent,
+body[data-travelling='north'] #directions [data-edge='north'] .latent,
+body[data-travelling='south'] #directions [data-edge='south'] .latent {
+  visibility: hidden;
+}
+html[data-tone='balanced'] .silver-scale :is(.marks, .major, .rim-line) {
+  opacity: var(--engraving, 0.67);
+}
+html[data-tone='balanced'] .silver-scale text {
+  opacity: var(--legend-alpha, 0.57);
+}
+body[data-view='home'] #directions [data-edge]::before {
+  opacity: var(--index-visibility, 0);
+}
+body.paused #directions [data-edge]::before,
+body[data-view='home'] #directions [data-edge]:focus-visible::before {
+  opacity: 1;
+}
+body[data-travelling] #directions [data-edge]::before {
+  opacity: 0;
+}
+body[data-view='home'] #directions [data-edge]:focus-visible {
+  outline: 1px dashed var(--ink);
+}
+@media (forced-colors: active) {
+  #atmosphere,
+  #veil,
+  #instruments,
+  #evidence-field,
+  #motion-field,
+  #reading-field {
+    display: none;
+  }
+  #directions [data-edge] .latent {
+    opacity: 1 !important;
+    filter: none !important;
+    mask: none !important;
+  }
+}
+
+body[data-study] #reading section[data-side][inert]:not(.study-surface) {
+  transition: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+#directions [data-edge]::before {
+  background: radial-gradient(closest-side, var(--paper) 20%, transparent 100%);
+}
+body[data-study] .study-surface .chapter-index a > span {
+  opacity: var(--row-copy, 0);
+}
+body[data-study] .study-surface .chapter-index a > small {
+  opacity: var(--row-tag, 0);
+}
+body[data-study] .study-surface .chapter-index a::after {
+  opacity: var(--row-copy, 0);
+}
+
+/* Keep identity and utilities clear of the northern entry in short windows. */
+@media (max-width: 760px) and (orientation: landscape) {
+  .silver-mast nav a {
+    display: none;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) and (max-height: 620px) {
+  #directions [data-edge='north'] {
+    top: max(72px, 12svh);
+  }
+  .silver-mast {
+    top: 0;
+  }
+}
+
+/* Only Back follows the reading surface through Refraction. */
+body[data-study='turn'] #back {
+  opacity: var(--panel-a, 0);
+  pointer-events: none;
+}
+@media (max-height: 430px), (max-width: 360px) {
+  .silver-center i {
+    display: none;
+  }
+  .silver-center b {
+    font-size: 14px;
+  }
+}
+/* Transform only the ink. Links and line breaks keep their original geometry. */
+body:not(.paused):not([data-study]) #reading .type-live .chapter-index a strong {
+  font-style: normal;
+  opacity: calc(1 - var(--drift, 0) * 0.15);
+  filter: blur(calc(var(--drift, 0) * 0.28px));
+  text-shadow: 0 0 calc(0.7px * var(--clarity, 0))
+    color-mix(in srgb, currentColor calc(var(--clarity, 0) * 60%), transparent);
+}
+body:not(.paused):not([data-study]) #reading .type-live .chapter-index a:is(:hover, :focus-visible) strong {
+  opacity: 1;
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  #reading .type-live .chapter-index a strong {
+    transform: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* The embedded stage can be almost square when the phone mixer is expanded. */
+@media (max-width: 448px) and (orientation: landscape) and (max-aspect-ratio: 1.5) {
+  body[data-view='home']:not([data-preview]) #directions [data-edge='north'] {
+    font-size: min(5.3svh, 4.4vw);
+  }
+}
+@media (max-height: 260px) and (orientation: landscape) {
+  body[data-view='home']:not([data-preview]) #directions [data-edge] {
+    font-size: max(11px, 5.2svh);
+    min-height: 26px;
+  }
+}
+/* First paint uses the density of an unlit volume. */
+html[data-waking] {
+  background-color: #141415;
+}
+html[data-waking]::before,
+html[data-dissolve]::before {
+  position: fixed;
+  content: '';
+  inset: -8%;
+  animation: early-drift 4.2s linear alternate infinite;
+  transition: opacity 170ms ease-out;
+  will-change: transform, opacity;
+  background:
+    radial-gradient(ellipse at 46% 52%, #aba8a711, transparent 29%),
+    radial-gradient(ellipse at center, transparent 12%, #0f0f11a3 85%),
+    url(assets/under-smoke.svg) center / cover,
+    #141415;
+  z-index: 999;
+  pointer-events: none;
+}
+@keyframes early-drift {
+  from {
+    transform: translate3d(-5%, 2.3%, 0) scale(1.01);
+  }
+  to {
+    transform: translate3d(5%, -2.3%, 0) scale(1.09);
+  }
+}
+html[data-dissolve]::before {
+  opacity: 0;
+}
+html[data-waking] body {
+  visibility: hidden;
+}
+/* Keep the resume available while the opening initializes. */
+html[data-early-links].ready footer {
+  z-index: 1000;
+}
+html[data-early-links].ready footer .silver-mast nav a,
+html[data-early-links]:not(.ready) #fallback a[href="resume.html"] {
+  visibility: visible;
+  color: white;
+}
+html[data-early-links]:not(.ready) #fallback a[href="resume.html"] {
+  position: fixed;
+  z-index: 1000;
+  top: max(2.1svh, env(safe-area-inset-top));
+  right: var(--edge);
+}
+@media (forced-colors: active) {
+  body[data-view='home'] .silver-mast {
+    color: CanvasText;
+  }
+}

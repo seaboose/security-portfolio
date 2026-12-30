@@ -1,0 +1,121 @@
+/* Keep launch points on the same side as their headings. The chapter
+   layout already stacks these columns on phones. */
+#experience .positions {
+  max-width: 31rem;
+}
+#experience .positions a {
+  min-height: 44px;
+}
+#experience .positions small {
+  letter-spacing: 0;
+}
+#software .intro > p { margin: 0 0 1.1em; }
+#software .chapter-index {
+  --row-pad: clamp(9px, 1.25svh, 22px);
+}
+#software .chapter-index a {
+  gap: 0.26em;
+  padding-block: var(--row-pad);
+}
+#software .chapter-index a::after {
+  top: var(--row-pad);
+}
+@media (width > 650px) and (aspect-ratio > 4/5) {
+  #investigations .chapter-index a {
+    padding-block: clamp(9px, 1.75svh, 26px);
+    gap: 0.32em;
+  }
+  #investigations .chapter-index a::after {
+    top: clamp(9px, 1.75svh, 26px);
+  }
+}
+@media (max-width: 650px), (max-aspect-ratio: 4/5) {
+  #experience .positions {
+    max-width: 44rem;
+    margin-bottom: 1.2em;
+  }
+  #experience .chapter-index {
+    --pad: 11px;
+  }
+}
+
+/* Local plates use the browser's own clipping and scroll masks. */
+#reading :is(.chapter-index, .course-paper, .lab-map).chapter-plate {
+  position: relative;
+}
+#reading canvas[data-chapter-layer] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  user-select: none;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+#reading #neurons canvas[data-chapter-layer] {
+  pointer-events: none;
+}
+/* Preserve the original timeline's last stop when the drawing is mounted. */
+#academics .chapter-index.chapter-plate a:last-of-type {
+  background-position: 4px top;
+  background-size: 1px var(--marker);
+}
+#academics .chapter-index.chapter-plate a:last-of-type::before {
+  background: var(--paper);
+  border-color: var(--muted);
+}
+#academics .chapter-index.chapter-plate a:first-of-type::before {
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 1.5px var(--paper),
+    inset 0 0 0 4px var(--ink);
+}
+#reading .lab-map.chapter-cables .guest::after {
+  visibility: hidden;
+}
+/* Use the empty gutter between course codes and titles. The list retains
+   its original dimensions even when a long name flows to several lines. */
+#reading .chapter-terms :is(.course-list li, .timeline summary:has(small)) {
+  position: relative;
+}
+#reading .chapter-terms .course-list li::before,
+#reading .chapter-terms .timeline summary:has(small)::before {
+  position: absolute;
+  content: '';
+  pointer-events: none;
+  top: 0;
+  bottom: 0;
+  left: 5.55em;
+  width: 0.5em;
+  background:
+    radial-gradient(circle at 50% 1.1em, var(--ink) 1.75px, transparent 2.5px),
+    linear-gradient(var(--muted), var(--muted)) center/1px 100% no-repeat;
+  opacity: calc(0.61 * var(--chapter-level));
+}
+#reading .chapter-terms .course-list li:first-child::before {
+  clip-path: inset(calc(1.1em - 2px) 0 0);
+}
+#reading .chapter-terms .course-list li:last-child::before {
+  clip-path: inset(0 0 calc(100% - 1.1em - 2px));
+}
+#reading .chapter-terms .timeline summary:has(small)::before {
+  left: -1.05em;
+  width: 0.9em;
+  background:
+    radial-gradient(circle at 22% 50%, var(--ink) 2px, transparent 2.7px),
+    linear-gradient(var(--muted), var(--muted)) right center/80% 1px no-repeat;
+}
+#reading .chapter-terms .course-list li:hover::before,
+#reading .chapter-terms .timeline details[open] > summary:has(small)::before,
+#reading .chapter-terms .timeline summary:has(small):is(:hover, :focus-visible)::before {
+  opacity: min(1, calc(1.7 * var(--chapter-level)));
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+  #reading canvas[data-chapter-layer] {
+    display: none;
+  }
+  #reading .lab-map.chapter-cables .guest::after {
+    visibility: visible;
+  }
+}

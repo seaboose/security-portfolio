@@ -1,0 +1,34 @@
+/* Transparent, non-interactive overlays. The original content defines the
+   block size, reading order, and accessible name, including the trial clock. */
+.proof-ground {
+  position: relative;
+}
+canvas.proof-ink {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  pointer-events: none;
+  user-select: none;
+  touch-action: auto;
+}
+canvas.proof-ink[hidden],
+body.paused canvas.proof-ink {
+  display: none;
+}
+.trial-clock.proof-ground {
+  isolation: isolate;
+}
+.trial-clock .proof-clock {
+  z-index: -1;
+  height: calc(100% + 11px);
+  bottom: auto;
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+  canvas.proof-ink {
+    display: none;
+  }
+}
