@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self'"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta name="portfolio-release" content="71b0d52630ca"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One dodge in Survive · Surge research</title>
+<meta name="description" content="Survive repeated the 476 moves I saved in simulation. A turn three ticks after a bomb warning shows why I can’t read human reaction time from that gap.">
+<meta name="theme-color" content="#111112"><link rel="icon" href="../iris.png?v=71b0d52630ca">
+<link rel="stylesheet" href="replay.css?v=71b0d52630ca"><script src="events.js?v=71b0d52630ca" defer></script><script src="replay.js?v=71b0d52630ca" defer></script>  <link rel="stylesheet" href="../programs.css?v=71b0d52630ca" media="screen">
+</head>
+<body>
+<header><nav class="width"><a class="back" href="../index.html#surge">← <span data-program="surge">Surge</span></a>
+<div><a href="#replay">Replay</a> <a href="#analysis">The dodge</a> <a href="#training">Training results</a></div></nav></header>
+<main>
+<section class="width primary" id="replay">
+<div class="over"><span>Survival 9.3.4</span> / Stage 16.5D.1 &nbsp;·&nbsp; Scripted replay</div>
+<h1>A minute of play from 476 saved commands</h1>
+<p class="intro">A model dodged a bomb in my simulation of Survive. Before I used the timing of the turn in Surge, my Windows app for studying AI control, I needed to check that the same moves would clear the blast in the game.</p><p>Training took hundreds of thousands of decisions, so the model practiced in a simulator. In one round it turned away from a bomb while a spell was still in flight. I sent Survive every command from that minute at its original time. The model made no new decisions during playback.</p>
+<div id="theater">
+<div class="screen" id="screen">
+<div class="heads"><b><i></i>Game camera</b> <b><i></i>Simulation</b></div>
+<div class="film" id="film">
+<video playsinline muted preload="metadata" poster="opening.jpg" src="replay.webm" aria-label="One minute in the installed game beside an overhead reconstruction of the same commands. The notes below describe each event."></video>
+<button id="largePlay" type="button" aria-label="Start replay"><svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><path d="M11 6 30 18 11 30Z" fill="currentColor"/></svg></button>
+</div>
+<div class="clock"><span id="shot">Camera tick 0</span> <span id="counter">Game tick 0</span></div>
+</div>
+<div class="controls">
+<div class="transport">
+<button id="play" aria-label="Play replay">▶ Play</button><output id="time">0.00 s</output>
+<div class="rail"><canvas id="markers" aria-hidden="true"></canvas><input id="seek" aria-label="Game tick" type="range" min="0" value="0" max="3599" step="1"></div>
+<span class="duration">60 s</span>
+<select id="speed" aria-label="Playback speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>1× speed</option></select>
+<button id="expand" aria-label="Full screen" title="Expand replay">⛶</button>
+</div>
+<div class="lower"><div class="modes" aria-label="Select a camera"><button data-view="both" aria-pressed="true">Both views</button><button data-view="game" aria-pressed="false">Game</button><button data-view="sim" aria-pressed="false">Simulation</button></div>
+<div class="stats"><span><b id="orders">0</b> commands</span><span><b id="hits">0</b> spell hits</span><span><b id="damage">0</b> damage</span></div></div>
+</div>
+<div class="readout">
+<div><small id="sequence">01 / 10</small><h2 id="cueTitle">All 38 spell hits landed on time</h2></div><p id="cue"></p>
+<div class="step"><button id="prev" aria-label="Previous annotation">←</button><button id="next" aria-label="Next annotation">→</button></div>
+</div>
+<p id="error" role="alert" hidden>The replay couldn’t start. <a href="round.mp4">Open the annotated MP4</a> or <a href="transcript.txt">read the annotations</a>.</p>
+</div>
+<div class="jumpbar"><label>Jump to a moment <select id="jump" aria-label="Replay annotation"></select></label><button id="prevHit">← Previous hit</button><button id="nextHit">Next hit →</button><button id="toDodge">Step through the dodge ↓</button></div>
+<p class="minor">Select <b>Next hit</b> to pause when a spell lands. With <b>Both views</b> selected, I can compare the character’s position in Survive with the spot my simulator marked on the map. Both use the game clock, which advances 60 ticks a second. The camera saved only 901 pictures in a minute, so the map can move while the image stays still.</p>
+<div class="links"><a href="round.mp4" download>Annotated round · 1 min ↓</a><a href="dodge.mp4" download>Slow replay · 41 s ↓</a><a href="transcript.txt">Read the annotations ↗</a></div>
+<div class="links"><a href="round.vtt" download>Round captions (VTT) ↓</a><a href="dodge.vtt" download>Slow replay captions (VTT) ↓</a></div>
+<details><summary>Where the 476 commands came from</summary>
+<p>I needed a full minute of moves to replay. I took the first round the model survived on Inhumane, the hardest setting, in the original test order. That was route 215179. The ID <code>7301-inhumane</code> records the training run and difficulty. There’s no separate name in the training log. I used the model I’d saved in Stage 16.5C at the end of update 48, run 7301, file <code>step-048.npz</code>.</p>
+<p>The model could earn points for hitting the target and staying alive. One network ranked the available moves while a second estimated how many more points the model could earn. Each network had one hidden layer of 32 units. My local NumPy trainer <code>strata165</code> used Proximal Policy Optimization (PPO). When a move earned more than expected, training could make the model more likely to choose it again.</p><p>Every four ticks, the model could choose a new move or leave the previous command in effect. That’s why the character sometimes keeps walking when the model waits. It waited on 422 of 898 decisions, so I sent only 476 commands to Survive.</p></details>
+</section>
+<div class="sheet"><section class="width" id="analysis">
+<div class="over">10.00–13.20 seconds &nbsp; / &nbsp; One recorded turn</div>
+<h2>Nine ticks into a spell, a bomb warning appeared</h2>
+<p class="intro">At tick 628 the character cast Root, a spell that holds the target in place when it lands. At tick 637 the spell is still in flight and a bomb warning has appeared. Choose <b>Stay on course</b> or <b>Turn away</b> to compare your decision with the model’s.</p>
+<div class="lesson">
+<div>
+<a class="still" id="zoom" href="tick-637.jpg" target="_blank" rel="noopener" aria-label="Open both views at full size"><img id="freeze" src="tick-637.jpg" width="1130" height="360" alt="The game camera beside the simulated path at the selected event."></a>
+<div class="moment"><span id="when"></span><span id="held"></span></div>
+<div class="events" aria-label="Dodge events in game ticks"></div>
+<p class="hint">Track the turquoise arrow on the map. Select a tick for the last image the camera had saved by then. Open the image to enlarge it.</p>
+</div>
+<div>
+<div class="compare"><button data-choice="stay">Stay on course</button><button data-choice="turn">Turn away</button></div>
+<div id="answer" aria-live="polite" hidden>
+<p id="verdict"></p>
+<svg viewBox="0 0 400 88" role="img" aria-label="The model predicted that staying on course would put it 111 cm inside the blast and turning would take it 38 cm clear.">
+<path stroke="#c1c8c2" d="M15 42H385"/><path stroke="#53635c" d="M270 21V57"/><path stroke="#b54729" stroke-width="7" d="M48 42H270"/><path stroke="#00745e" stroke-width="7" d="M270 42H346"/><circle cx="48" cy="42" r="6" fill="#b54729"/><circle cx="346" cy="42" r="6" fill="#00745e"/>
+<g font-size="15" font-weight="600" fill="currentColor"><text x="15" y="18">111 cm inside</text> <text text-anchor="end" x="386" y="18">38 cm clear</text> <text x="270" y="78" text-anchor="middle">Predicted edge</text></g></svg>
+</div>
+<h3 id="stepName"></h3><p id="stepText"></p>
+<div class="step"><button id="earlier">← Earlier</button><button id="later">Later →</button></div>
+</div></div>
+<div class="links"><button class="action" id="slow">Play this turn at ¼ speed ↑</button><a href="dodge.mp4">Watch with pauses ↗</a></div>
+<details><summary>The warning moved a fraction of a millimeter</summary>
+<p>Every warning came on time, although 124 of 126 appeared at slightly different coordinates. The largest difference was 0.000179 cm at tick 648. All 3,600 character positions agreed within 0.000001 cm. Survive recorded 460 damage dealt and all three lives left.</p>
+<p>The model turned three ticks after the warning. That looks like a very quick response until you know it got a turn every four ticks. Move the warning a tick earlier and the wait for that same turn gets longer. I can’t use that gap as a measure of human reaction time. And since I chose a win, I didn’t get to check the timing of a death.</p></details>
+</section></div>
+<section class="width" id="training">
+<div class="over"><span>Stage 16.5D</span> &nbsp;/&nbsp; Training comparison</div>
+<h2>I’d set a target no training schedule could reach</h2>
+<p class="intro">Choosing a round I knew the model had survived made it easy to check a whole minute of moves. It couldn’t tell me which kind of practice would give the model the best chance of surviving another round.</p><p>Extra practice on Easy had raised scores there, but all three models I tried finished fewer rounds on Inhumane. I tried mixing the four difficulties. One pair accounted for 25 of the 29 extra finishes, so I repeated the comparison with 32 new starting models. I made five copies of each, trained them on different schedules and tested them on the same 48 new routes at each difficulty. A finish meant surviving the minute.</p>
+<div class="charts"><div class="explain">
+<h3>In 383 of 6,144 pairs, only one model survived</h3>
+<p>Each pair here played the same route at the same difficulty. In 227 rounds only the copy trained on all four settings survived. In 156 only its Easy partner did. The other pairs agreed, so mixed practice added 71 finishes. Across 6,144 pairs the count rose from 5,884 (95.77%) to 5,955 (96.92%).</p>
+<p>I’d asked for five percentage points. With Easy already at 95.77%, even a perfect score could add only 4.23. The observed gain was 1.16 points. The paired 95% interval runs from a loss of 0.49 points to a gain of 2.90, so a small disadvantage is still possible. I left the schedule undecided.</p>
+<div class="pick" aria-label="Choose a graph"><button data-chart="groups" aria-pressed="true">Training schedules</button><button data-chart="outcomes" aria-pressed="false">Test difficulties</button><button data-chart="influence" aria-pressed="false">Starting models</button></div>
+<p id="graphNote"></p>
+</div><figure><a id="graphLink" href="groups.svg"><img id="graph" src="groups.svg" alt="Survival by training schedule compared with Easy."></a><figcaption>Open the figure at full size ↗</figcaption></figure></div>
+<details><summary>The camera error that interrupted the comparison</summary>
+<p>Runs 7401–7432 each had four copies that stayed at one difficulty and a fifth that rotated through all four. Using <code>strata165</code> and Proximal Policy Optimization (PPO), I trained each for 344,832 decisions and stopped at update 48. I identified the 160 models by run and schedule at <code>step-048.npz</code>. The training log lists no separate model names. Eight more entries cover changes in route order and five cover local repeats.</p>
+<p>The simulator stopped while working out which spells the model could use. It had tried to put a target behind the camera onto the screen. The model hadn’t chosen a move yet. Dropping that round would have left a gap on one side of my comparison. Before comparing scores, I recorded an amendment that excluded just the impossible aims. I reran every route with the same models. All 673 saved command sequences matched. I ruled out 32 aim points in four rounds and kept every route.</p>
+<p>When two rounds share a model, the same habit can win or lose both. Two models can also struggle with the same route. To account for that in the interval I resampled starting models and routes separately and kept the pairs together. All 30,720 main rounds came from development. I left the final evaluation untouched.</p>
+</details>
+</section>
+</main>
+<footer><nav class="width"><a href="../index.html#surge">← <span data-program="surge">Surge</span></a> <a href="../surge.html#survival-934">Earlier studies ↗</a> <a href="#replay">Back to the replay ↑</a></nav></footer>
+</body></html>

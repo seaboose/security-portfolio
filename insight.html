@@ -1,15 +1,18 @@
 <!doctype html>
 <html lang="en">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self'"><meta name="referrer" content="no-referrer">
-  <meta name="portfolio-release" content="839c9fffdc70">
+  <meta name="portfolio-release" content="71b0d52630ca">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Insight | Sebastian Marquez</title>
-  <meta name="description" content="A model read my timer backwards and still passed three tests. Compare its predictions with two compiled versions of my C++ rule in Insight.">
+  <meta name="description" content="Qwen3 8B read the rule for my dash timer backwards. In Insight, I could see why it still passed the test at exactly eight seconds.">
   <link rel="canonical" href="https://seaboose.me/insight.html">
-  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=839c9fffdc70">
-  <link rel="stylesheet" href="guides.css?v=839c9fffdc70">
-  <script defer src="guides.js?v=839c9fffdc70"></script>
+  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=71b0d52630ca">
+  <link rel="stylesheet" href="guides.css?v=71b0d52630ca">
+  <script defer src="guides.js?v=71b0d52630ca"></script>
+  <link rel="stylesheet" media="screen" href="silver-pages.css?v=71b0d52630ca">
+  <script src="silver-theme.js?v=71b0d52630ca"></script>
+  <link rel="stylesheet" href="programs.css?v=71b0d52630ca" media="screen">
 </head>
 <body>
   <header>
@@ -18,19 +21,19 @@
   </header>
   <main>
     <div class="intro" id="insight-cases">
-      <small>Insight · v0.1.0-preview.1 recordings</small>
-      <h1>Eight seconds to dash again</h1>
-      <p>I’m learning reverse engineering with code I wrote myself. I gave a model the compiled timer for a dash and asked it to work out the rule. At eight seconds, both rules say I can dash again. What about a quarter of a second earlier?</p>
+      <small data-program="insight">Insight · v0.1.0-preview.1 recordings</small>
+      <h1>Qwen3 predicted I could dash too soon</h1>
+      <p>I use Insight to read the instructions in a Windows program without running it. I gave those instructions to a language model, Qwen3 8B, to see if it could tell when my game would let me dash again.</p>
       <div class="links">
         <a href="https://github.com/seaboose/Insight">Standalone source ↗</a>
         <a href="https://github.com/seaboose/Insight/releases/tag/v0.1.0-preview.1">Preview v0.1.0-preview.1 ↗</a>
-        <a href="#paper-01-cooldown">Compare the scores</a>
+        <a href="#paper-01-cooldown">Timer results</a>
       </div>
     </div>
     <nav aria-label="Insight steps">
-      <a href="#step-1">01 Caller</a>
-      <a href="#step-2">02 Boundary</a>
-      <a href="#step-3">03 Open</a>
+      <a href="#step-1">01 Timer</a>
+      <a href="#step-2">02 Deadline</a>
+      <a href="#step-3">03 Sample</a>
       <a href="#step-4">04 Verify</a>
       <a href="#step-5">05 Trace</a>
       <a href="#step-6">06 Attach</a>
@@ -38,108 +41,108 @@
     </nav>
     <section class="step" id="step-1">
       <div>
-        <small>01 / 07 · Caller</small>
-        <h2>Two identical times</h2>
-        <p>One input is the current time. The other is the deadline. In this call they’re both eight seconds, so even if I mix up which is which, I’ll get the right answer.</p>
-        <a href="#step-2">Next · Try each side of eight seconds →</a>
+        <small>01 / 07 · Timer</small>
+        <h2>At eight seconds the two inputs are identical</h2>
+        <p>In Survive, my game, a dash moves the character a short distance quickly. The wait between dashes is four or sixteen seconds depending on the settings. I set it to eight seconds for this test. In Insight, I could follow the comparison in the compiled Windows program. When the clock and the deadline both read eight, swapping them leaves the answer unchanged.</p>
+        <a href="#step-2">Next · Compare 7.75 and 8.25 seconds →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/insight-1.png?v=839c9fffdc70" aria-label="Insight highlights setbe at ready +0x04 in the plain build, alongside its instruction bytes." src="assets/guides/insight-1.mp4?v=839c9fffdc70"></video>
-        <figcaption>Silent recording · <a href="assets/guides/insight-1.png?v=839c9fffdc70">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/insight-1.png?v=71b0d52630ca" aria-label="Insight highlights setbe at ready +0x04 in the plain build, alongside its instruction bytes." src="assets/guides/insight-1.mp4?v=71b0d52630ca"></video>
+        <figcaption>Silent recording · <a href="assets/guides/insight-1.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-2">
       <div>
-        <small>02 / 07 · Boundary</small>
-        <h2>Try each side of eight seconds</h2>
-        <p>I compiled the timer twice. In the second version I added an intermediate step to encode the result. Both builds made me wait at 7.75 seconds and let me dash at 8 and 8.25.</p>
-        <a href="#paper-01-cooldown">Read my findings</a>
+        <small>02 / 07 · Deadline</small>
+        <h2>A quarter of a second either way exposes the error</h2>
+        <p>I gave Qwen3 two builds of the timer without the C++ source. Storing the answer temporarily took the second build from 8 bytes to 32. Both made me wait at 7.75 seconds and let me dash at 8.00 and 8.25. Qwen3 read the comparison backwards in both builds. It let me go early and made me wait once the deadline had passed.</p>
+        <a href="#paper-01-cooldown">Compare the timer and Qwen3</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/insight-2.png?v=839c9fffdc70" aria-label="Insight highlights sete at +0x1C in the encoded ready routine." src="assets/guides/insight-2.mp4?v=839c9fffdc70"></video>
-        <figcaption>Silent recording · <a href="assets/guides/insight-2.png?v=839c9fffdc70">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/insight-2.png?v=71b0d52630ca" aria-label="Insight highlights sete at +0x1C in the encoded ready routine." src="assets/guides/insight-2.mp4?v=71b0d52630ca"></video>
+        <figcaption>Silent recording · <a href="assets/guides/insight-2.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-3">
       <div>
-        <small>03 / 07 · Open</small>
-        <h2>Open the saved observation</h2>
-        <p>For a separate exercise, I opened a recording from Surge. In these clips I used the two apps together. You can follow along with the saved files in Insight alone.</p>
+        <small>03 / 07 · Sample</small>
+        <h2>What I could verify from a memory sample</h2>
+        <p>I could run the timer to check Qwen3’s answer. For a separate investigation I had a sample of what Surge, my Windows app, had read from memory. I opened the sample and the original library (DLL) in Insight to check which bytes matched.</p>
         <a href="#step-4">Next · Check the sample →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/insight-3.png?v=839c9fffdc70" aria-label="Surge shows observation.jsonl with the first of six records selected." src="assets/guides/insight-3.mp4?v=839c9fffdc70"></video>
-        <figcaption>Silent recording · <a href="assets/guides/insight-3.png?v=839c9fffdc70">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/insight-3.png?v=71b0d52630ca" aria-label="Surge shows observation.jsonl with the first of six records selected." src="assets/guides/insight-3.mp4?v=71b0d52630ca"></video>
+        <figcaption>Silent recording · <a href="assets/guides/insight-3.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-4">
       <div>
         <small>04 / 07 · Verify</small>
-        <h2>Check the sample</h2>
-        <p>Of the six records, I picked the first. Surge had read nine bytes from a Windows library in memory. All nine matched the same part of the DLL on disk.</p>
+        <h2>Match the first record to the file</h2>
+        <p>I chose the first of six records. The file’s fingerprint told me I had the right DLL, so I could look at the location Surge had read from memory. All nine bytes there matched the file.</p>
         <a href="#step-5">Next · Follow the calculation →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/insight-4.png?v=839c9fffdc70" aria-label="Insight displays the nine captured bytes next to their matching DLL bytes at RVA 0x1010." src="assets/guides/insight-4.mp4?v=839c9fffdc70"></video>
-        <figcaption>Silent recording · <a href="assets/guides/insight-4.png?v=839c9fffdc70">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/insight-4.png?v=71b0d52630ca" aria-label="Insight displays the nine captured bytes next to their matching DLL bytes at RVA 0x1010." src="assets/guides/insight-4.mp4?v=71b0d52630ca"></video>
+        <figcaption>Silent recording · <a href="assets/guides/insight-4.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-5">
       <div>
         <small>05 / 07 · Trace</small>
-        <h2>Follow the calculation</h2>
-        <p>Reading those instructions, I’d expect an input of zero to give me <code>0x57</code>. The recording doesn’t include the input or the return value, so that’s still a prediction.</p>
+        <h2>Work out what a zero input would return</h2>
+        <p>With zero as the input, the XOR instruction gives me 0x46. Adding 0x11 gives <code>0x57</code>. I can predict that result from the instructions, but the recording contains neither the input nor the return value.</p>
         <a href="#step-6">Next · Attach a finding →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/insight-5.png?v=839c9fffdc70" aria-label="Insight previews the approved finding and the cited XOR and ADD instructions." src="assets/guides/insight-5.mp4?v=839c9fffdc70"></video>
-        <figcaption>Silent recording · <a href="assets/guides/insight-5.png?v=839c9fffdc70">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/insight-5.png?v=71b0d52630ca" aria-label="Insight previews the approved finding and the cited XOR and ADD instructions." src="assets/guides/insight-5.mp4?v=71b0d52630ca"></video>
+        <figcaption>Silent recording · <a href="assets/guides/insight-5.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-6">
       <div>
         <small>06 / 07 · Attach</small>
-        <h2>Attach a finding</h2>
-        <p>I saved the comparison in Surge as E1. The file’s fingerprint lets another reader check that we’re looking at the same DLL.</p>
+        <h2>Keep the byte comparison with the report</h2>
+        <p>I attached the nine matching bytes to the report as E1, its first item of evidence. I’d need a record of the function call to say whether anyone passed it zero.</p>
         <a href="#step-7">Next · Read the finished report →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/insight-6.png?v=839c9fffdc70" aria-label="Surge shows the pinned E1 Insight finding and its citation in Observations." src="assets/guides/insight-6.mp4?v=839c9fffdc70"></video>
-        <figcaption>Silent recording · <a href="assets/guides/insight-6.png?v=839c9fffdc70">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/insight-6.png?v=71b0d52630ca" aria-label="Surge shows the pinned E1 Insight finding and its citation in Observations." src="assets/guides/insight-6.mp4?v=71b0d52630ca"></video>
+        <figcaption>Silent recording · <a href="assets/guides/insight-6.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-7">
       <div>
         <small>07 / 07 · Report</small>
-        <h2>Read the finished report</h2>
-        <p>Follow E1 in the exported report. You can see the revision I reviewed and how much of the library the comparison actually covered.</p>
+        <h2>Follow E1 back to the nine bytes</h2>
+        <p>Open E1 in the exported report to check which revision I reviewed and how much of the library the recording covered.</p>
         <a href="#paper-02-surge-handoff">Inspect the sample</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/insight-7.png?v=839c9fffdc70" aria-label="E1 evidence appendix in the offline Surge report" src="assets/guides/insight-7.mp4?v=839c9fffdc70"></video>
-        <figcaption>Silent recording · <a href="assets/guides/insight-7.png?v=839c9fffdc70">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/insight-7.png?v=71b0d52630ca" aria-label="E1 evidence appendix in the offline Surge report" src="assets/guides/insight-7.mp4?v=71b0d52630ca"></video>
+        <figcaption>Silent recording · <a href="assets/guides/insight-7.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="note" id="paper-01-cooldown">
       <small>Experiment 01 · Compiled timer</small>
-      <h2>How did a backwards rule pass three tests?</h2>
-      <p>My rule was <code>now &gt;= deadline</code>. Qwen3 8B read it as <code>now &lt;= deadline</code>. Here’s what that does to the timing.</p>
+      <h2>Only the three exact deadlines earned credit</h2>
+      <p>My timer allowed a dash at or after the deadline, <code>now &gt;= deadline</code>. Qwen3 8B allowed it at or before the deadline, <code>now &lt;= deadline</code>. The two rules agree only at equality.</p>
       <table>
-        <caption>One deadline at eight seconds</caption>
-        <thead><tr><th scope="col">Clock</th><th scope="col">Game</th><th scope="col">Model</th></tr></thead>
+        <caption>Dash decisions for an eight-second deadline</caption>
+        <thead><tr><th scope="col">Clock</th><th scope="col">Timer</th><th scope="col">Model</th></tr></thead>
         <tbody><tr><th scope="row">7.75 s</th><td>Wait</td><td>Ready</td></tr>
         <tr><th scope="row">8.00 s</th><td>Ready</td><td>Ready</td></tr>
         <tr><th scope="row">8.25 s</th><td>Ready</td><td>Wait</td></tr></tbody>
       </table>
-      <p>I repeated the same check with deadlines of one second and 64 seconds. Every time the clock landed exactly on the deadline, the model got it right. It missed every other case.</p>
-      <p>Qwen3 8B scored 3/9 on each build, even after feedback. I’d set out to see how much the extra instructions confused it. It had already read the plain version backwards.</p>
+      <p>I tried deadlines of 1, 8 and 64 seconds. At each one I tested the exact instant and a quarter of a second on either side. The model missed all six cases away from the deadline.</p>
+      <p>Qwen3 scored 3/9 on each build, even after feedback. It already had the short version backwards, so I couldn’t tell whether the extra instructions made the longer one harder to follow.</p>
       <div class="links"><a href="https://github.com/seaboose/Insight/blob/main/examples/01-cooldown/Field%20guide.md">Open the exercise</a><a href="https://github.com/seaboose/security-portfolio/tree/main/cases/survive-cooldown">Compare the original rule</a></div>
     </section>
     <section class="note" id="paper-02-surge-handoff">
       <small>Experiment 02 · Saved observation</small>
-      <h2>What did Surge actually observe?</h2>
-      <p>Surge recorded nine bytes of LabCodeProbe at <code>0x1010</code> relative to the base of the loaded module (RVA). I found the same nine bytes at file offset <code>0x410</code> in the DLL on disk. I’d need an execution trace to say whether those instructions ran.</p>
-      <p>The recordings use the Surge 0.4.5-acceptance.1 receiver included in the Insight preview. The current standalone version can check the saved sample without running Surge.</p>
+      <h2>The same bytes have two addresses</h2>
+      <p>Surge measured the distance from the start of the loaded library to <code>LabCodeProbe</code>. That distance is the relative virtual address (RVA). I found the nine bytes at RVA <code>0x1010</code> in memory and at file offset <code>0x410</code> on disk. To say whether those instructions ever ran, I’d need a record of execution.</p>
+      <p>I recorded the exchange with the Surge 0.4.5-acceptance.1 receiver in the Insight preview. The standalone source lets you check the saved sample without opening Surge.</p>
       <div class="links"><a href="https://github.com/seaboose/Insight/blob/main/docs/offline-exchange.md">Check a saved file</a><a href="https://github.com/seaboose/Insight/tree/main/cases/surge-detection">Inspect the timing study</a></div>
     </section>
   </main>

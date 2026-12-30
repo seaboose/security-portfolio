@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self' 'sha256-rMljn1XzAmkHj5tzlfJrL7C1n0iLYjOueedtZ5m22TQ='"><meta name="referrer" content="no-referrer">
-  <meta name="portfolio-release" content="839c9fffdc70">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self' 'sha256-JN0cxHSkWByeBIoxkOzCHo5b7fk9S6uBL2mDcCU31MQ='"><meta name="referrer" content="no-referrer">
+  <meta name="portfolio-release" content="71b0d52630ca">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <title>Sebastian Marquez · Information security resume</title>
   <meta name="description" content="Sebastian Marquez, Information Security master’s student at Cal Poly Pomona focused on detection engineering and reverse engineering.">
-  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=839c9fffdc70">
+  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=71b0d52630ca">
   <link rel="preload" href="fonts/Oxanium.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
@@ -90,14 +90,14 @@
         --divider: #b5c9ce;
         --accent: #095767;
       }
-      body { background: white; max-width: none; margin: 0; padding: 0; font: 10.5pt/1.28 Arial, sans-serif }
+      body { background: white; max-width: none; margin: 0; padding: 0; font: 10.5pt/1.26 "Segoe UI", sans-serif }
       nav { display: none }
       header { padding: 0; text-align: center }
       h1 { font-size: 23pt; letter-spacing: -.03em }
       h1, h3, dt { font-weight: 700 }
-      .field { margin: 2pt 0 5pt; font-size: 11pt }
+      .field { margin: 3pt 0 5pt; font-size: 10.5pt }
       .contacts { justify-content: center; gap: 2pt 9pt; font-size: 9pt }
-      a { text-decoration: none }
+      a { text-decoration: none; color: var(--accent) }
       .contacts a, article p a { color: var(--accent) }
       .summary { margin-top: 8pt; text-align: left; font-size: inherit; max-width: none }
       section { display: block; border: 0; padding: 0 }
@@ -106,35 +106,39 @@
         font-weight: bold;
         text-transform: uppercase;
         letter-spacing: .06em;
-        margin: 10pt 0 5pt;
+        margin: 9pt 0 4pt;
         padding-bottom: 2pt;
         border-bottom: 1px solid var(--divider);
       }
       h3 { font-size: 10.5pt }
       article { break-inside: avoid }
-      article + article { margin-top: 5pt }
+      article + article { margin-top: 4pt }
       article p { margin-top: 1pt }
       dl { gap: 1.5pt 10pt }
+      .row { gap: 2pt 7pt }
     }
   </style>
+  <link rel="stylesheet" media="screen" href="silver-pages.css?v=71b0d52630ca">
+  <script src="silver-theme.js?v=71b0d52630ca"></script>
+  <link rel="stylesheet" href="programs.css?v=71b0d52630ca" media="screen">
 </head>
 <body>
   <nav aria-label="Resume navigation">
     <a href="index.html#resume"><span aria-hidden="true">← </span>Interactive resume</a>
-    <a href="assets/sebastian-marquez-resume.pdf?v=839c9fffdc70" download aria-label="PDF resume download">PDF <span aria-hidden="true">↓</span></a>
-    <a href="assets/sebastian-marquez-resume.docx?v=839c9fffdc70" download aria-label="Word resume download">Word <span aria-hidden="true">↓</span></a>
+    <a href="assets/sebastian-marquez-resume.pdf?v=71b0d52630ca" download aria-label="PDF resume download">PDF <span aria-hidden="true">↓</span></a>
+    <a href="assets/sebastian-marquez-resume.docx?v=71b0d52630ca" download aria-label="Word resume download">Word <span aria-hidden="true">↓</span></a>
   </nav>
   <main>
     <header>
       <h1>Sebastian <span>“seaboose”</span> Marquez</h1>
-      <p class="field">Information Security</p>
+      <p class="field">Available for a summer 2027 internship in detection engineering or reverse engineering.</p>
       <div class="contacts">
         <a href="mailto:sebastianmarquez.official@gmail.com">sebastianmarquez.official@gmail.com</a>
         <a href="index.html#resume">seaboose.me</a>
         <a href="https://github.com/seaboose">GitHub</a>
         <a href="https://www.linkedin.com/in/smarquez-infosec/">LinkedIn</a>
       </div>
-      <p class="summary">Information Security master’s student at Cal Poly Pomona focused on detection engineering and reverse engineering. I use my own gameplay to study when an anti-cheat rule might flag a fair player.</p>
+      <p class="summary">I study Information Security at Cal Poly Pomona. I build tools to investigate recorded events and analyze compiled code. My research grew out of competitive gaming and an interest in how to tell who was at the controls.</p>
     </header>
     <section>
       <h2>Education</h2>
@@ -145,7 +149,8 @@
             <a href="index.html#coursework">M.S. in Information Security</a>
             <span class="date">Expected June 2028</span>
           </div>
-          <p>Completed coursework in Fundamentals of IT Auditing and Managing Software Defined Networks.</p>
+          <p>Completed Fundamentals of IT Auditing and Managing Software Defined Networks.</p>
+          <p>My <a href="assets/cpp-genai-audit.pdf?v=71b0d52630ca#page=10">audit</a> found that the university’s AI guidelines described a review without saying when to request one.</p>
         </article>
         <article>
           <div class="row">
@@ -156,8 +161,7 @@
           <p>Selected coursework in <a href="index.html#undergrad">Contemporary Operating Systems and Secure Web Applications</a>.</p>
         </article>
         <article>
-          <h3><a href="index.html#community">Fullerton College</a></h3>
-          <p>Completed the Cyber Security Technician certificate coursework (18 units).</p>
+          <p><strong><a href="index.html#community">Fullerton College</a></strong> · Completed 18 units of coursework for the Cyber Security Technician certificate.</p>
         </article>
       </div>
     </section>
@@ -165,40 +169,40 @@
       <h2>Selected projects</h2>
       <div>
         <article>
-          <h3><a href="index.html#surge">Surge</a> · Windows security telemetry</h3>
-          <p>Built a <a href="surge.html#systems-evidence">C++ collector</a> to check DLL code against known hashes and record gaps in coverage. Traced gameplay alerts to the original movement records in Python.</p>
-          <p>Ran <a href="index.html#timing">100 controlled trials</a> in an early game build using the same files. The game withheld all 20 points when it received the match in time. Delayed matches and a harmless look-alike cost no points in 20 trials each.</p>
+          <h3><a href="index.html#surge" data-program="surge">Surge</a> · Telemetry analysis · Windows</h3>
+          <p>I built Surge to trace warnings back to recorded events. My <a href="surge.html#systems-evidence">C++ collector</a> compares code in memory with a Windows library on disk. In Python, I checked a <a href="index.html#walking">speed warning</a> against positions recorded by a game I made.</p>
+          <p>My game can withhold a point when a file scan finds a match. In <a href="index.html#timing">100 controlled trials</a>, I tested its deadline. The game awarded the point in all 20 trials where I delayed the report, even though the scan finished on time.</p>
         </article>
         <article>
-          <h3><a href="index.html#insight">Insight</a> · AI-assisted reverse engineering</h3>
-          <p>Tested <a href="index.html#harness">Qwen3 8B</a> on plain and encoded x64 builds of a C++ timer. It reversed the comparison on both and scored 3/9 before and after feedback. Only tests at the exact deadline passed.</p>
+          <h3><a href="index.html#insight" data-program="insight">Insight</a> · Reverse engineering</h3>
+          <p>I used Insight to trace the <a href="index.html#harness">instructions that determine when my character can dash again</a>. Qwen3 8B read the comparison backwards in both compiled versions of the timer. It passed 3 of 9 checks in each build because both rules allow a dash at the exact deadline.</p>
         </article>
         <article>
-          <h3><a href="index.html#studystep">StudyStep</a> · Study app</h3>
-          <p>Built a desktop app that links AI-generated practice questions to the original passages in my notes.</p>
+          <h3><a href="index.html#parallax" data-program="parallax">Parallax</a> · Code obfuscation and model evaluation</h3>
+          <p>I compare how AI models interpret obfuscated code across attempts. One model predicted all 256 outputs correctly. After seeing eight passing tests, it missed 80. With one answer per condition, I can’t tell whether the feedback caused the change.</p>
         </article>
       </div>
     </section>
     <section>
-      <h2><a href="index.html#lab">Network security lab</a></h2>
-      <p>Configured UFW and SSH key authentication on Ubuntu. Checked access with Nmap and Wireshark, and documented DNS and recovery exercises in an isolated Windows domain.</p>
+      <h2><a href="index.html#lab">Home lab</a></h2>
+      <p>I connected Windows and Ubuntu virtual machines in VirtualBox. I set up Active Directory, DNS and DHCP on Windows Server and used Ansible over SSH to administer Ubuntu Server.</p>
     </section>
     <section>
-      <h2>Security experience</h2>
+      <h2>Event security experience</h2>
       <div>
         <article>
           <div class="row">
-            <h3><a href="index.html#operations">On-site security operations</a></h3>
+            <h3><a href="index.html#operations">Knott’s Berry Farm · Security Operations</a></h3>
             <span class="date">June 2019 – July 2021</span>
           </div>
-          <p>Responded to on-site safety incidents, documented witness accounts and passed findings to staff handling follow-up investigations.</p>
+          <p>I helped park guests with safety concerns and documented incidents for follow-up.</p>
         </article>
         <article>
           <div class="row">
             <h3><a href="index.html#banquet">Las Trancas Banquet Hall · Security Operations</a></h3>
             <span class="date">2017–2019</span>
           </div>
-          <p>Monitored guest and vendor access during events. Helped venue staff address safety concerns and coordinate technical support for event equipment.</p>
+          <p>I checked guest and vendor access and helped staff resolve equipment issues at events.</p>
         </article>
       </div>
     </section>

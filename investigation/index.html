@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self' 'sha256-NuVj7p21B77nCqJSIYqwfyie6DLRvVUul/lyCx5Fg3I='"><meta name="referrer" content="no-referrer">
-  <meta name="portfolio-release" content="839c9fffdc70">
+  <meta name="portfolio-release" content="71b0d52630ca">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Surge | A flagged step in replay</title>
-  <link rel="icon" type="image/png" sizes="64x64" href="../iris.png?v=839c9fffdc70">
+  <title>Surge | Checking a 20 cm step against the recording</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../iris.png?v=71b0d52630ca">
   <style>
     @font-face {
       font-family: Oxanium;
@@ -65,7 +65,10 @@
       .chapter-list { grid-template-columns: repeat(2, 1fr) }
     }
   </style>
-  <script src="chapters.js?v=839c9fffdc70" defer></script>
+  <script src="chapters.js?v=71b0d52630ca" defer></script>
+  <link rel="stylesheet" media="screen" href="../silver-pages.css?v=71b0d52630ca">
+  <script src="../silver-theme.js?v=71b0d52630ca"></script>
+  <link rel="stylesheet" href="../programs.css?v=71b0d52630ca" media="screen">
 </head>
 <body id="recorded-tour">
   <header>
@@ -74,15 +77,13 @@
   </header>
   <main>
     <div class="intro">
-      <p class="label">Surge v0.4.5 / Recorded trial</p>
-      <h1>Why did Surge flag this step?</h1>
-      <p>I changed the walking speed in a scripted run of my game. At 20.006 seconds,
-        my character moved 20.000 cm in a single interval. The rule allowed 16.167 cm.</p>
+      <p class="label" data-program="surge">Surge · Recorded in v0.4.4 · Replayed in v0.4.5</p>
+      <h1>One step behind a speed warning</h1>
+      <p>I built a game called Survive so I could give Surge, my recording analysis app, a round I knew a program had played. In this test I ran one script twice and turned up the walking speed the second time. Surge flagged 94 intervals in the faster run. At 0:37 in the video, the game clock reads 20.006 seconds. The <b>Inspect</b> chapter opens at that step.</p>
     </div>
-    <div class="player">
+    <div class="player" id="compare">
       <div>
-        <video controls playsinline preload="metadata" poster="media/surge-demo-poster.jpg"
-               src="media/surge-demo-short.mp4" aria-label="Reviewing the speed trial in Surge">
+        <video controls playsinline preload="metadata" poster="media/surge-demo-poster.jpg" src="media/surge-demo-short.mp4" aria-label="Reviewing the speed trial in Surge">
           <track kind="captions" srclang="en" label="English" src="captions.vtt" default>
         </video>
         <div class="links">
@@ -97,10 +98,8 @@
       </aside>
     </div>
     <section class="resources" aria-labelledby="evidence">
-      <h2 id="evidence">Check the measurement</h2>
-      <p><a href="evidence/v0.4.5/demonstration-report.html#E1">Evidence E1</a> links the step
-        to records 689–692 in the November 4 trial. Those records show that the movement
-        exceeded the allowance. They can't explain a player's intent.</p>
+      <h2 id="evidence">Records 689 and 692 put the step 3.83 cm over the limit</h2>
+      <p>In the November 4 report, <a href="evidence/v0.4.5/demonstration-report.html#E1">open E1, the first item of evidence</a>. The two readings are 33.334 milliseconds apart. At walking speed the character could have covered 16.167 cm. I don’t know the exact path between the readings, but even a straight line measures 20.000 cm. That puts the step at least 3.83 cm over the limit. The measurements alone can’t tell me who was at the controls.</p>
       <div class="links">
         <a href="evidence/v0.4.5/demonstration-report.html">Draft report</a>
         <a href="evidence/demonstration-verification.json">Evidence checks (JSON)</a>
@@ -108,9 +107,8 @@
         <a href="evidence/v0.4.5/playback-verification.json">Recording details (JSON)</a>
       </div>
       <details>
-        <summary>Earlier trial / November 1</summary>
-        <p>This separate run has its own <a href="evidence/report.html#E1">E1 measurement</a>
-          at 20.002 seconds, covering records 677–680.</p>
+        <summary>Compare the earlier trial on November 1</summary>
+        <p>E1 means the first item in a particular report. I also had a warning called <a href="evidence/report.html#E1">E1 on November 1</a>. Check the game clock before comparing the two. That one came at 20.002 seconds, between records 677 and 680.</p>
         <div class="links">
           <a href="evidence/report.html">Earlier report</a>
           <a href="evidence/evidence-audit.public.json">Trial checks (JSON)</a>

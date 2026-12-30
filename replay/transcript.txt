@@ -1,0 +1,81 @@
+# Survive matched the timing of 38 spell hits
+
+Stage 16.5D.1 · Survival 9.3.4 · One scripted replay on route 215179
+
+The camera shows the installed game. The overhead view reconstructs the simulation. Both follow the choices of the Stage 16.5C model with evaluation ID 7301-inhumane, run 7301, checkpoint step-048.npz. The model trained on Inhumane using the local NumPy trainer strata165 and Proximal Policy Optimization (PPO). No model name documented.
+
+## One minute in Survive
+
+0.00 s in video · 0.00 s in game · Tick 0
+476 saved commands
+I sent Survive the model’s moves. Follow YOU in the game and the turquoise arrow in simulation.
+
+5.72 s in video · 5.72 s in game · Tick 343
+One choice every four ticks
+The model chose in simulation. Survive reads those choices from a file.
+
+9.87 s in video · 9.87 s in game · Tick 592
+A spell in flight
+Watch the turn at 10.73 seconds. Root still hits the target as the character dodges.
+
+16.50 s in video · 16.50 s in game · Tick 990
+Two hits on the move
+Bolt lands at 18.55 seconds. Root follows at 18.85.
+
+21.50 s in video · 21.50 s in game · Tick 1290
+A wall in the way
+At 22.20 and 22.60 seconds, Survive adjusts the destinations I sent because of a wall.
+
+27.90 s in video · 27.90 s in game · Tick 1674
+422 decisions to wait
+Waiting lets an earlier order stand. The character can keep walking without another click.
+
+34.17 s in video · 34.17 s in game · Tick 2050
+The cost of a hit
+In training I awarded 0.20 points for landing Root. Getting hit cost 1.25.
+
+40.75 s in video · 40.75 s in game · Tick 2445
+A gap between pictures
+I checked position 60 times a second. The camera saved about 15 images a second.
+
+47.20 s in video · 47.20 s in game · Tick 2832
+Timing a response
+I set the model’s decision times. That schedule affects the delay Surge measures after a warning.
+
+53.97 s in video · 53.97 s in game · Tick 3238
+All 38 hits landed on time
+I knew the moves worked. I still had to let the model choose during play.
+
+## Anatomy of a dodge
+
+0.00 s in video · 10.00 s in game · Tick 600
+A dodge at quarter speed
+Follow YOU. I’ve paused at each event between the spell and the blast.
+
+5.20 s in video · 10.47 s in game · Tick 628
+Root leaves the caster
+In 22 ticks this spell will pin the target in place.
+
+8.88 s in video · 10.62 s in game · Tick 637
+The bomb warning arrives
+The clock reads 637. The last picture still shows tick 635.
+
+12.58 s in video · 10.67 s in game · Tick 640
+A turn looked safer
+Of 12 options the model chose a turn. It expected 38 cm to spare.
+
+18.02 s in video · 10.73 s in game · Tick 644
+Survive gets the turn
+Four ticks have passed since the choice. Root is still in flight.
+
+21.83 s in video · 10.83 s in game · Tick 650
+Damage rises from 80 to 100
+Root holds the target for 1.5 seconds. YOU can still move.
+
+26.60 s in video · 11.23 s in game · Tick 674
+The bomb leaves its source
+The old path ran 111 cm inside the predicted blast. The model turned again, so 38 cm was only an estimate.
+
+35.87 s in video · 12.72 s in game · Tick 763
+All three lives remain
+The bomb exploded at tick 761. This picture comes two ticks later.

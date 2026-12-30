@@ -17,11 +17,12 @@ for (const group of document.querySelectorAll('.choices')) {
   const verdict = result.querySelector('.verdict') || result;
   const values = result.querySelectorAll('.comparison b');
   // Compare absolute counts on one scale across recordings. No total is implied.
-  const scale = result.classList.contains('counts') &&
+  const scale =
+    result.classList.contains('counts') &&
     Math.max(...Array.from(group.children, b => Math.max(b.dataset.left, b.dataset.right)));
   function show(button) {
     for (const choice of group.children) choice.setAttribute('aria-pressed', String(choice === button));
-    const {left, right, result: explanation} = button.dataset;
+    const { left, right, result: explanation } = button.dataset;
     if (values.length) {
       values[0].textContent = left;
       values[1].textContent = right;
@@ -36,17 +37,19 @@ for (const group of document.querySelectorAll('.choices')) {
     if (!button) return;
     show(button);
     if (group.closest('#investigations')) {
-      const notes = result.nextElementSibling;
-      if (notes?.matches('details.notes')) notes.open = true;
-      result.scrollIntoView({block: 'nearest'});
+      result.scrollIntoView({ block: 'nearest' });
     } else {
       // A choice near the lower fade can leave its answer just out of view.
       // Move only the article, and only enough to uncover the answer.
       const article = group.closest('article');
-      const bottom = article.getBoundingClientRect().bottom - parseFloat(getComputedStyle(article).scrollPaddingBottom);
+      const bottom =
+        article.getBoundingClientRect().bottom - parseFloat(getComputedStyle(article).scrollPaddingBottom);
       const delta = result.getBoundingClientRect().bottom - bottom;
-      if (delta > 0) article.scrollBy({top:Math.ceil(delta),
-        behavior:document.body.classList.contains('paused') ? 'instant' : 'smooth'});
+      if (delta > 0)
+        article.scrollBy({
+          top: Math.ceil(delta),
+          behavior: document.body.classList.contains('paused') ? 'instant' : 'smooth',
+        });
     }
     cue('select');
   });
@@ -64,20 +67,22 @@ function setupEvidence() {
   let marks, active, full, sourceWidth, sourceHeight;
 
   function mark(box, button) {
-    const [x,y,w,h] = button.dataset.box.split(' ').map(Number);
-    Object.assign(box.style, {left:x+'%', top:y+'%', width:w+'%', height:h+'%'});
-    return {x,y,w,h};
+    const [x, y, w, h] = button.dataset.box.split(' ').map(Number);
+    Object.assign(box.style, { left: x + '%', top: y + '%', width: w + '%', height: h + '%' });
+    return { x, y, w, h };
   }
 
   function align() {
     if (!dialog.open) return;
-    const {x,y,w,h} = mark(frame.querySelector('.mark'),active);
-    const width = viewport.clientWidth, height = viewport.clientHeight;
-    const scale = full ? Math.min(width/sourceWidth, height/sourceHeight, 1) :
-      Math.min((width-24)*100/(w*sourceWidth), (height-24)*100/(h*sourceHeight), 2);
-    frame.style.width = Math.floor(sourceWidth*scale) + 'px';
-    viewport.scrollLeft = frame.offsetWidth*(x+w/2)/100 - width/2;
-    viewport.scrollTop = frame.offsetHeight*(y+h/2)/100 - height/2;
+    const { x, y, w, h } = mark(frame.querySelector('.mark'), active);
+    const width = viewport.clientWidth,
+      height = viewport.clientHeight;
+    const scale = full
+      ? Math.min(width / sourceWidth, height / sourceHeight, 1)
+      : Math.min(((width - 24) * 100) / (w * sourceWidth), ((height - 24) * 100) / (h * sourceHeight), 2);
+    frame.style.width = Math.floor(sourceWidth * scale) + 'px';
+    viewport.scrollLeft = (frame.offsetWidth * (x + w / 2)) / 100 - width / 2;
+    viewport.scrollTop = (frame.offsetHeight * (y + h / 2)) / 100 - height / 2;
     fit.textContent = full ? 'Zoom to detail' : 'Full image';
   }
 
@@ -86,11 +91,14 @@ function setupEvidence() {
     note.textContent = active.dataset.note;
     align();
   }
-  fit.addEventListener('click', () => { full = !full; align(); });
-  next.addEventListener('click', () => select(marks[(marks.indexOf(active)+1) % marks.length]));
+  fit.addEventListener('click', () => {
+    full = !full;
+    align();
+  });
+  next.addEventListener('click', () => select(marks[(marks.indexOf(active) + 1) % marks.length]));
   new ResizeObserver(align).observe(viewport);
   // Leave Escape and scroll with the native dialog, away from the panorama.
-  for (const type of ['keydown','wheel','pointermove','pointerdown']) {
+  for (const type of ['keydown', 'wheel', 'pointermove', 'pointerdown']) {
     dialog.addEventListener(type, event => event.stopPropagation());
   }
   dialog.addEventListener('click', event => {
@@ -106,11 +114,11 @@ function setupEvidence() {
     original.replaceWith(thumbnail);
     const box = document.createElement('span');
     box.className = 'mark';
-    thumbnail.append(original,box);
+    thumbnail.append(original, box);
     let chosen = buttons[0];
     function highlight(button) {
       chosen = button;
-      mark(box,button);
+      mark(box, button);
     }
     function open(button, showFull) {
       marks = buttons;
@@ -121,22 +129,23 @@ function setupEvidence() {
       sourceHeight = Number(original.getAttribute('height'));
       image.width = sourceWidth;
       image.height = sourceHeight;
-      document.getElementById('evidence-title').textContent = sample.closest('article').querySelector('h3').textContent + ' · ' + link.textContent.trim();
+      document.getElementById('evidence-title').textContent =
+        sample.closest('article').querySelector('h3').textContent + ' · ' + link.textContent.trim();
       dialog.showModal();
       select(button);
     }
     highlight(chosen);
     for (const button of buttons) {
-      button.setAttribute('aria-haspopup','dialog');
+      button.setAttribute('aria-haspopup', 'dialog');
       button.addEventListener('pointerenter', () => highlight(button));
       button.addEventListener('focus', () => highlight(button));
-      button.addEventListener('click', () => open(button,false));
+      button.addEventListener('click', () => open(button, false));
     }
-    link.setAttribute('aria-haspopup','dialog');
+    link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      open(chosen,true);
+      open(chosen, true);
     });
   }
 }
@@ -156,7 +165,11 @@ function connectFolders() {
   const wash = svg('radialGradient');
   wash.id = 'fiber-wash';
   wash.setAttribute('gradientUnits', 'userSpaceOnUse');
-  for (const [offset, opacity] of [[.62,0],[.82,.62],[1,1]]) {
+  for (const [offset, opacity] of [
+    [0.62, 0],
+    [0.82, 0.62],
+    [1, 1],
+  ]) {
     const stop = svg('stop');
     stop.setAttribute('offset', offset);
     stop.setAttribute('stop-opacity', opacity);
@@ -186,19 +199,20 @@ function connectFolders() {
       branch.append(...paths, pulse);
       for (const path of branch.children) path.setAttribute('pathLength', '100');
       // Do not send a highlight back to the eye before this branch arrives.
-      for (const event of ['animationend','animationcancel']) {
+      for (const event of ['animationend', 'animationcancel']) {
         paths[1].addEventListener(event, () => branch.classList.remove('growing'));
       }
       const light = () => {
-        const on = link.matches(':focus-visible') || hover.matches && link.matches(':hover');
+        const on = link.matches(':focus-visible') || (hover.matches && link.matches(':hover'));
         link.classList.toggle('lit', on);
         branch.classList.toggle('lit', on);
       };
-      for (const event of ['pointerenter','pointerleave','focus','blur']) link.addEventListener(event, light);
-      return {node:link.querySelector('i'), branch, paths, pulse, light};
+      for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur'])
+        link.addEventListener(event, light);
+      return { node: link.querySelector('i'), branch, paths, pulse, light };
     });
-    folders.set(article.getAttribute('aria-labelledby'), {article, list, rows});
-    article.addEventListener('scroll', layout, {passive:true});
+    folders.set(article.getAttribute('aria-labelledby'), { article, list, rows });
+    article.addEventListener('scroll', layout, { passive: true });
     resize.observe(list);
     resize.observe(article);
   }
@@ -206,7 +220,7 @@ function connectFolders() {
   function draw() {
     frame = 0;
     if (!folder) return;
-    const {article, list, rows} = folder;
+    const { article, list, rows } = folder;
     // Begin growing as the eye settles. While the list or camera is still
     // turning, project the endpoints again on every frame of the transition.
     let moving = false;
@@ -215,55 +229,83 @@ function connectFolders() {
       const focus = +camera.style.getPropertyValue('--focus');
       const distance = +panel.getPropertyValue('--distance');
       const reveal = +panel.getPropertyValue('--reveal');
-      moving = focus < 1 || distance > 0 || reveal < 1 || list.getAnimations().some(a => a.playState === 'running');
+      moving =
+        focus < 1 || distance > 0 || reveal < 1 || list.getAnimations().some(a => a.playState === 'running');
       if (moving) {
         schedule();
-        if (focus < .87 || distance > .12 || reveal < .88 || +getComputedStyle(list).opacity < .3) return;
+        if (focus < 0.87 || distance > 0.12 || reveal < 0.88 || +getComputedStyle(list).opacity < 0.3) return;
       }
     }
     const iris = gaze.getBoundingClientRect();
     // Ignore subpixel breathing while the eye is resting.
-    if (lastEye && Math.abs(iris.x-lastEye.x) + Math.abs(iris.y-lastEye.y) +
-        Math.abs(iris.width-lastEye.width) + Math.abs(iris.height-lastEye.height) < .65) return;
+    if (
+      lastEye &&
+      Math.abs(iris.x - lastEye.x) +
+        Math.abs(iris.y - lastEye.y) +
+        Math.abs(iris.width - lastEye.width) +
+        Math.abs(iris.height - lastEye.height) <
+        0.65
+    )
+      return;
     lastEye = moving ? null : iris;
-    const cx = iris.left + iris.width / 2, cy = iris.top + iris.height / 2;
+    const cx = iris.left + iris.width / 2,
+      cy = iris.top + iris.height / 2;
     const bounds = article.getBoundingClientRect();
     const sockets = rows.map(row => row.node.getBoundingClientRect());
     const above = cx < sockets[0].right;
     if (above && cy >= bounds.top) return;
     wash.setAttribute('cx', cx);
     wash.setAttribute('cy', cy);
-    wash.setAttribute('r', Math.max(iris.width,iris.height)*.46);
-    rows.forEach(({branch, paths, pulse}, i) => {
-      const box = sockets[i], x = box.right, y = box.top + box.height / 2;
-      const margin = Math.min(box.top-bounds.top, bounds.bottom-box.bottom);
-      branch.style.opacity = Math.min(1, Math.max(0, margin/12));
+    wash.setAttribute('r', Math.max(iris.width, iris.height) * 0.46);
+    rows.forEach(({ branch, paths, pulse }, i) => {
+      const box = sockets[i],
+        x = box.right,
+        y = box.top + box.height / 2;
+      const margin = Math.min(box.top - bounds.top, bounds.bottom - box.bottom);
+      branch.style.opacity = Math.min(1, Math.max(0, margin / 12));
       if (margin <= 0) return;
-      const rank = (2*i - rows.length + 1) / Math.max(2, rows.length-1);
+      const rank = (2 * i - rows.length + 1) / Math.max(2, rows.length - 1);
       paths.forEach((path, j) => {
         const strand = j - 1;
-        const angle = (above ? .93 : Math.PI) - rank*.44 - strand*.074;
-        const u = Math.cos(angle), v = Math.sin(angle);
-        const ex = cx + u*iris.width*.32, ey = cy + v*iris.height*.32;
+        const angle = (above ? 0.93 : Math.PI) - rank * 0.44 - strand * 0.074;
+        const u = Math.cos(angle),
+          v = Math.sin(angle);
+        const ex = cx + u * iris.width * 0.32,
+          ey = cy + v * iris.height * 0.32;
         let curve;
         if (above) {
           // The lower rows take the outside lanes. Turn toward the iris
           // above the text, leaving the upper arrows and labels untouched.
-          const gap = innerWidth-x;
-          const lane = x + gap*((i+1+strand*.21)/(rows.length+1));
-          const bend = Math.min(y-10, bounds.top+14, ey+iris.height*1.26);
-          const reach = Math.max(0, bend-ey);
-          const lift = Math.min((lane-x)*2.7, (y-bend)*.34);
-          const bow = Math.min(reach*.14, gap*(.16-.04*i+.035*strand));
-          curve = [lane, y, lane, y-lift*.48, lane, y-lift,
-            lane, y-lift-(y-lift-bend)*.55, lane+bow, bend+reach*.44, lane, bend,
-            lane-bow, bend-reach*.44, ex+u*reach*.63, ey+v*reach*.63];
+          const gap = innerWidth - x;
+          const lane = x + gap * ((i + 1 + strand * 0.21) / (rows.length + 1));
+          const bend = Math.min(y - 10, bounds.top + 14, ey + iris.height * 1.26);
+          const reach = Math.max(0, bend - ey);
+          const lift = Math.min((lane - x) * 2.7, (y - bend) * 0.34);
+          const bow = Math.min(reach * 0.14, gap * (0.16 - 0.04 * i + 0.035 * strand));
+          curve = [
+            lane,
+            y,
+            lane,
+            y - lift * 0.48,
+            lane,
+            y - lift,
+            lane,
+            y - lift - (y - lift - bend) * 0.55,
+            lane + bow,
+            bend + reach * 0.44,
+            lane,
+            bend,
+            lane - bow,
+            bend - reach * 0.44,
+            ex + u * reach * 0.63,
+            ey + v * reach * 0.63,
+          ];
         } else {
           // Leave the socket horizontally and join the iris radially.
-          const reach = Math.min((ex-x)*.44, iris.width*.42);
-          curve = [x+(ex-x)*.38, y+strand*8, ex+u*reach, ey+v*reach];
+          const reach = Math.min((ex - x) * 0.44, iris.width * 0.42);
+          curve = [x + (ex - x) * 0.38, y + strand * 8, ex + u * reach, ey + v * reach];
         }
-        path.setAttribute('d', 'M'+x+' '+y+' C'+curve.join(' ')+' '+ex+' '+ey);
+        path.setAttribute('d', 'M' + x + ' ' + y + ' C' + curve.join(' ') + ' ' + ex + ' ' + ey);
       });
       pulse.setAttribute('d', paths[1].getAttribute('d'));
     });
@@ -281,46 +323,57 @@ function connectFolders() {
     folder = folders.get(document.body.dataset.detail);
     layer.replaceChildren();
     if (!folder) return;
-    follow.observe(gaze, {attributeFilter:['style']});
+    follow.observe(gaze, { attributeFilter: ['style'] });
     layout();
   }
-  new MutationObserver(showFolder).observe(document.body, {attributeFilter:['data-detail']});
+  new MutationObserver(showFolder).observe(document.body, { attributeFilter: ['data-detail'] });
   showFolder();
   resize.observe(document.body);
 }
 connectFolders();
 
-// Animate a copy of the letters. The original word still determines line
-// breaks, selection and the text read by assistive technology.
-const entering = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    entry.target.classList.toggle('emerging', entry.intersectionRatio >= .12);
-  }
-}, {threshold: .12});
-
-function scramble(text, match) {
-  const word = match[0];
-  const tail = word.slice(1);
-  const span = document.createElement('span');
-  span.dataset.shift = word[0] + [...tail].reverse().join('');
-  span.dataset.mix = tail.slice(2) + word[0] + tail.slice(0, 2);
-  span.dataset.align = word[0] + tail.slice(2, 4) + tail.slice(0, 2) + tail.slice(4);
-  span.dataset.settle = word[0] + tail[1] + tail[0] + tail.slice(2);
-  const fragment = text.splitText(match.index);
-  fragment.splitText(word.length);
-  fragment.replaceWith(span);
-  span.append(fragment);
-}
-
-// Leave descriptions, measurements and exercises steady while reading.
-for (const line of document.querySelectorAll('.chapter-index strong, article > h3')) {
-  const text = line.firstChild;
-  if (text?.nodeType !== Node.TEXT_NODE) continue;
-  const match = text.data.match(/\b[A-Za-z]{5,}\b/);
-  if (!match) continue;
-  scramble(text, match);
-  entering.observe(line);
-}
-
 // Navigation may replace the static links only after the reader has initialized.
 const readingReady = true;
+
+// Filter the dated writeups. Keep the lifetime score and tool notes independent.
+function setupCrackmeFilters() {
+  const filters = document.querySelector('.score-filters');
+  const list = document.getElementById('solve-list');
+  const levels = filters.querySelector('[data-filter="level"]');
+  const topics = filters.querySelector('[data-filter="topic"]');
+  const clear = document.querySelector('.score-feedback button');
+  const count = document.querySelector('.score-count');
+  const rows = Array.from(list.querySelectorAll('details[data-points]'), entry => ({
+    entry,
+    level: entry.querySelector('.case-level span:last-child').textContent,
+    topics: Array.from(entry.querySelectorAll('.case-topics span:not(.sr-only, .separator)'), t => t.textContent),
+  }));
+
+  for (const level of new Set(rows.map(row => row.level))) levels.add(new Option(level, level));
+  for (const topic of [...new Set(rows.flatMap(row => row.topics))].sort()) topics.add(new Option(topic, topic));
+
+  function filterCases() {
+    const filtered = Boolean(levels.value || topics.value);
+    let visible = 0;
+    for (const row of rows) {
+      const sameLevel = !levels.value || levels.value === row.level;
+      const sameTopic = !topics.value || row.topics.includes(topics.value);
+      row.entry.hidden = !sameLevel || !sameTopic;
+      if (!row.entry.hidden) visible++;
+    }
+    clear.hidden = !filtered;
+    list.hidden = visible === 0;
+    count.textContent = !filtered ? '' : visible ? visible + ' of ' + rows.length + ' shown' :
+      'No writeups match both filters.';
+  }
+  filters.addEventListener('change', filterCases);
+  clear.addEventListener('click', () => {
+    levels.value = topics.value = '';
+    filterCases();
+    levels.focus({ preventScroll: true });
+  });
+  filters.hidden = false;
+  filterCases();
+}
+
+setupCrackmeFilters();

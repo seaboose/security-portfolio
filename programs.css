@@ -1,0 +1,79 @@
+/* Names remain ordinary text for the heading animation, keyboard navigation
+   and screen readers. Original Silver Static proportions, in both themes. */
+[data-program="surge"] { --program-image: url("assets/programs/surge.webp"); }
+[data-program="insight"] { --program-image: url("assets/programs/insight.webp"); }
+[data-program="parallax"] { --program-image: url("assets/programs/parallax.webp"); }
+[data-program="studystep"] { --program-image: url("assets/programs/studystep.webp"); }
+
+[data-topic="resume"] { --program-image: url("assets/programs/resume.webp"); }
+[data-topic="lab"] { --program-image: url("assets/programs/lab.webp"); }
+[data-topic="skills"] { --program-image: url("assets/programs/skills.webp"); }
+[data-topic="harness"] { --program-image: url("assets/programs/harness.webp"); }
+
+@media screen {
+  :is([data-program], [data-topic])::before {
+    --edge-size: 1.4em;
+    content: "";
+    display: inline-block;
+    width: var(--edge-size);
+    height: var(--edge-size);
+    margin-inline-end: .38em;
+    vertical-align: calc(.32em - var(--edge-size) / 2);
+    border-radius: 21.5%;
+    background: #efeef0 var(--program-image) center / cover no-repeat;
+    box-shadow: inset 0 0 0 1px #00000016;
+    filter: grayscale(1);
+    pointer-events: none;
+  }
+
+  /* Convert the paper in the four Experience prints to transparency.
+     Use the same silhouette for the index, heading and moving title. */
+  .ink-filter { position: absolute; pointer-events: none; }
+  [data-topic]::before {
+    background-color: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    filter: url("#topic-ink");
+  }
+  :root[data-silver="dark"] [data-topic]::before {
+    filter: url("#topic-ink") invert(1);
+  }
+
+  .chapter-index [data-program]::before {
+    --edge-size: 1.32em;
+    margin-inline-end: .36em;
+  }
+
+  /* Anchor the name to the centre of its icon at both ends of a transfer.
+     The fixed copy interpolates the gap and height as well as the type. */
+  #reading .chapter-index strong[data-program],
+  #reading .chapters h3[data-program],
+  .travelling-title[data-program] {
+    display: flex;
+    align-items: center;
+    line-height: 1;
+    font-style: normal;
+    white-space: nowrap;
+    column-gap: .36em;
+  }
+  #reading .chapters h3[data-program] { column-gap: .29em; }
+  #reading .chapter-index strong[data-program]::before,
+  #reading .chapters h3[data-program]::before,
+  .travelling-title[data-program]::before { margin-inline-end: 0; flex: none; }
+  #reading .chapters h3[data-program]::before { --edge-size: 1.04em; }
+  .travelling-title[data-program] { width: max-content; contain: layout style; }
+  .travelling-title[data-program]::before { width: auto; height: 100%; aspect-ratio: 1; }
+
+  .resume-work [data-program]::before { --edge-size: 1.45em; }
+  .intro > [data-program]::before { --edge-size: 2.25em; flex: none; margin-inline-end: 0; }
+  .next-step[data-program]::before { --edge-size: 1.44em; }
+  .project-links [data-program]::before { --edge-size: 1.55em; }
+  .chapter-index [data-program] { text-wrap: nowrap; }
+  #software .chapter-index a:has(strong[data-program])::after { top: calc(var(--row-pad) + .14em); }
+}
+@media screen and (max-width: 360px) {
+  .next-step[data-program]::before { --edge-size: 1.2em; }
+}
+@media (forced-colors: active) {
+  :is([data-program], [data-topic])::before { display: none !important; }
+}

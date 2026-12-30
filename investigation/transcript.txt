@@ -1,35 +1,35 @@
 SURGE / INVESTIGATION WALKTHROUGH
 
 00:00 — Start
-Two scripted runs.
-I changed the walking speed in one to test my detection rule.
+Two runs used different walking speeds.
+I scripted the same one-minute test twice and raised the walking speed in one run.
 Survive · 60 seconds per run · Seed 1337
 
 00:12 — Replay
-A minute of movement.
-I can use the timeline to go back to the step Surge flagged.
+The recording links a warning to a step.
+I used the timeline to find the moment when the character moved farther than the rule allowed.
 2,078 source records
 
 00:37 — Inspect
-Pause at 20.006 seconds.
-The player moved 20 cm. My rule allowed about 16.17 cm.
+The step ended at 20.006 seconds.
+Over 33.334 milliseconds the character covered 20 cm, about 3.83 cm beyond the 16.17 cm allowed.
 Observed 20.000 cm
 Allowed 16.167 cm
 Records 689 and 692 · 33.334 ms apart
 
 00:50 — Explain
-What can I put in the report?
-I can measure the extra 3.83 cm. I can’t tell what the player intended.
+The step exceeded the limit by 3.83 cm.
+The positions measure the excess distance. They leave the reason for it open.
 Evidence item E1
 
 01:20 — Export
-Can someone else find that step?
-The E1 link in the report takes you back to both positions.
+The first evidence link opens both positions.
+Select E1 in the exported report to check the distance and elapsed time.
 Portable HTML report
 Draft · awaiting review
 
 01:40 — Compare
-What about normal speed?
-Surge raised no alerts in that scripted run. It couldn’t judge 53 intervals.
+At normal speed, 53 intervals went unchecked.
+Surge raised no warnings at normal speed. At the higher speed it flagged 94 intervals and couldn’t assess another 44.
 Increased speed · 94 alerts · 44 unknown intervals
 Normal speed · 0 alerts · 53 unknown intervals

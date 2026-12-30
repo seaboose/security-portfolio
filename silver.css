@@ -1,0 +1,1039 @@
+/* Silver Static. Keep the camera and document geometry in style.css. */
+:root {
+  --paper: #f5f4f1;
+  --ink: #121212;
+  --copy: #353534;
+  --muted: #545350;
+  --divider: #b7b6b2;
+  --accent: var(--ink);
+  --accent-soft: #222220;
+  --panel: #efeeeb;
+  --press: #dfdedb;
+  --shadow: rgb(16 16 16 / 0.13);
+  --display: 'Times New Roman', Times, serif;
+  --ui: Arial, Helvetica, sans-serif;
+  --mono: Consolas, 'SFMono-Regular', 'Courier New', monospace;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper) url(assets/grain.svg) repeat;
+  background-blend-mode: multiply;
+  font-family: var(--ui);
+  -webkit-font-smoothing: antialiased;
+}
+:root[data-silver='dark'] {
+  color-scheme: dark;
+  --paper: #111112;
+  --ink: #f8f7f4;
+  --copy: #d2d2cf;
+  --muted: #b8b8b6;
+  --divider: #535354;
+  --accent-soft: #ecebe7;
+  --panel: #1c1c1d;
+  --press: #353535;
+  --shadow: #0006;
+  background-blend-mode: screen;
+}
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+/* The peripheral ring is in camera space. Only its fiducial follows the axis. */
+body[data-view='home']:not([data-study]) .panorama::after {
+  box-shadow:
+    inset 0 11svh 10svh -7svh var(--paper),
+    inset 0 -11svh 10svh -7svh var(--paper);
+}
+#rim,
+#iris,
+#strands,
+#code {
+  filter: grayscale(1) contrast(1.05);
+}
+#turn-code,
+#passage {
+  filter: grayscale(1) invert(1) contrast(1.36);
+}
+:root[data-silver='dark'] :is(#turn-code, #passage) {
+  filter: grayscale(1) contrast(1.08);
+}
+:root[data-silver='dark'] #rim {
+  mask-image: radial-gradient(closest-side, black 50%, #000a 58%, transparent 66%);
+}
+#lens {
+  filter: grayscale(1);
+}
+.silver-scale {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.85;
+  overflow: visible;
+  transition: opacity 0.36s;
+}
+.silver-scale .marks {
+  opacity: 0.5;
+}
+.silver-scale .major {
+  opacity: 0.85;
+}
+.silver-scale .rim-line {
+  opacity: 0.32;
+}
+.silver-scale text {
+  fill: currentColor;
+  stroke: none;
+  font: 10.6px var(--mono);
+  letter-spacing: 1.8px;
+  opacity: 0.8;
+}
+.silver-scale .tracking {
+  transform-origin: 320px 320px;
+  transition:
+    transform 0.12s ease-out,
+    opacity 0.24s;
+  stroke-width: 2.1;
+}
+/* Two short arcs echo the opening in the iris. The action itself is the real #enter link. */
+.silver-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 17%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: #f8f7f4;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.silver-center i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transform: scale(0.62);
+  transition: transform 0.44s cubic-bezier(0.25, 0.8, 0.25, 1);
+  font-style: normal;
+}
+.silver-center i::before,
+.silver-center i::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.66;
+  clip-path: polygon(0 10%, 24% 10%, 24% 90%, 0 90%);
+  animation: invite 4.8s ease-in-out infinite;
+  transition: opacity 0.24s;
+}
+.silver-center i::after {
+  rotate: 180deg;
+}
+.silver-center b {
+  font: 400 clamp(16.5px, calc(var(--size) * 0.047), 34px)/1 var(--display);
+  letter-spacing: -0.042em;
+  opacity: 0;
+  filter: blur(3px);
+  scale: 0.87;
+  transition:
+    filter 0.25s,
+    opacity 0.22s,
+    scale 0.34s;
+  white-space: nowrap;
+}
+@keyframes invite {
+  0%,
+  57%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.74;
+  }
+  68% {
+    transform: scale(1.12);
+    opacity: 0.9;
+  }
+  80% {
+    transform: scale(1);
+    opacity: 0.66;
+  }
+}
+body:has(#enter:is(:hover, :focus-visible)) .silver-center i {
+  transform: scale(1.04);
+}
+body:has(#enter:is(:hover, :focus-visible)) .silver-center b {
+  opacity: 1;
+  filter: none;
+  scale: 1;
+}
+body:has(#enter:is(:hover, :focus-visible)) .silver-center i::before,
+body:has(#enter:is(:hover, :focus-visible)) .silver-center i::after {
+  animation: none;
+  opacity: 0.64;
+}
+body:has(#enter:active) .silver-center i {
+  transform: scale(0.84);
+  transition-duration: 0.11s;
+}
+body.paused .silver-center i::before,
+body.paused .silver-center i::after {
+  animation: none;
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .silver-center b {
+    opacity: 1;
+    filter: none;
+    scale: 1;
+  }
+  .silver-center i {
+    transform: scale(1.12);
+  }
+  .silver-center i::after,
+  .silver-center i::before {
+    animation: none;
+    opacity: 0.53;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .silver-center,
+  .silver-center i,
+  .silver-center b {
+    transition: none;
+  }
+}
+@media (max-height: 370px), (max-width: 355px) {
+  .silver-center i {
+    display: none;
+  }
+  .silver-center b {
+    opacity: 1;
+    filter: none;
+    scale: 1;
+    font-size: clamp(13px, calc(var(--size) * 0.068), 16.5px);
+  }
+}
+body:not([data-view='home']) .silver-scale {
+  opacity: 0.48;
+}
+body:not([data-view='home']) .silver-scale :is(text, .tracking) {
+  display: none;
+}
+body[data-preview] .silver-scale {
+  opacity: 0.66;
+}
+@media (min-width: 951px) and (min-height: 601px) {
+  body[data-view='home'][data-preview] .panorama::after {
+    background: linear-gradient(
+      var(--paper),
+      color-mix(in srgb, var(--paper) 98%, transparent) 5.8svh,
+      transparent 15svh,
+      transparent 86svh,
+      color-mix(in srgb, var(--paper) 96%, transparent) 95svh,
+      var(--paper)
+    );
+  }
+}
+body[data-preview] :is(.silver-name, .silver-mast, .silver-name a) {
+  transition: color 0.24s;
+}
+/* Leave both controls independent of the background and the reading column. */
+body:not([data-view='home']) #info i {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: currentColor;
+}
+#back {
+  position: relative;
+  border-radius: 50%;
+}
+.return-label {
+  position: absolute;
+  left: 100%;
+  white-space: nowrap;
+  color: var(--ink);
+  font: 400 clamp(14px, 1.13vw, 18px)/1.1 var(--display);
+  letter-spacing: -0.025em;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 150ms ease,
+    visibility 150ms;
+}
+#back:focus-visible .return-label,
+#back:active .return-label {
+  opacity: 1;
+  visibility: visible;
+}
+@media (hover: hover) {
+  #back:hover .return-label {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (hover: none), (pointer: coarse), (forced-colors: active) {
+  #back .return-label {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+#back:focus-visible {
+  outline-offset: 1px;
+}
+/* At the foot of Investigations, the iris can sit directly under Return. */
+@media (max-width: 650px), (max-aspect-ratio: 4/5) {
+  body[data-side='north'] #back {
+    width: auto;
+    padding: 0 12px 0 7px;
+    gap: 6px;
+    border-radius: 24px;
+    background: var(--paper);
+  }
+  body[data-side='north'] #back .return-label {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* In the wide split layout the controls stay on the reading side.
+   In portrait the eye is above the column and both corners are free. */
+@media (width > 650px) and (aspect-ratio > 4/5) {
+  body[data-side='west'] footer {
+    justify-content: flex-start;
+  }
+  body[data-side='east'] footer {
+    justify-content: flex-end;
+  }
+  /* Reserve room beside the eye so the caption never covers a scrolling row. */
+  body[data-side='west'] #help {
+    --return-space: clamp(48px, 3.8vw, 64px);
+    margin-left: var(--return-space);
+  }
+  body[data-side='east'] #help {
+    margin-left: 0;
+  }
+  body[data-side='east'] .return-label {
+    left: auto;
+    right: 100%;
+  }
+  body[data-side='west'] #instructions {
+    left: calc(-44px - var(--return-space));
+    right: auto;
+  }
+}
+
+body:is([data-detail], [data-view='about']) .silver-scale,
+body:is([data-preview], :not([data-view='home'])) .silver-center {
+  opacity: 0;
+}
+.gaze::after {
+  background: white;
+}
+body[data-side][data-detail] .camera {
+  filter: brightness(0.92);
+}
+/* Fade the oversized edge of an index only. In articles the entire iris sits
+   clear of the text, so keep its contrast as the gaze slows during scrolling. */
+body[data-side]:not([data-detail]).reading .camera {
+  filter: brightness(0.86);
+  opacity: calc(var(--surface, 1) * 0.64);
+}
+/* The compass uses the same anchors created by the original navigation. */
+body[data-view='home']:not([data-preview]) #directions [data-edge] {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.47em;
+  min-height: 44px;
+  padding: 0 6px;
+  color: var(--ink);
+  font: 400 min(3.42vw, 5.25svh)/1.1 var(--display);
+  letter-spacing: -0.058em;
+  text-decoration: none;
+}
+#directions [data-edge]::before {
+  font: 400 clamp(10px, 0.84vw, 15px)/1 var(--mono);
+  letter-spacing: 0;
+  align-self: flex-start;
+  margin-top: 0.42em;
+  color: var(--muted);
+  margin-right: -1.28em;
+  translate: -1.28em 0;
+}
+#directions [data-edge='west']::before {
+  content: '01' / '';
+}
+#directions [data-edge='north']::before {
+  content: '02' / '';
+}
+#directions [data-edge='east']::before {
+  content: '03' / '';
+}
+#directions [data-edge='south']::before {
+  content: '04' / '';
+}
+#directions [data-edge='west'] {
+  left: 10vw;
+}
+#directions [data-edge='east'] {
+  right: 10vw;
+}
+#directions [data-edge='north'] {
+  top: max(3.75svh, env(safe-area-inset-top));
+}
+#directions [data-edge='south'] {
+  bottom: max(3.75svh, env(safe-area-inset-bottom));
+}
+body[data-view='home'][data-preview] #directions [data-edge] {
+  display: none;
+}
+body[data-view='home']:not([data-preview]) #directions [data-edge]:focus-visible {
+  outline-offset: 3px;
+}
+body:has(.preview:not([hidden])) #directions [data-edge] {
+  display: none;
+}
+footer {
+  color: var(--ink);
+}
+.silver-mast {
+  position: fixed;
+  top: max(2.1svh, env(safe-area-inset-top));
+  inset-inline: var(--edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.silver-mast nav,
+.silver-mast a,
+.silver-name {
+  display: flex;
+  align-items: center;
+}
+.silver-mast a,
+.silver-mast button {
+  pointer-events: auto;
+  min-height: 44px;
+}
+.silver-mast nav {
+  pointer-events: auto;
+  gap: clamp(15px, 1.85vw, 36px);
+  font: clamp(14px, 1.05vw, 18px) var(--ui);
+}
+.silver-mast nav a span {
+  font-size: 0.93em;
+  margin-left: 0.45em;
+}
+.silver-mast nav a:hover,
+.silver-name a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* Both lines use the same typeface and a shared click target on Home. */
+.silver-name {
+  font: 400 clamp(24px, 2.24vw, 44px)/1.06 var(--display);
+  letter-spacing: -0.053em;
+  white-space: nowrap;
+
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.silver-name a {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.silver-name .discipline {
+  display: none;
+}
+body[data-view='home'] .silver-name {
+  padding: 0;
+  min-height: 44px;
+}
+body[data-view='home'] .silver-name a {
+  min-height: 0;
+}
+body[data-view='home'] .silver-name a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+body[data-view='home'] .silver-name .discipline {
+  display: block;
+  font: 400 max(13px, 0.63em)/1.08 var(--display);
+  letter-spacing: -0.027em;
+  margin-top: 0.17em;
+  text-align: center;
+  pointer-events: none;
+}
+body[data-view='home'] .silver-mast {
+  align-items: center;
+}
+body[data-view='home'] :is(.silver-mast, .silver-mast a, .silver-mast button, .silver-name, #info, #info i) {
+  color: #fff;
+  --ink: #fff;
+  --muted: #fff;
+  text-shadow: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+body[data-view='home'] #silver-mode::before {
+  border-color: currentColor;
+}
+/* The cue shares the lower right corner with the information control.
+   A discovered heading takes priority until the pointer leaves that bearing. */
+body[data-view='home'] #info i {
+  color: #141416;
+  background: white;
+  border-color: white;
+}
+.explore-cue {
+  display: none;
+}
+body[data-view='home']:not(.paused) .explore-cue {
+  display: block;
+  position: absolute;
+  right: 100%;
+  white-space: nowrap;
+  font: 400 clamp(16px, 1.4vw, 23px)/1.2 var(--display);
+  letter-spacing: -0.024em;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+body:is([data-preview], [data-study-aim]:not([data-study-aim=''])) .explore-cue,
+#info[aria-expanded='true'] .explore-cue {
+  opacity: 0;
+}
+@media (max-height: 420px) and (max-width: 600px) {
+  body[data-view='home']:not(.paused) .explore-cue {
+    font-size: 14px;
+    width: max-content;
+    max-width: max(72px, 21vw);
+    white-space: normal;
+    text-align: right;
+    text-wrap: balance;
+    line-height: 1.1;
+  }
+}
+@media (forced-colors: active) {
+  body[data-view='home'] #info i {
+    border-color: ButtonText;
+    color: ButtonText;
+    background: ButtonFace;
+  }
+}
+
+#back::before {
+  width: 30px;
+  height: 30px;
+  background: url(assets/silver-384.webp) center / 109% no-repeat;
+  mask-image: radial-gradient(closest-side, #000 84%, transparent 100%);
+  border: 0;
+}
+@media (max-width: 760px) {
+  .silver-name {
+    font-size: clamp(18px, 5.1vw, 26px);
+  }
+  .silver-mast nav {
+    font-size: clamp(12px, 3.3vw, 14px);
+  }
+}
+@media (max-width: 365px) {
+  .silver-name {
+    font-size: 16px;
+  }
+}
+#silver-mode {
+  width: 44px;
+  margin-inline: -9px;
+  display: grid;
+  place-items: center;
+}
+#silver-mode::before {
+  content: '';
+  border-radius: 100%;
+  width: 21px;
+  height: 21px;
+  background: linear-gradient(165deg, var(--ink) 50%, transparent 51%);
+  border: 1px solid var(--ink);
+  transition: rotate 0.45s;
+}
+#silver-mode[aria-pressed='true']::before {
+  rotate: 180deg;
+}
+/* GitHub, resume and the theme switch belong on the landing page.
+   A reverse turn changes data-view before the eye reaches center. */
+body:not([data-view='home']) .silver-mast,
+body[data-study='turn'] .silver-mast,
+body.dragging .silver-mast {
+  display: none;
+}
+#info i {
+  border-color: var(--muted);
+  font: italic 17px/20px var(--display);
+  width: 23px;
+  height: 23px;
+}
+#instructions {
+  background: var(--paper);
+  border: 1px solid var(--divider);
+  border-radius: 3px;
+  box-shadow: 0 12px 52px var(--shadow);
+}
+#instructions strong {
+  font: 24px/1.1 var(--display);
+  letter-spacing: -0.04em;
+}
+#instructions :is(.controls, .shortcuts, #destinations, #replay) {
+  border-color: var(--divider);
+}
+#instructions :is(a, button):hover,
+#destinations [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#sound svg {
+  color: var(--muted);
+}
+/* Keep the measurements and timing used for the animated title transfers. */
+#reading {
+  font-family: var(--ui);
+}
+h2,
+h3,
+.chapter-index strong,
+.chapters article > h3,
+.preview strong,
+.travelling-title,
+.travelling-title.section-title,
+.evidence-list strong,
+#fallback h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+}
+#about h2 {
+  font-size: min(6.6vw, 11svh);
+}
+.chapter-index small {
+  letter-spacing: 0.015em;
+}
+section :is(h3, p),
+.travelling-title,
+.preview strong,
+body[data-side] .preview strong {
+  text-shadow: none;
+}
+.preview,
+.preview:is(:hover, :focus-visible),
+.preview strong span,
+.preview > span {
+  color: var(--ink);
+}
+/* Keep the animation steps in style.css. Only the palette changes here. */
+.preview strong span {
+  --beacon-color: var(--muted);
+  --beacon-shadow: 0 0 8px var(--divider);
+  text-shadow: none;
+}
+.preview strong::after {
+  background: linear-gradient(var(--glint), transparent, var(--muted), var(--ink));
+  box-shadow: 0 0 6px var(--shadow);
+}
+#directions.glint::before,
+#directions.glint::after {
+  background: linear-gradient(90deg, transparent, var(--ink) 68%, transparent 94%) center / 100% 1px no-repeat;
+}
+#directions:focus-visible,
+section:focus-visible {
+  outline: none;
+}
+section,
+.chapters > article {
+  scrollbar-color: var(--divider) transparent;
+}
+.chapter-index a:is(:hover, :focus-visible) {
+  border-color: var(--ink);
+}
+#neurons button::before {
+  background: var(--paper);
+  border-color: var(--muted);
+}
+#neurons button::after {
+  background: radial-gradient(circle, var(--muted) 21%, transparent 25%);
+}
+#neurons button:is([aria-current], :hover, :focus-visible)::before {
+  background: var(--paper);
+  border-color: var(--ink);
+  box-shadow:
+    0 0 0 4px var(--press),
+    0 0 24px var(--shadow);
+}
+#neurons button:is([aria-current], :hover, :focus-visible)::after {
+  background: radial-gradient(circle, var(--ink) 35%, transparent 40%);
+}
+#neurons span {
+  color: var(--ink);
+  background: var(--paper);
+  text-shadow: none;
+  font: 14px/1.35 var(--mono);
+}
+#reading :is(.byline, small, code, .caption, .trial-key),
+.return,
+.bio-links {
+  font-family: var(--mono);
+}
+#reading h4:not(.byline),
+.course-projects summary,
+.course-paper .paper-title {
+  font-family: var(--ui);
+}
+article a,
+.demo output,
+.bio-links a:hover svg {
+  color: var(--ink);
+}
+article p a,
+.bio-links a:hover,
+.chapters a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+.demo,
+.byte-strip span,
+.course-paper {
+  background: var(--panel);
+  border-color: var(--muted);
+}
+.demo button,
+.trial-controls :is(select, .trial-step),
+.trial-pick button,
+.lab-map .lab-switch,
+.lab-map .lab-clone {
+  border-color: var(--muted);
+}
+:root .choices button[aria-pressed='true'],
+#investigations [data-rethink][aria-pressed='true'],
+.trial-pick button:is(:hover, [aria-pressed='true']),
+#trial-cases button:is(:hover, [aria-pressed='true']) {
+  background: var(--press);
+  color: var(--ink);
+  border-color: currentColor;
+}
+#investigations .choices:has([data-rethink][aria-pressed='true']) + output,
+.trial-axis b {
+  color: var(--ink);
+}
+#trace circle {
+  fill: var(--divider);
+}
+:root #trace:has(button:first-child[aria-pressed='true']) circle:first-of-type,
+:root #trace:has(button:last-child[aria-pressed='true']) circle:last-of-type {
+  fill: var(--ink);
+  stroke: var(--divider);
+}
+#trace path[stroke^='#'] {
+  stroke: var(--muted);
+}
+.trial-controls select,
+.trial-step,
+.trial-pick button,
+#trial-events span,
+.evidence-list i,
+#academics .chapter-index a:last-child::before,
+.timeline h4::before {
+  background: var(--paper);
+}
+.trial-clock {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--panel) var(--deadline),
+    var(--press) var(--deadline),
+    transparent
+  );
+}
+#trial-events::before {
+  border-color: var(--ink);
+}
+#trial-events > div {
+  border-color: var(--divider);
+}
+#trial-events > div::after {
+  background:
+    radial-gradient(circle at calc(100% - 2.5px) 50%, var(--ink) 0 2.3px, transparent 2.6px),
+    linear-gradient(90deg, var(--muted), var(--ink)) left center/100% 2px no-repeat;
+}
+#evidence {
+  background: var(--paper);
+}
+.mark {
+  border-color: white;
+  box-shadow:
+    0 0 0 2px #111,
+    0 0 14px #fff8;
+}
+.lab-map {
+  background: none;
+}
+#reading .lab-map button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--press);
+}
+#reading .lab-map button[aria-pressed='true'] small {
+  color: var(--ink);
+}
+#about svg path[fill='#020608'] {
+  fill: var(--paper);
+}
+
+@media (max-aspect-ratio: 3/2) {
+  #directions [data-edge='west'] {
+    left: 6vw;
+  }
+  #directions [data-edge='east'] {
+    right: 6vw;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  #directions [data-edge='west'] {
+    left: 4vw;
+  }
+  #directions [data-edge='east'] {
+    right: 4vw;
+  }
+}
+@media (max-width: 950px), (max-height: 600px) {
+  body[data-preview] .silver-name {
+    visibility: hidden;
+  }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  body,
+  body.paused[data-view='home'] {
+    --size: min(64vw, 49svh);
+  }
+  body[data-view='home']:not([data-preview]) #directions [data-edge] {
+    font-size: min(7.2vw, 4.4svh);
+  }
+  #directions :is([data-edge='west'], [data-edge='east']) {
+    writing-mode: vertical-rl;
+    gap: 0;
+    min-width: 44px;
+  }
+  #directions [data-edge='west'] {
+    left: 1.6vw;
+    rotate: 180deg;
+  }
+  #directions [data-edge='east'] {
+    right: 1.6vw;
+  }
+  #directions :is([data-edge='east'], [data-edge='west'])::before {
+    margin: 0;
+    align-self: center;
+    translate: 0 -0.62em;
+  }
+  #directions [data-edge='north'] {
+    top: 16svh;
+  }
+  #directions [data-edge='south'] {
+    bottom: 16svh;
+  }
+  .silver-center {
+    width: 20.5%;
+  }
+  .silver-center b {
+    letter-spacing: -0.032em;
+  }
+  .silver-scale text {
+    font-size: 13px;
+    letter-spacing: 1.6px;
+  }
+  .silver-mast nav {
+    gap: clamp(5px, 2.8vw, 14px);
+  }
+  .silver-mast nav a span {
+    display: none;
+  }
+  #about h2 {
+    font-size: min(11vw, 72px);
+  }
+}
+@media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 7/10) {
+  #directions [data-edge='north'] {
+    top: 12svh;
+  }
+  #directions [data-edge='south'] {
+    bottom: 12svh;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  body,
+  body.paused[data-view='home'] {
+    --size: min(44vw, 55svh);
+  }
+  #directions [data-edge='west'] {
+    left: 4vw;
+  }
+  #directions [data-edge='east'] {
+    right: 4vw;
+  }
+  body[data-view='home']:not([data-preview]) #directions [data-edge] {
+    font-size: 5.4svh;
+  }
+  .silver-mast nav a {
+    display: none;
+  }
+  .silver-mast {
+    top: 1.3svh;
+  }
+  .silver-name {
+    font-size: clamp(15px, 3.85vw, 21px);
+  }
+  body[data-view='home'] .silver-name .discipline {
+    font-size: max(11px, 0.64em);
+  }
+}
+@media (max-width: 360px) {
+  .silver-mast nav a {
+    font-size: 12px;
+  }
+  .silver-mast nav {
+    gap: 6px;
+  }
+}
+@media (forced-colors: active) {
+  .silver-scale,
+  .silver-center i {
+    display: none;
+  }
+  .silver-center b {
+    opacity: 1;
+    filter: none;
+    scale: 1;
+    color: CanvasText;
+    background: Canvas;
+  }
+  #enter:focus-visible {
+    outline: 2px solid Highlight;
+  }
+  #silver-mode::before {
+    border-color: ButtonText;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 6/5) and (min-width: 761px) {
+  body[data-view='home']:not([data-preview]) #directions [data-edge] {
+    font-size: 3.2vw;
+  }
+}
+@media (min-aspect-ratio: 6/5) and (max-aspect-ratio: 4/3) {
+  #directions [data-edge='east'] {
+    right: 4vw;
+  }
+  #directions [data-edge='west'] {
+    left: 4vw;
+  }
+}
+@media (min-aspect-ratio: 3/2) and (max-aspect-ratio: 17/10) {
+  #directions [data-edge='east'] {
+    right: 7vw;
+  }
+  #directions [data-edge='west'] {
+    left: 7vw;
+  }
+}
+
+/* Keep the two horizontal ruler ends equally far from the circular scale,
+   regardless of the difference in label widths. */
+@media (min-width: 761px) and (aspect-ratio > 1/1) {
+  #directions [data-edge='west'] {
+    left: auto;
+    right: calc(50% + var(--size) * 0.57 + clamp(20px, 29vw - var(--size) * 0.57, 7.6vw));
+  }
+  #directions [data-edge='east'] {
+    right: auto;
+    left: calc(50% + var(--size) * 0.57 + clamp(20px, 29vw - var(--size) * 0.57, 7.6vw));
+  }
+}
+@media (min-width: 761px) and (1/1 < aspect-ratio <= 4/3) {
+  #directions [data-edge='west'] {
+    right: calc(50% + var(--size) * 0.55);
+  }
+  #directions [data-edge='east'] {
+    left: calc(50% + var(--size) * 0.55);
+  }
+  #directions [data-edge='east']::before {
+    translate: 0 0;
+    margin-right: -0.7em;
+  }
+  body[data-view='home']:not([data-preview]) #directions [data-edge] {
+    font-size: 3.02vw;
+  }
+}
+@media (min-width: 761px) and (aspect-ratio > 1/1) and (max-height: 600px) {
+  .silver-mast nav a {
+    display: none;
+  }
+}
+@media (max-width: 950px) and (orientation: portrait), (max-height: 600px) {
+  body[data-preview] .preview[data-aim='north'] {
+    padding-top: 4.8svh;
+  }
+}
+@media (max-height: 490px) {
+  body[data-preview] .preview[data-aim='north'] {
+    padding-top: 1.5svh;
+  }
+  body[data-preview] .preview[data-aim='north'] strong {
+    font-size: 7svh;
+  }
+}
+@media (max-width: 650px) and (max-height: 550px) and (orientation: portrait) {
+  .silver-mast {
+    top: 0;
+  }
+  .silver-mast nav a {
+    display: none;
+  }
+  #directions [data-edge='north'] {
+    top: 12svh;
+  }
+  #directions [data-edge='south'] {
+    bottom: 12svh;
+  }
+}
+
+@media (min-width: 761px) and (4/3 < aspect-ratio <= 3/2) {
+  body[data-view='home']:not([data-preview]) #directions [data-edge] {
+    font-size: 3.14vw;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  #directions [data-edge='north'] {
+    top: 1.25svh;
+  }
+  #directions [data-edge='south'] {
+    bottom: 1.25svh;
+  }
+}
+#back:has(canvas)::before {
+  display: none;
+}
+#back canvas {
+  pointer-events: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
+}
+:root[data-silver='dark'] #back canvas {
+  filter: contrast(1.15) brightness(1.52);
+}

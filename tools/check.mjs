@@ -11,7 +11,20 @@ const projects = [
   ['Insight','v0.1.0-preview.1',7],
   ['StudyStep','v0.3.2',6]
 ].map(([name,version,count]) => ({id:name.toLowerCase(),source:'https://github.com/seaboose/'+name,version,count}));
-const pages = ['index.html','resume.html','investigation/index.html','act.html','learn.html',...projects.map(p=>p.id+'.html')];
+const pages = ['index.html','resume.html','investigation/index.html','study/index.html','replay/index.html','act.html','learn.html',...projects.map(p=>p.id+'.html')];
+
+// The local editor uses the original recordings. Git carries the five
+// largest ones in ordered, lossless parts. Verify either source before use.
+export const recordings = new Map();
+for (const [file, spec] of Object.entries(JSON.parse(read('tools/recordings.json')))) {
+  assert(/^(study|replay)\/[a-z]+\.(mp4|webm)$/.test(file));
+  const source = resolve(root, file);
+  const bytes = existsSync(source) ? readFileSync(source) : Buffer.concat(
+    Array.from({length: spec.parts}, (_, i) => readFileSync(resolve(root, '.media', file + '.' + i)))
+  );
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), spec.sha256, 'Changed recording ' + file);
+  recordings.set(file, bytes);
+}
 
 function localLink(file, link, navigation = false) {
   const url = new URL(link, 'https://portfolio.invalid/' + file);
@@ -22,7 +35,7 @@ function localLink(file, link, navigation = false) {
   }
   const path = decodeURIComponent(url.pathname.slice(1)) + (url.pathname.endsWith('/') ? 'index.html' : '');
   assert(resolve(root, path).startsWith(root), file + ' link outside the release');
-  assert(existsSync(resolve(root, path)), file + ' missing ' + link);
+  assert(recordings.has(path) || existsSync(resolve(root, path)), file + ' missing ' + link);
   if (!url.hash || !path.endsWith('.html')) return;
   const id = decodeURIComponent(url.hash.slice(1));
   assert(read(path).includes('id="' + id + '"'), file + ' missing anchor ' + link);
@@ -60,13 +73,15 @@ const ico = readFileSync(resolve(root,'favicon.ico'));
 assert.equal(ico.readUInt16LE(2),1);
 assert.equal(ico.readUInt32LE(14),icon.length);
 assert.deepEqual(ico.subarray(ico.readUInt32LE(18)),icon);
-assert(read('assets/mark.svg').includes('data:image/png;base64,' + icon.toString('base64')));
 assert.equal(read('act.html'),read('learn.html'));
 for (const page of pages) {
   const html = read(page);
   assert(html.includes(`name="portfolio-release" content="${release}"`), page + ' version');
   const icons = [...html.matchAll(/<link\b[^>]*\brel="icon"[^>]*>/g)];
   assert.equal(icons.length, 1, page + ' must have one favicon');
+  for (const [,src] of html.matchAll(/<(?:link|script)\b[^>]*\b(?:src|href)="([^"]+?\.(?:js|css)(?:\?[^"]*)?)"/g)) {
+    assert(src.endsWith('?v=' + release),page + ' stale script or stylesheet ' + src);
+  }
   const base = page.includes('/') ? '../' : '';
   assert(icons[0][0].includes(`href="${base}iris.png?v=${release}"`), page + ' stale favicon');
 }
@@ -78,13 +93,104 @@ for (const file of [...pages,'investigation/chapters.js']) {
   for (const [, target] of source.matchAll(/(?:from |fetch\()['"](\.\/[^'"]+)['"]/g)) localLink(file, target);
 }
 const home = read('index.html');
+// Quoted test questions belong in the exercises, not in the work overview.
+for (const file of [...pages, 'README.md']) {
+  const plain = read(file).normalize('NFC').replace(/&(?:eacute|#233|#x0*e9);/gi, '\u00e9');
+  assert.doesNotMatch(plain, /r(?:\u00e9sum[e\u00e9]|esum\u00e9)/iu, file + ' should use Resume');
+}
+// Titles describe the result. Genuine quiz and flashcard prompts stay in the activities.
+for (const page of pages) {
+  for (const [,label] of read(page).matchAll(/<(?:title|h[1-6]|summary)\b[^>]*>([\s\S]*?)<\/(?:title|h[1-6]|summary)>/gi)) {
+    const title = label.replace(/<[^>]+>/g, '').trim();
+    assert.doesNotMatch(title, /\?|^(?:See how|Try out|Find out|Discover)\b/i, page + ' review heading: ' + title);
+  }
+}
+assert.doesNotMatch(home, /work-door|#selected\b|project-map|featured-case|When I count a task as finished/i);
+const academicsIndex = home.split('<section id="academics"')[1].split('<div class="chapters"')[0];
+const softwareIndex = home.split('<section id="software"')[1].split('<div class="chapters"')[0];
+assert.deepEqual([...softwareIndex.matchAll(/<strong data-program="([a-z]+)"/g)].map(m=>m[1]), ['surge','insight','parallax']);
+assert.doesNotMatch(softwareIndex,/game|studystep/i);
+const toolInputs = {
+  surge: /telemetry/i, insight: /Windows x64/i,
+  parallax: /obfuscated code/i, studystep: /flashcards/i,
+};
+for (const [name, input] of Object.entries(toolInputs)) {
+  const row = (name === "studystep" ? academicsIndex : softwareIndex).split('<a href="#' + name + '"')[1].split('</a>')[0];
+  assert(row.includes('<strong data-program="' + name + '">'), name + ' needs an index logo');
+  const description = row.match(/<span>([^<]+)<\/span>/)?.[1] ?? '';
+  assert.match(description, input, name + ' needs a technical summary');
+  assert.doesNotMatch(description, /\?|Qwen3|Luna|0\/1|\blives\b/, name + ' should introduce the tool before the example');
+  const article = home.split('<article aria-labelledby="' + name + '"')[1].split('</article>')[0];
+  assert.match(article, /<\/h3>\s*<p class="tool-purpose">[^<]+<\/p>\s*(?:<p>[^<]+<\/p>\s*)?<p class="case-skills">[\s\S]+?<\/p>\s*<h4 class="example-title">/, name + ' needs an explanation and skills before its example');
+  assert.equal(article.split('class="case-skills"').length, 2, name + ' needs one skills line');
+  const overview = article.split('<details')[0].replace(/<[^>]+>/g,'');
+  assert.doesNotMatch(overview, /\?/, name + ' lead should explain the test directly');
+  const attribute = 'data-program="' + name + '"';
+  assert(home.includes('<strong ' + attribute + '>'), 'Missing index icon for ' + name);
+  assert(home.includes('<h3 id="' + name + '" tabindex="-1" ' + attribute + '>'), 'Missing heading icon for ' + name);
+  assert(read('programs.css').includes('assets/programs/' + name + '.webp'));
+}
+for (const topic of ['resume','lab','skills','harness']) {
+  assert(home.includes('<strong data-topic="'+topic+'">'));
+  assert(home.includes('<h3 id="'+topic+'" tabindex="-1" data-topic="'+topic+'">'));
+  localLink('index.html','assets/programs/'+topic+'.webp');
+}
+assert.equal(home.split('<pre class="skill-code">').length,3);
+assert.match(home,/Ghidra[\s\S]*?class="skill-evidence" href="#crackmes"/);
+for (const anchor of ['policy-audit', 'detector', 'import-test', 'surge-record', 'insight-record', 'parallax-record']) {
+  assert(home.includes('id="' + anchor + '"'), 'Missing deep link ' + anchor);
+}
+for (const size of [384,768,1254]) localLink('index.html','assets/silver-' + size + '.webp');
+for (const file of ['silver.css','silver-pages.css','programs.css']) {
+  for (const [,url] of read(file).matchAll(/url\(['"]?([^)'"]+)['"]?\)/g)) {
+    if (!url.startsWith('data:')) localLink(file,url);
+  }
+}
+const comparison = home.split('<article aria-labelledby="parallax"')[1].split('</article>')[0];
+assert.deepEqual([...comparison.matchAll(/<meter min="0" max="256" value="(\d+)"/g)].map(m=>Number(m[1])),[256,256,176]);
+assert(comparison.includes('one saved response per condition'), 'Keep the single-response limitation');
+assert(home.includes('44.183 seconds') && home.includes('44.20') && home.includes('data-film-hit'));
+assert(home.includes('id="dns-card" data-stop') && home.includes('class="trial clock-example"'));
+assert.match(comparison, /id="luna-input"[^>]*value="24"/);
+assert(comparison.includes('First mismatch') && comparison.includes('176 of 256'));
+for (const page of [home, read('resume.html')]) {
+  assert(page.includes('Knott’s Berry Farm') && page.includes('summer 2027 internship'));
+  for (const topic of ['surge', 'insight', 'parallax']) assert(page.includes('#' + topic + '"'));
+}
 const puzzles = home.split('<article class="puzzles" aria-labelledby="crackmes" hidden>')[1]?.split('</article>')[0];
 assert(puzzles && home.includes('href="#crackmes"'), 'Missing puzzle tracker');
 const solved = [...puzzles.matchAll(/<details data-points="(unscored|[1-9][0-9]*)">/g)].map(m => m[1]);
 const scored = solved.filter(n => n !== 'unscored').map(Number);
 const challengeIds = [...puzzles.matchAll(/href="https:\/\/crackmes\.one\/crackme\/([0-9a-f]{24})"/g)].map(m => m[1]);
-assert.equal(challengeIds.length, solved.length);
-assert.equal(new Set(challengeIds).size, solved.length, 'Duplicate challenge');
+const studies = [...puzzles.matchAll(/<details data-study>([\s\S]*?)<\/details>/g)].map(m => m[1]);
+const entries = [...puzzles.matchAll(/<details (?:data-study|data-points="([^"]+)")>([\s\S]*?)<\/details>/g)];
+const credits = new Map();
+for (const [, points, entry] of entries) {
+  const links = [...entry.matchAll(/href="https:\/\/crackmes\.one\/crackme\/([0-9a-f]{24})"/g)];
+  assert.equal(links.length, 1, 'Each entry needs one puzzle link');
+  if (points) {
+    const badge = points === 'unscored' ? 'Unscored' : '+' + points + ' pts';
+    assert(entry.includes('<b>' + badge + '</b></summary>'), 'Check the points badge for ' + links[0][1]);
+    credits.set(links[0][1], points);
+  }
+}
+const confirmed = {
+  '6ac44fe1cdee6e086a1735ef': '100', '6ae559aa5fa39ab0d4ac1fd8': '200',
+  '6b171e3f4ab951a9999dac3a': '100', '6b0173312c7537120cbe8c73': '100',
+  '6aeed49ec0ad374eab08168d': '100', '6ac65258cdee6e086a17364d': '100',
+  '6705325e9b533b4c22bd0f9f': 'unscored'
+};
+for (const [id, points] of Object.entries(confirmed)) {
+  assert.equal(credits.get(id), points, 'Check the confirmed credit for ' + id);
+}
+for (const key of ['level', 'topic']) {
+  assert(puzzles.includes('data-filter="' + key + '" aria-controls="solve-list"'));
+}
+for (const field of ['name', 'level', 'topics', 'tools', 'date']) {
+  assert.equal(puzzles.split('class="case-' + field + '"').length - 1, solved.length, 'Missing column ' + field);
+}
+assert.equal(challengeIds.length, solved.length + studies.length);
+assert.equal(new Set(challengeIds).size, challengeIds.length, 'Duplicate challenge');
 assert.deepEqual([...puzzles.matchAll(/<dd>(\d+)<\/dd>/g)].map(m => Number(m[1])),
   [solved.length, scored.length, scored.reduce((a,b) => a + b, 0)], 'Reconcile the puzzle totals');
 assert.doesNotMatch(puzzles, /<details[^>]*\bopen\b|\bdownload\b|\.exe\b|\.zip\b/i);
@@ -133,7 +239,10 @@ function checkClock(r,name) {
 assert.equal(delayed,20);
 assert.equal(awarded,80);
 const introduction = home.split('<div id="instructions"')[1].split('<nav')[0];
-assert.match(introduction, /security engineer in the making.*gaming.*detection engineering/i);
+assert.match(introduction, /playing competitively[^?]*report of cheating[^?]*recording alone\./i);
+const bio = home.split('<section id="about"')[1].split('</section>')[0];
+assert.doesNotMatch(bio,/security engineer in the making|resume|Surge|Parallax|Insight/i);
+assert.match(bio,/brother[\s\S]*security[\s\S]*fair play/i);
 for (const source of [home, read('insight.html')]) {
   assert.match(source, /(?:RVA <code>0x1010<\/code>|<code>0x1010<\/code>[^.]*\(RVA\)).*file offset <code>0x410<\/code>/);
   assert.doesNotMatch(source, /file offset (?:<code>)?0x1010/i);
@@ -154,7 +263,7 @@ for (const [id,count] of [['undergrad',22],['community',6]]) {
   assert.equal(new Set(codes).size,count,id+' duplicate code');
 }
 assert(home.includes('href="fonts/Oxanium.woff2" as="font" type="font/woff2" crossorigin'));
-assert(read('style.css').includes('url("fonts/Oxanium.woff2") format("woff2")'));
+assert.match(read('style.css'), /url\((["'])fonts\/Oxanium\.woff2\1\)\s+format\((["'])woff2\2\)/);
 const sprite = read('assets/skills.svg');
 assert.doesNotMatch(sprite, /<script|<foreignObject|\son\w+=|href=|url\(/i, 'Skill icons must be self-contained');
 const symbols = [...sprite.matchAll(/<symbol id="([^"]+)"/g)].map(m => m[1]);
@@ -220,13 +329,12 @@ for (const [i,term] of plan.terms.entries()) {
 }
 const courses = plan.terms.flatMap(t=>t.courses);
 const done = courses.filter(c=>c.status==='completed');
-const list = new Intl.ListFormat('en-US');
 for (const course of done) assert(resume.includes(course.title),'Missing completed course in print');
 const readme = read('README.md');
 assert.equal(read('CNAME').trim(), 'seaboose.me');
 assert(home.includes('rel="canonical" href="https://seaboose.me/"'));
 assert(home.includes('name="description"'));
-for (const asset of ['style.css', 'travel.css', 'work.css', 'headline.js', 'eye.js', 'sound.js', 'panorama.js', 'navigation.js', 'reading.js', 'timing.js']) {
+for (const asset of ['style.css', 'travel.css', 'work.css', 'glyphs.js', 'eye.js', 'sound.js', 'panorama.js', 'navigation.js', 'reading.js', 'timing.js']) {
   assert(home.includes('"' + asset + '?v=' + release + '"'), 'Missing or stale home asset ' + asset);
 }
 const ids = [...home.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);

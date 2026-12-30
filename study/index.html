@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self'"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta name="portfolio-release" content="71b0d52630ca"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surge · The hit at 44 seconds</title>
+<meta name="description" content="A model finished a minute in Survive with all three lives in the replay. When it chose its moves during play, the game logged a hit at 44.183 seconds.">
+<link rel="icon" href="../iris.png?v=71b0d52630ca"><link rel="stylesheet" href="study.css?v=71b0d52630ca">
+<script defer src="records.js?v=71b0d52630ca"></script><script defer src="viewer.js?v=71b0d52630ca"></script>
+<link rel="stylesheet" href="pair.css?v=71b0d52630ca">
+<script defer src="pair.js?v=71b0d52630ca"></script>
+  <link rel="stylesheet" href="../programs.css?v=71b0d52630ca" media="screen">
+</head><body>
+<header><nav><a href="../index.html#surge" class="brand">← <span data-program="surge">Surge</span></a> <a href="#missed-death">Missed forecast</a> <a href="#practice">Hit-free rounds</a> <a href="#training">Model and training</a> <a href="#history">Live tests</a> <a href="#sources">Records</a></nav></header>
+<main>
+<section class="feature">
+<div class="eyebrow">Survival 9.3.4 &nbsp; / &nbsp; Game recordings &nbsp; · &nbsp; 60 seconds</div>
+<h1>The hit I missed by counting wins</h1>
+<p class="lead">In Survive, my game, the character has to last a minute while dodging attacks and firing spells at a moving target. Both rounds here count as wins. In Saved commands the game follows moves a model chose in simulation. In Live control the model makes each choice from the positions and warnings Survive sends back.</p>
+<p class="lead">Pause Live control at 44.18 seconds. Advance one tick to 44.20, then switch to Saved commands and compare the lives beside <b>YOU</b>.</p>
+<div class="targets"><span id="hit"></span><span id="script"></span><span id="live"></span><span id="fixed"></span><span id="fresh"></span></div>
+<surge-study page><a href="live.mp4">Watch the simulation on the left and live control in Survive on the right</a> · <a href="notes.txt">Read all annotations</a></surge-study>
+<div class="foot"><span>The counters follow the game log at 60 ticks per second. Between camera updates the picture stays still.</span> <a href="notes.txt">Read the annotations ↗</a></div>
+</section>
+<div class="light">
+<div class="film-result"><p>I already knew how to get through this minute. Model <code>7301-inhumane</code> had done it in simulation, and I’d saved every command. When I sent those commands to Survive, even the times of all 38 spell hits agreed. That left one part of the experiment untested. The model had never had to decide what to do with information coming back from the game.</p>
+<p>In Live control the game logged a hit at 44.183 seconds. The counter dropped to two lives while the picture still showed three. The next image at 44.20 shows two lives beside <b>YOU</b>. In Saved commands the character still has all three.</p>
+</div>
+<div class="surge-pair" data-research>
+  <div class="pair-case" id="missed-death">
+    <div class="pair-note">Study 22 · Stage 15 · Round 406095</div>
+    <h2>Why my forecast missed a fatal hit</h2>
+    <p>A hook took the character’s last life in an earlier round. When I fed the recorded clicks into my simulator, the hook landed right on time. When the simulator had to predict the clicks, the character escaped.</p>
+    <p>Recall, the program playing that round, followed fixed rules based on pictures of the game. I laid its recorded path over my forecast and worked back from the hook to the first place the paths split.</p>
+    <figure>
+      <a class="pair-zoom" href="trace.svg" aria-label="Enlarge the graph of the recorded and predicted paths">
+        <img src="trace.svg" width="1200" height="1070" loading="lazy" alt="The paths first split by 11.08 cm. By the hook warning the gap was 121.15 cm. The predicted path turns away from a bomb and clears the hook. The recorded path ends in a fatal hit.">
+        <span>Enlarge the paths <b aria-hidden="true">↗</b></span>
+      </a>
+      <figcaption>At tick 3404 my forecast added a dodge to avoid a bomb. Removing that turn brought back the fatal hit at tick 3455 only when I kept the later commands fixed. When I dropped just that click and let Recall choose its next move, it raised a shield and survived.</figcaption>
+    </figure>
+    <div class="pair-reading">
+      <div><h3>The first gap opened before the warning</h3>
+        <p>At tick 3157, my simulated character was 11.08 cm off course. An order to move and attack had arrived three ticks late. I corrected the delay, but the character still survived. By the time the hook warning appeared in the original forecast, the two paths were already 121.15 cm apart.</p>
+      </div>
+      <div><h3>A turn to avoid a bomb also cleared the hook</h3>
+        <p>Follow the paths from the open circles. The turn around the bomb carried the character out of the hook’s reach. Removing that turn explained my error in this recording. The shield showed why I couldn’t assume the same change would be fatal in a new round.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pair-case" id="practice">
+    <div class="pair-note">Stage 16.5E · Training in simulation</div>
+    <h2>Practice on Inhumane led to more hit-free finishes</h2>
+    <p>In a forecast, an escape that never happened counts as an error. In training, I’d reward a model for making that dodge.</p>
+    <p>The two wins in the film hid a difference I cared about. For the training comparison, I counted how often a model finished the whole minute with all three lives on Inhumane, the hardest setting.</p>
+    <p>The 32 pairs came from a separate experiment, Stage 16.5D. Within each pair the models started with identical weights. One practiced on Easy and the other on Inhumane. I trained both with Proximal Policy Optimization (PPO), which adjusted how often each model chose moves that earned it points for survival and damage.</p>
+    <p>Once training stopped, I gave both groups the same 48 new routes on Inhumane in simulation. A route fixes the starting conditions. Each model still chose its own path.</p>
+    <figure>
+      <a class="pair-zoom" href="e-training.svg" aria-label="Enlarge the training comparison and both uncertainty intervals">
+        <img src="e-training.svg" width="1200" height="1028" loading="lazy" alt="Easy practice gave 652 hit-free finishes in 1,536 rounds. Inhumane practice gave 827. Inhumane helped in 26 pairs and Easy helped in six. The interval for damage includes a loss of 8.03%.">
+        <span>Enlarge the comparison <b aria-hidden="true">↗</b></span>
+      </a>
+      <figcaption>Of 1,536 rounds per group, the models trained on Easy finished 652 untouched. Their partners trained on Inhumane finished 827. That’s 175 more clean finishes, a gain of 11.39 percentage points.</figcaption>
+    </figure>
+    <div class="pair-reading">
+      <div><h3>How much practice helped</h3>
+        <p>I’d set a target of five extra clean finishes per hundred rounds. The paired 95% interval for the gain runs from 3.71 to 19.14 percentage points. That leaves room for a gain smaller than five.</p>
+      </div>
+      <div><h3>The cost of staying out of range</h3>
+        <p>A model that stays far enough away to avoid a hit might also be too far away to land a spell. The Inhumane group dealt 3.21% more damage on average, but the interval allows a loss of 8.03%. I’d set my limit at 5%, so I’d repeat the training before choosing a schedule.</p>
+      </div>
+    </div>
+    <div class="pair-links"><a href="#training">How I compared training schedules</a></div>
+  </div>
+</div>
+
+<section id="training">
+<div class="eyebrow">Model and method &nbsp; / &nbsp; Stages 16.5C–D</div>
+<h2>How I chose the round and tested the training schedule</h2>
+<div class="columns">
+<div><h3>The model in the film</h3><p>For the live round I gave the model the current positions and attack warnings every four ticks of the game clock. To keep hitting a moving target while dodging attacks, it had to pick a destination, cast a spell or wait. A small neural network ranked those options. I’d trained a second one to estimate how much reward was still within reach. Each had a single hidden layer of 32 units.</p><p>I needed a full minute of moves, so I took the first round this model survived on Inhumane, the hardest setting. In the original test order that was route 215179. Choosing a win let me check the timing of every move, but I couldn’t use it to rank the models.</p>
+<details><summary>How I trained the model in the film</summary>
+<p>The training record identifies the model by its run number and practice difficulty, <code>7301-inhumane</code>. There’s no separate name. I saved it at update 48 of Stage 16.5C in <code>step-048.npz</code>. For practice I ran a simulation of Survival 9.3.4 on my own machine with <code>strata165</code>, my local NumPy trainer.</p>
+<p>Dodging alone could get the character through a minute. To give it a reason to attack, I awarded 0.01 points per unit of damage dealt. A spell worth 20 damage earned 0.20 points. Finishing earned three points and dying cost three. Getting hit cost 1.25 and an invalid or premature command cost 0.25. After each group of rounds I used Proximal Policy Optimization (PPO) to adjust how often the model would choose each move.</p>
+<p>After 344,832 decisions I stopped training. From then on the model could respond to a new warning, but the way it ranked its options stayed fixed. It received positions directly from Survive. Reading them off the screen would be a separate skill.</p>
+</details></div>
+<div><h3>Practice on Easy came at a cost on Inhumane</h3>
+<p>In an earlier test, all three models scored more on Easy after extra practice there. I also checked how they fared on Inhumane. All three finished fewer rounds than they had before the extra practice.</p><p>I tried alternating between the four difficulties. One pair of models accounted for 25 of the 29 extra finishes in that comparison. To find out how much depended on that particular starting point, I repeated the test with 32 new pairs in <a href="../replay/index.html#training">Stage 16.5D</a>. Each pair started with identical weights. One copy practiced on Easy and the other rotated through the four settings.</p><p>I’d agreed to switch if mixed practice kept the character alive in at least five more rounds per hundred and the evidence ruled out a loss. The Easy models survived 95.77% of their games. Even perfect play could add only 4.23 percentage points. Mixed practice reached 96.92%.</p>
+</div></div>
+</section></div>
+<section id="history">
+<div class="eyebrow">Live control &nbsp; / &nbsp; Stages E.1–E.5</div>
+<h2>The model lost lives in both games I expected it to finish untouched</h2>
+<p class="lead">I first let three models play four familiar rounds in Survive. I correctly predicted which two rounds they’d survive. Those wins cost the character one life in one round and two in the other. For both losses, I got the time of death wrong.</p>
+<div class="columns">
+<div><h3>The first click came early</h3><p>I went back through the <a href="#live">first second of the recording</a> to see how long the two versions agreed. The model picked the same destination at tick 4. In simulation I’d allowed four ticks for a click to take effect. Survive received it at tick 7. The character had an extra tick to walk. By the next decision the model was aiming elsewhere. Too much changed after that to pin the hit at 44 seconds on the first click.</p>
+<p>The recording here is my one retry on route 215179. The first stopped at tick 2,554, just short of the hit, when a save took 6.14 seconds. I kept both attempts.</p></div>
+<div><h3>Letting the game wait for a click</h3><p>Only 16 of 1,920 clicks took the four ticks I’d allowed. Each early or late click could change what the model saw next. To check my simulation without that uncertainty, I let Survive pause while the model chose a move in <a href="#fixed">the scheduled run</a>. The game applied every click exactly four ticks after the model saw the positions.</p>
+<p>With timing fixed, Survive still turned down 98 of 1,780 clicks at the edge of the arena. I’d predicted the results of three of the four games correctly. On the fourth the model dealt 300 damage where I’d expected 320.</p><p>Once I’d seen the recordings I could correct how the simulator handled the wall and rounded the distances to attacks. It then reproduced all 3,330 choices and the numbers behind them. To see whether those fixes would hold up in another game, I saved the next six predictions before I let the models play.</p></div>
+</div>
+<figure><a href="e-agreement.svg"><img src="e-agreement.svg" loading="lazy" alt="Separate results for the initial live trials, synchronized tests and repeated checks on familiar routes."></a><figcaption>Compare the original forecasts with the moves the models chose and the numbers they received.</figcaption></figure>
+<div class="entries">
+<details><summary>Stage E.3 · The Start button got in the way</summary><p>A click gives me a pixel on the screen. To find the point on the ground, I trace a line from the camera through that pixel. On route 719586 the model chose the same pixel in both versions. At tick 1,968 that line ran into the Start button. I’d left the menu open in the copy of the game I used for the simulation. My simulator put the destination on the floor. Survive put it on the wall. The model dealt 130 damage in Survive against my prediction of 160.</p><p>Five games played out as predicted. In one of them, 626331, the model received a different estimate of how far it would clear an attack on 12 occasions. It chose the same moves anyway. That left four games where I’d predicted every number the model would see.</p></details>
+<details><summary>Stage E.4 · Survive refused a move at the wall</summary><p>With the menu out of the way and the attack calculations corrected, I could reproduce all six earlier games. Five of the next six matched. On route 309511 at tick 1,908 my simulator let the character walk to the wall. Survive refused the move. I’d predicted one hit and the model escaped untouched. The game had discarded the point it rejected, so the recording couldn’t tell me how far apart the two calculations were.</p></details>
+<details open><summary>Stage E.5 · All six predictions held, including a missed dodge</summary><p>I couldn’t recover the rejected point from the original recording. On a repeat, the click landed just beyond the wall. I changed the order of the walking calculations to match the game and corrected when the target moved. That let me reproduce the earlier six rounds. Two camera failures stopped the next test before the models played. I added a signal to tell the camera when its request file was ready and registered six new routes.</p>
+<p>Follow the bomb in <a href="#fresh">one of those rounds</a>. The character loses a life at tick 2,614 in both views. I could predict the mistake right down to the tick. To catch a difference like the one on 626331, I also saved a digital fingerprint of the numbers the model saw at each turn. Across the six games all 5,388 choices and their fingerprints matched.</p></details>
+</div>
+<figure><a href="e-contact.svg"><img src="e-contact.svg" loading="lazy" alt="The camera coordinates differed on 948 of 2,748 movement requests. Every boundary decision agreed."></a><figcaption>Of 2,748 clicks to move, 948 landed at slightly different points. The largest gap was 1.96 × 10⁻¹² cm. Both systems refused the same 149 clicks.</figcaption></figure>
+<p>All six rounds lasted a minute, so none tested the timing of a death. The clock could wait for every decision. On an ordinary desktop the delay varies.</p>
+</section>
+<section id="sources">
+<div class="eyebrow">Records &nbsp; / &nbsp; December 28, 2026</div>
+<h2>What the films can tell me about detection</h2>
+<p>For each move in these films I know whether the model chose it during play or I supplied it from a file. That gives me a way to check an explanation Surge offers for a particular move. To estimate how often Surge raises a false alarm, I’d need recordings from people whose play had no part in building it. I’ve kept that evaluation separate and haven’t run it.</p>
+<p>The camera records less often than the game logs events. When the two disagree, the notes use the game clock. You can check the exact tick in the log beside the recording.</p>
+<div class="links"><a href="notes.txt">Timed notes for all four films</a> <a href="../replay/index.html">Earlier replay and the dodge</a> <a href="../surge.html#step-1">Walking measurement</a></div>
+</section>
+</main><footer><nav><a href="../index.html#surge">← <span data-program="surge">Surge</span></a> <a href="#live">Back to the recording ↑</a></nav></footer>
+</body></html>

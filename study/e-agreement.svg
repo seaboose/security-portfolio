@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1140" viewBox="0 0 1200 1140" role="img" aria-labelledby="title desc">
+<title id="title">Six new rounds matched every predicted choice</title><desc id="desc">Ordinary play reproduced survival in four of four rounds but differed on the full outcome every time. In later tests the game waited for each decision. Each new group had six routes. I kept corrections on known routes separate.</desc>
+<style>text{font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums} .headline{font-family:Cambria,Georgia,serif}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="1140.00" rx="0" fill="#fcfbf7" opacity="1"/>
+<text x="600.00" y="43.00" font-size="18" font-weight="600" fill="#495567" text-anchor="middle">Survival 9.3.4  ·  Stages 16.5E.1–16.5E.5  ·  Live model control</text>
+<text x="600.00" y="100.00" font-size="41" font-weight="700" fill="#181e30" text-anchor="middle" class="headline">Six new rounds matched every predicted choice</text>
+<text x="600.00" y="142.00" font-size="22" font-weight="400" fill="#181e30" text-anchor="middle">In Survive, the models chose moves from the current game state. I compared them with earlier simulations.</text>
+<path d="M56.00 175.00L1144.00 175.00" fill="none" stroke="#d8dbde" stroke-width="1.5" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="600.00" y="223.00" font-size="31" font-weight="700" fill="#181e30" text-anchor="middle" class="headline">The clock changed what I could test</text>
+<text x="600.00" y="258.00" font-size="22" font-weight="400" fill="#495567" text-anchor="middle">With ordinary timing, just 16 of 1,920 clicks arrived exactly four game ticks after observation.</text>
+<text x="62.00" y="312.00" font-size="22" font-weight="600" fill="#495567" text-anchor="start">E.1</text>
+<text x="137.00" y="312.00" font-size="22" font-weight="600" fill="#181e30" text-anchor="start">Survived or died</text>
+<circle cx="376.00" cy="305.00" r="11" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="408.00" cy="305.00" r="11" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="440.00" cy="305.00" r="11" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="472.00" cy="305.00" r="11" fill="#1462be" stroke="none" stroke-width="0"/>
+<text x="515.00" y="312.00" font-size="23" font-weight="650" fill="#181e30" text-anchor="start">4 / 4</text>
+<text x="617.00" y="312.00" font-size="20" font-weight="400" fill="#181e30" text-anchor="start">Two rounds ended in death and two in survival.</text>
+<text x="62.00" y="361.00" font-size="22" font-weight="600" fill="#495567" text-anchor="start">E.1</text>
+<text x="137.00" y="361.00" font-size="22" font-weight="600" fill="#181e30" text-anchor="start">Full outcome</text>
+<circle cx="376.00" cy="354.00" r="11" fill="#fcfbf7" stroke="#bd285c" stroke-width="2.5"/>
+<path d="M371.05 349.05L380.95 358.95" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M380.95 349.05L371.05 358.95" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="408.00" cy="354.00" r="11" fill="#fcfbf7" stroke="#bd285c" stroke-width="2.5"/>
+<path d="M403.05 349.05L412.95 358.95" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M412.95 349.05L403.05 358.95" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="440.00" cy="354.00" r="11" fill="#fcfbf7" stroke="#bd285c" stroke-width="2.5"/>
+<path d="M435.05 349.05L444.95 358.95" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M444.95 349.05L435.05 358.95" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="472.00" cy="354.00" r="11" fill="#fcfbf7" stroke="#bd285c" stroke-width="2.5"/>
+<path d="M467.05 349.05L476.95 358.95" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M476.95 349.05L467.05 358.95" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="515.00" y="361.00" font-size="23" font-weight="650" fill="#181e30" text-anchor="start">0 / 4</text>
+<text x="617.00" y="361.00" font-size="20" font-weight="400" fill="#181e30" text-anchor="start">I checked when deaths occurred, hits, damage and lives.</text>
+<text x="62.00" y="410.00" font-size="22" font-weight="600" fill="#495567" text-anchor="start">E.2</text>
+<text x="137.00" y="410.00" font-size="22" font-weight="600" fill="#181e30" text-anchor="start">Ordinary timing</text>
+<circle cx="376.00" cy="403.00" r="11" fill="#fcfbf7" stroke="#bd285c" stroke-width="2.5"/>
+<path d="M371.05 398.05L380.95 407.95" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M380.95 398.05L371.05 407.95" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="515.00" y="410.00" font-size="23" font-weight="650" fill="#181e30" text-anchor="start">0 / 1</text>
+<text x="617.00" y="410.00" font-size="20" font-weight="400" fill="#181e30" text-anchor="start">One repeat took a hit the simulation missed.</text>
+<text x="62.00" y="459.00" font-size="22" font-weight="600" fill="#495567" text-anchor="start">E.2</text>
+<text x="137.00" y="459.00" font-size="22" font-weight="600" fill="#181e30" text-anchor="start">Scheduled delivery</text>
+<circle cx="376.00" cy="452.00" r="11" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="408.00" cy="452.00" r="11" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="440.00" cy="452.00" r="11" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="472.00" cy="452.00" r="11" fill="#fcfbf7" stroke="#bd285c" stroke-width="2.5"/>
+<path d="M467.05 447.05L476.95 456.95" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M476.95 447.05L467.05 456.95" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="515.00" y="459.00" font-size="23" font-weight="650" fill="#181e30" text-anchor="start">3 / 4</text>
+<text x="617.00" y="459.00" font-size="20" font-weight="400" fill="#181e30" text-anchor="start">Survive could now wait for each model choice.</text>
+<text x="600.00" y="511.00" font-size="22" font-weight="400" fill="#495567" text-anchor="middle">After two geometry fixes, I reproduced all four scheduled rounds on those same recordings.</text>
+<path d="M56.00 544.00L1144.00 544.00" fill="none" stroke="#d8dbde" stroke-width="1.5" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="600.00" y="594.00" font-size="31" font-weight="700" fill="#181e30" text-anchor="middle" class="headline">I froze predictions before each new set of six routes</text>
+<text x="600.00" y="632.00" font-size="20" font-weight="400" fill="#495567" text-anchor="middle">A filled circle counts a matching round. A cross marks a difference. The two columns count rounds separately.</text>
+<text x="105.00" y="683.00" font-size="22" font-weight="650" fill="#181e30" text-anchor="middle">Stage</text>
+<text x="288.00" y="683.00" font-size="22" font-weight="650" fill="#181e30" text-anchor="middle">Gameplay</text>
+<text x="577.00" y="683.00" font-size="22" font-weight="650" fill="#181e30" text-anchor="middle">All model inputs</text>
+<text x="920.00" y="683.00" font-size="22" font-weight="650" fill="#181e30" text-anchor="middle">What I found</text>
+<text x="105.00" y="739.00" font-size="24" font-weight="650" fill="#181e30" text-anchor="middle">E.3</text>
+<circle cx="184.00" cy="731.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="213.00" cy="731.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="242.00" cy="731.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="271.00" cy="731.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="300.00" cy="731.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="329.00" cy="731.00" r="10.5" fill="#fcfbf7" stroke="#bd285c" stroke-width="2.5"/>
+<path d="M324.27 726.27L333.73 735.73" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M333.73 726.27L324.27 735.73" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="361.00" y="739.00" font-size="22" font-weight="650" fill="#181e30" text-anchor="start">5 / 6</text>
+<circle cx="473.00" cy="731.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="502.00" cy="731.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="531.00" cy="731.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="560.00" cy="731.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="589.00" cy="731.00" r="10.5" fill="#fcfbf7" stroke="#bd285c" stroke-width="2.5"/>
+<path d="M584.27 726.27L593.73 735.73" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M593.73 726.27L584.27 735.73" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="618.00" cy="731.00" r="10.5" fill="#fcfbf7" stroke="#bd285c" stroke-width="2.5"/>
+<path d="M613.27 726.27L622.73 735.73" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M622.73 726.27L613.27 735.73" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="650.00" y="739.00" font-size="22" font-weight="650" fill="#181e30" text-anchor="start">4 / 6</text>
+<text x="740.00" y="727.00" font-size="20" font-weight="400" fill="#181e30" text-anchor="start">A menu altered one click. On another</text>
+<text x="740.00" y="754.00" font-size="20" font-weight="400" fill="#181e30" text-anchor="start">route, 12 inputs changed without affecting play.</text>
+<text x="105.00" y="812.00" font-size="24" font-weight="650" fill="#181e30" text-anchor="middle">E.4</text>
+<circle cx="184.00" cy="804.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="213.00" cy="804.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="242.00" cy="804.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="271.00" cy="804.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="300.00" cy="804.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="329.00" cy="804.00" r="10.5" fill="#fcfbf7" stroke="#bd285c" stroke-width="2.5"/>
+<path d="M324.27 799.27L333.73 808.73" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M333.73 799.27L324.27 808.73" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="361.00" y="812.00" font-size="22" font-weight="650" fill="#181e30" text-anchor="start">5 / 6</text>
+<circle cx="473.00" cy="804.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="502.00" cy="804.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="531.00" cy="804.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="560.00" cy="804.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="589.00" cy="804.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="618.00" cy="804.00" r="10.5" fill="#fcfbf7" stroke="#bd285c" stroke-width="2.5"/>
+<path d="M613.27 799.27L622.73 808.73" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M622.73 799.27L613.27 808.73" fill="none" stroke="#bd285c" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="650.00" y="812.00" font-size="22" font-weight="650" fill="#181e30" text-anchor="start">5 / 6</text>
+<text x="740.00" y="800.00" font-size="20" font-weight="400" fill="#181e30" text-anchor="start">The simulator accepted a wall click</text>
+<text x="740.00" y="827.00" font-size="20" font-weight="400" fill="#181e30" text-anchor="start">that Survive rejected.</text>
+<rect x="53.00" y="843.00" width="1094.00" height="66.00" rx="6" fill="#eaf2fc" opacity="1"/>
+<text x="105.00" y="885.00" font-size="24" font-weight="650" fill="#181e30" text-anchor="middle">E.5</text>
+<circle cx="184.00" cy="877.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="213.00" cy="877.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="242.00" cy="877.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="271.00" cy="877.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="300.00" cy="877.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="329.00" cy="877.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<text x="361.00" y="885.00" font-size="22" font-weight="650" fill="#181e30" text-anchor="start">6 / 6</text>
+<circle cx="473.00" cy="877.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="502.00" cy="877.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="531.00" cy="877.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="560.00" cy="877.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="589.00" cy="877.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<circle cx="618.00" cy="877.00" r="10.5" fill="#1462be" stroke="none" stroke-width="0"/>
+<text x="650.00" y="885.00" font-size="22" font-weight="650" fill="#181e30" text-anchor="start">6 / 6</text>
+<text x="740.00" y="873.00" font-size="20" font-weight="400" fill="#181e30" text-anchor="start">All 5,388 choices matched. Both</text>
+<text x="740.00" y="900.00" font-size="20" font-weight="400" fill="#181e30" text-anchor="start">clocks could wait in these tests.</text>
+<text x="600.00" y="939.00" font-size="20" font-weight="400" fill="#495567" text-anchor="middle">After fixes, E.3 and E.4 matched on the same routes. A camera failure stopped the first E.5 draw before play.</text>
+<rect x="42.00" y="973.00" width="1116.00" height="141.00" rx="8" fill="#f0f0ec" opacity="1"/>
+<text x="191.00" y="1002.00" font-size="19" font-weight="650" fill="#181e30" text-anchor="end">Model IDs</text>
+<text x="212.00" y="1002.00" font-size="19" font-weight="400" fill="#495567" text-anchor="start">Stage 16.5C · 7301 Inhumane   /   Stage 16.5D main · 7401 Easy and 7401 Inhumane</text>
+<text x="191.00" y="1033.00" font-size="19" font-weight="650" fill="#181e30" text-anchor="end">Checkpoint</text>
+<text x="212.00" y="1033.00" font-size="19" font-weight="400" fill="#495567" text-anchor="start">step-048.npz for each model. No model name documented.</text>
+<text x="191.00" y="1064.00" font-size="19" font-weight="650" fill="#181e30" text-anchor="end">Training</text>
+<text x="212.00" y="1064.00" font-size="19" font-weight="400" fill="#495567" text-anchor="start">I used the local NumPy trainer strata165 and Proximal Policy Optimization (PPO).</text>
+<text x="191.00" y="1095.00" font-size="19" font-weight="650" fill="#181e30" text-anchor="end">Simulator</text>
+<text x="212.00" y="1095.00" font-size="19" font-weight="400" fill="#495567" text-anchor="start">Offline Survival 9.3.4. The models kept their saved weights throughout testing.</text>
+</svg>

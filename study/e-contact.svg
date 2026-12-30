@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1080" viewBox="0 0 1200 1080" role="img" aria-labelledby="title desc">
+<title id="title">All 2,748 boundary decisions matched</title><desc id="desc">The simulator and Survive disagreed on the exact coordinates of 948 points. Both accepted 2,599 movement requests and rejected the same 149. Six different routes cannot rank the three models.</desc>
+<style>text{font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums} .headline{font-family:Cambria,Georgia,serif}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="1080.00" rx="0" fill="#fcfbf7" opacity="1"/>
+<text x="600.00" y="43.00" font-size="18" font-weight="600" fill="#495567" text-anchor="middle">Survival 9.3.4  ·  Stage 16.5E.5  ·  Six synchronized live rounds</text>
+<text x="600.00" y="100.00" font-size="42" font-weight="700" fill="#181e30" text-anchor="middle" class="headline">All 2,748 boundary decisions matched</text>
+<text x="600.00" y="142.00" font-size="22" font-weight="400" fill="#181e30" text-anchor="middle">The game checks where a click lands. If the point falls beyond the arena boundary, it rejects the move.</text>
+<path d="M56.00 175.00L1144.00 175.00" fill="none" stroke="#d8dbde" stroke-width="1.5" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="600.00" y="226.00" font-size="31" font-weight="700" fill="#181e30" text-anchor="middle" class="headline">How often the cameras returned different coordinates</text>
+<text x="600.00" y="265.00" font-size="21" font-weight="400" fill="#495567" text-anchor="middle">I compared the camera in Survive with a separate camera the simulator used to locate each click.</text>
+<text x="60.00" y="328.00" font-size="21" font-weight="650" fill="#181e30" text-anchor="start">Run and practice</text>
+<text x="337.00" y="328.00" font-size="21" font-weight="650" fill="#181e30" text-anchor="middle">Route</text>
+<text x="683.00" y="328.00" font-size="21" font-weight="650" fill="#181e30" text-anchor="middle">Share of clicks with a difference</text>
+<text x="1050.00" y="328.00" font-size="21" font-weight="650" fill="#181e30" text-anchor="middle">Clicks</text>
+<text x="60.00" y="378.00" font-size="21" font-weight="650" fill="#703cb9" text-anchor="start">7301 Inhumane</text>
+<text x="337.00" y="378.00" font-size="21" font-weight="400" fill="#495567" text-anchor="middle">318456</text>
+<rect x="436.00" y="358.00" width="484.00" height="25.00" rx="3" fill="#e6e8e9" opacity="1"/>
+<rect x="436.00" y="358.00" width="159.97" height="25.00" rx="3" fill="#ba5005" opacity="1"/>
+<text x="610.97" y="378.00" font-size="21" font-weight="650" fill="#181e30" text-anchor="start">33.1%</text>
+<text x="1050.00" y="378.00" font-size="21" font-weight="600" fill="#181e30" text-anchor="middle">157 / 475</text>
+<text x="60.00" y="427.00" font-size="21" font-weight="650" fill="#703cb9" text-anchor="start">7301 Inhumane</text>
+<text x="337.00" y="427.00" font-size="21" font-weight="400" fill="#495567" text-anchor="middle">679333</text>
+<rect x="436.00" y="407.00" width="484.00" height="25.00" rx="3" fill="#e6e8e9" opacity="1"/>
+<rect x="436.00" y="407.00" width="202.65" height="25.00" rx="3" fill="#ba5005" opacity="1"/>
+<text x="653.65" y="427.00" font-size="21" font-weight="650" fill="#181e30" text-anchor="start">41.9%</text>
+<text x="1050.00" y="427.00" font-size="21" font-weight="600" fill="#181e30" text-anchor="middle">188 / 449</text>
+<text x="60.00" y="476.00" font-size="21" font-weight="650" fill="#007b70" text-anchor="start">7401 Easy</text>
+<text x="337.00" y="476.00" font-size="21" font-weight="400" fill="#495567" text-anchor="middle">631375</text>
+<rect x="436.00" y="456.00" width="484.00" height="25.00" rx="3" fill="#e6e8e9" opacity="1"/>
+<rect x="436.00" y="456.00" width="158.04" height="25.00" rx="3" fill="#ba5005" opacity="1"/>
+<text x="609.04" y="476.00" font-size="21" font-weight="650" fill="#181e30" text-anchor="start">32.7%</text>
+<text x="1050.00" y="476.00" font-size="21" font-weight="600" fill="#181e30" text-anchor="middle">80 / 245</text>
+<text x="60.00" y="525.00" font-size="21" font-weight="650" fill="#007b70" text-anchor="start">7401 Easy</text>
+<text x="337.00" y="525.00" font-size="21" font-weight="400" fill="#495567" text-anchor="middle">638707</text>
+<rect x="436.00" y="505.00" width="484.00" height="25.00" rx="3" fill="#e6e8e9" opacity="1"/>
+<rect x="436.00" y="505.00" width="222.67" height="25.00" rx="3" fill="#ba5005" opacity="1"/>
+<text x="673.67" y="525.00" font-size="21" font-weight="650" fill="#181e30" text-anchor="start">46.0%</text>
+<text x="1050.00" y="525.00" font-size="21" font-weight="600" fill="#181e30" text-anchor="middle">144 / 313</text>
+<text x="60.00" y="574.00" font-size="21" font-weight="650" fill="#703cb9" text-anchor="start">7401 Inhumane</text>
+<text x="337.00" y="574.00" font-size="21" font-weight="400" fill="#495567" text-anchor="middle">772014</text>
+<rect x="436.00" y="554.00" width="484.00" height="25.00" rx="3" fill="#e6e8e9" opacity="1"/>
+<rect x="436.00" y="554.00" width="173.02" height="25.00" rx="3" fill="#ba5005" opacity="1"/>
+<text x="624.02" y="574.00" font-size="21" font-weight="650" fill="#181e30" text-anchor="start">35.7%</text>
+<text x="1050.00" y="574.00" font-size="21" font-weight="600" fill="#181e30" text-anchor="middle">232 / 649</text>
+<text x="60.00" y="623.00" font-size="21" font-weight="650" fill="#703cb9" text-anchor="start">7401 Inhumane</text>
+<text x="337.00" y="623.00" font-size="21" font-weight="400" fill="#495567" text-anchor="middle">776654</text>
+<rect x="436.00" y="603.00" width="484.00" height="25.00" rx="3" fill="#e6e8e9" opacity="1"/>
+<rect x="436.00" y="603.00" width="115.31" height="25.00" rx="3" fill="#ba5005" opacity="1"/>
+<text x="566.31" y="623.00" font-size="21" font-weight="650" fill="#181e30" text-anchor="start">23.8%</text>
+<text x="1050.00" y="623.00" font-size="21" font-weight="600" fill="#181e30" text-anchor="middle">147 / 617</text>
+<path d="M56.00 655.00L1144.00 655.00" fill="none" stroke="#d8dbde" stroke-width="1.5" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="600.00" y="706.00" font-size="31" font-weight="700" fill="#181e30" text-anchor="middle" class="headline">The coordinates differed on 948 clicks</text>
+<text x="600.00" y="745.00" font-size="20" font-weight="400" fill="#495567" text-anchor="middle">The largest gap was 1.96 × 10⁻¹² cm. Even then, both systems put the point on the same side of the boundary.</text>
+<text x="600.00" y="789.00" font-size="25" font-weight="650" fill="#1462be" text-anchor="middle">Both accepted 2,599 moves and rejected the same 149.</text>
+<text x="600.00" y="837.00" font-size="22" font-weight="400" fill="#181e30" text-anchor="middle">Each model faced different routes, so I can’t rank them from these rounds.</text>
+<text x="600.00" y="873.00" font-size="21" font-weight="400" fill="#495567" text-anchor="middle">I checked the coordinates after play. Both clocks could wait for a decision.</text>
+<rect x="42.00" y="913.00" width="1116.00" height="141.00" rx="8" fill="#f0f0ec" opacity="1"/>
+<text x="191.00" y="942.00" font-size="19" font-weight="650" fill="#181e30" text-anchor="end">Model IDs</text>
+<text x="212.00" y="942.00" font-size="19" font-weight="400" fill="#495567" text-anchor="start">Stage 16.5C · 7301 Inhumane   /   Stage 16.5D main · 7401 Easy and 7401 Inhumane</text>
+<text x="191.00" y="973.00" font-size="19" font-weight="650" fill="#181e30" text-anchor="end">Checkpoint</text>
+<text x="212.00" y="973.00" font-size="19" font-weight="400" fill="#495567" text-anchor="start">step-048.npz for each model. No model name documented.</text>
+<text x="191.00" y="1004.00" font-size="19" font-weight="650" fill="#181e30" text-anchor="end">Training</text>
+<text x="212.00" y="1004.00" font-size="19" font-weight="400" fill="#495567" text-anchor="start">I used the local NumPy trainer strata165 and Proximal Policy Optimization (PPO).</text>
+<text x="191.00" y="1035.00" font-size="19" font-weight="650" fill="#181e30" text-anchor="end">Simulator</text>
+<text x="212.00" y="1035.00" font-size="19" font-weight="400" fill="#495567" text-anchor="start">Offline Survival 9.3.4. The models kept their saved weights throughout testing.</text>
+</svg>

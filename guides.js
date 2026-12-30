@@ -3,7 +3,7 @@ const links = [...document.querySelectorAll('nav a[href^="#"]')];
 const targets = links.map(link => document.getElementById(link.hash.slice(1)));
 let selected = -1;
 function markStep() {
-  const threshold = innerHeight * .42;
+  const threshold = innerHeight * 0.42;
   const active = targets.findLastIndex(section => section.getBoundingClientRect().top < threshold);
   if (selected === active) return;
   links[selected]?.removeAttribute('aria-current');
@@ -14,7 +14,7 @@ function markStep() {
   const rail = link.parentElement;
   rail.scrollLeft = link.offsetLeft - (rail.clientWidth - link.offsetWidth) / 2;
 }
-window.addEventListener('scroll', markStep, {passive:true});
+window.addEventListener('scroll', markStep, { passive: true });
 window.addEventListener('resize', markStep);
 markStep();
 

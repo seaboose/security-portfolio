@@ -8,18 +8,18 @@
       "id": "context",
       "start": 0,
       "label": "Start",
-      "title": "Two scripted runs.",
-      "copy": "I changed the walking speed in one to test my detection rule.",
+      "title": "Two runs used different walking speeds",
+      "copy": "I scripted the same one-minute test twice and raised the walking speed in one run.",
       "facts": [
-        "Survive \u00b7 60 seconds per run \u00b7 Seed 1337"
+        "Survive · 60 seconds per run · Seed 1337"
       ]
     },
     {
       "id": "replay",
       "start": 12,
       "label": "Replay",
-      "title": "A minute of movement.",
-      "copy": "I can use the timeline to go back to the step Surge flagged.",
+      "title": "The recording links a warning to a step",
+      "copy": "I used the timeline to find the moment when the character moved farther than the rule allowed.",
       "facts": [
         "2,078 source records"
       ]
@@ -28,20 +28,20 @@
       "id": "inspect",
       "start": 37,
       "label": "Inspect",
-      "title": "Pause at 20.006 seconds.",
-      "copy": "The player moved 20 cm. My rule allowed about 16.17 cm.",
+      "title": "The step ended at 20.006 seconds",
+      "copy": "Over 33.334 milliseconds the character covered 20 cm, about 3.83 cm beyond the 16.17 cm allowed.",
       "facts": [
         "Observed 20.000 cm",
         "Allowed 16.167 cm",
-        "Records 689 and 692 \u00b7 33.334 ms apart"
+        "Records 689 and 692 · 33.334 ms apart"
       ]
     },
     {
       "id": "explain",
       "start": 50,
       "label": "Explain",
-      "title": "What can I put in the report?",
-      "copy": "I can measure the extra 3.83 cm. I can\u2019t tell what the player intended.",
+      "title": "The step exceeded the limit by 3.83 cm",
+      "copy": "The positions measure the excess distance. They leave the reason for it open.",
       "facts": [
         "Evidence item E1"
       ]
@@ -50,22 +50,22 @@
       "id": "export",
       "start": 80,
       "label": "Export",
-      "title": "Can someone else find that step?",
-      "copy": "The E1 link in the report takes you back to both positions.",
+      "title": "The first evidence link opens both positions",
+      "copy": "Select E1 in the exported report to check the distance and elapsed time.",
       "facts": [
         "Portable HTML report",
-        "Draft \u00b7 awaiting review"
+        "Draft · awaiting review"
       ]
     },
     {
       "id": "compare",
       "start": 100,
       "label": "Compare",
-      "title": "What about normal speed?",
-      "copy": "Surge raised no alerts in that scripted run. It couldn\u2019t judge 53 intervals.",
+      "title": "At normal speed, 53 intervals went unchecked",
+      "copy": "Surge raised no warnings at normal speed. At the higher speed it flagged 94 intervals and couldn’t assess another 44.",
       "facts": [
-        "Increased speed \u00b7 94 alerts \u00b7 44 unknown intervals",
-        "Normal speed \u00b7 0 alerts \u00b7 53 unknown intervals"
+        "Increased speed · 94 alerts · 44 unknown intervals",
+        "Normal speed · 0 alerts · 53 unknown intervals"
       ]
     }
   ]

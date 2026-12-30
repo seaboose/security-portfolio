@@ -1,6 +1,10 @@
 // Leave the static links usable if a required script failed to initialize.
-if (typeof eye === 'undefined' || typeof cue !== 'function' ||
-    typeof createPanorama !== 'function' || typeof readingReady === 'undefined') {
+if (
+  typeof eye === 'undefined' ||
+  typeof cue !== 'function' ||
+  typeof createPanorama !== 'function' ||
+  typeof readingReady === 'undefined'
+) {
   throw new Error('Portfolio navigation dependencies are unavailable');
 }
 
@@ -15,18 +19,18 @@ const help = document.querySelector('#help');
 const info = document.querySelector('#info');
 const instructions = document.querySelector('#instructions');
 const motion = document.querySelector('#motion');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const reduced = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
 const handheld = matchMedia('(pointer: coarse) and (max-width: 950px)');
 const body = document.body;
 const replay = document.querySelector('#replay');
-const rest = .36;
-const reach = .78;
-const peek = .74;
+const rest = 0.36;
+const reach = 0.78;
+const peek = 0.74;
 const swipeDistance = 28;
-const west = {name: 'west', key: 'ArrowLeft', x: -1, y: 0};
-const east = {name: 'east', key: 'ArrowRight', x: 1, y: 0};
-const north = {name: 'north', key: 'ArrowUp', x: 0, y: -1};
-const south = {name: 'south', key: 'ArrowDown', x: 0, y: 1};
+const west = { name: 'west', key: 'ArrowLeft', x: -1, y: 0 };
+const east = { name: 'east', key: 'ArrowRight', x: 1, y: 0 };
+const north = { name: 'north', key: 'ArrowUp', x: 0, y: -1 };
+const south = { name: 'south', key: 'ArrowDown', x: 0, y: 1 };
 const sides = [west, east, north, south];
 
 const entries = new Map();
@@ -40,7 +44,15 @@ for (const side of sides) {
   for (const opener of panel.querySelectorAll('.chapter-index a, a[data-entry]')) {
     const heading = document.getElementById(opener.hash.slice(1));
     const folder = opener.closest('article')?.getAttribute('aria-labelledby');
-    entries.set(heading.id, {side, panel, chapters, heading, article: heading.parentElement, opener, folder});
+    entries.set(heading.id, {
+      side,
+      panel,
+      chapters,
+      heading,
+      article: heading.parentElement,
+      opener,
+      folder,
+    });
   }
   const link = document.createElement('a');
   side.link = link;
@@ -52,6 +64,7 @@ for (const side of sides) {
   link.textContent = side.heading.textContent.replace(/\.$/, '');
   const still = link.cloneNode(true);
   still.dataset.edge = side.name;
+  side.edgeLink = still;
   home.append(still);
 
   // The preview has a single hit target. The reading panel keeps its own
@@ -76,7 +89,7 @@ for (const link of document.querySelectorAll('#reading a[href]:not([href^="#"], 
 
 // Quarter turns clockwise, independent of the order of the text.
 const orbit = [west, north, east, south];
-const at = index => orbit[(index % orbit.length + orbit.length) % orbit.length];
+const at = index => orbit[((index % orbit.length) + orbit.length) % orbit.length];
 const panorama = createPanorama(orbit, scene, peek);
 
 let view;
@@ -95,17 +108,10 @@ let leaning = false;
 
 let idle;
 let glinted = false;
-let pinned = false;
 let readingTimer;
-
-// Leave the completed eye on its own before offering a hint or help.
-const arrival = new MutationObserver(() => {
-  if (!body.classList.contains('arriving')) waitForIdle();
-});
 
 function cancelIdle() {
   clearTimeout(idle);
-  arrival.disconnect();
   home.classList.toggle('glint', false);
 }
 
@@ -117,7 +123,7 @@ function showHelp(visible) {
     restore();
     if (eye.overPupil) eye.look(0, 0);
     help.classList.add('ready');
-  } else pinned = false;
+  }
 }
 
 // Once revealed, keep the button still so it can be reached with the pointer.
@@ -128,14 +134,13 @@ function waitForIdle(reset = false) {
   }
   cancelIdle();
   if (hint || !instructions.hidden || document.hidden) return;
-  if (body.classList.contains('arriving')) {
-    arrival.observe(body, {attributeFilter: ['class']});
-  } else idle = setTimeout(revealHelp, learned ? 2500 : 2120);
+  if (window.studies?.busy) return;
+  idle = setTimeout(revealHelp, learned ? 2500 : 2120);
 }
 
 function revealHelp() {
   if (drag || document.hidden || !instructions.hidden) return;
-  if (canGuide() && !learned && !demonstrated && !location.hash) return teach();
+  if (canGuide() && !learned && !demonstrated && !location.hash && !window.studies) return teach();
   help.classList.add('ready');
   if (canGuide()) idle = setTimeout(glance, 11000);
   else if (facing && !detail && !glinted) idle = setTimeout(glintEdges, 1800);
@@ -144,23 +149,35 @@ function revealHelp() {
 // One quiet cue per visit, about four seconds after the last input.
 // Leave the camera and the deliberate edge hover entirely alone.
 function glintEdges() {
-  if (!document.hasFocus() || document.hidden || !instructions.hidden || drag || preview || pendingEdge ||
-      panorama.moving || body.matches('.reading, .paused') || matchMedia('(forced-colors: active)').matches) return;
+  if (
+    !document.hasFocus() ||
+    document.hidden ||
+    !instructions.hidden ||
+    drag ||
+    preview ||
+    pendingEdge ||
+    panorama.moving ||
+    body.matches('.reading, .paused') ||
+    matchMedia('(forced-colors: active)').matches
+  )
+    return;
   glinted = true;
   home.classList.add('glint');
 }
 
-help.addEventListener('pointerenter', event => {
-  if (event.pointerType === 'mouse') showHelp(true);
+// Crossing the hint clears an edge preview. Only an intentional action
+// opens the full panel, so the visitor can still explore the bottom corner.
+function clearHomePreview() {
+  if (view !== 'home' || body.classList.contains('paused')) return;
+  window.studies?.attend(0, 0, help);
+  restore();
+}
+help.addEventListener('pointerenter', clearHomePreview);
+info.addEventListener('focus', () => {
+  help.classList.add('ready');
+  clearHomePreview();
 });
-help.addEventListener('pointerleave', event => {
-  if (event.pointerType === 'mouse' && !pinned) showHelp(false);
-});
-info.addEventListener('focus', () => help.classList.add('ready'));
-info.addEventListener('click', () => {
-  pinned = !pinned;
-  showHelp(pinned);
-});
+info.addEventListener('click', () => showHelp(instructions.hidden));
 help.addEventListener('focusout', event => {
   if (event.relatedTarget && !help.contains(event.relatedTarget)) showHelp(false);
 });
@@ -174,31 +191,37 @@ function scrollSurface() {
   return detail?.article || facing?.panel;
 }
 
-document.querySelector('#reading').addEventListener('scroll', event => {
-  if (event.target !== scrollSurface() || drag) return;
-  if (!detail) {
-    waitForIdle();
-    event.target.classList.toggle('scrolled', event.target.scrollTop > 0);
-  }
-  if (flight) {
-    // Restoring the opener's saved position isn't a new reading gesture.
-    if (Math.abs(event.target.scrollTop - flight.top) <= 1) return;
-    landTitle();
-  }
-  restore();
-  reading(true);
-  readingTimer = setTimeout(() => reading(false), 3900);
-}, true);
+document.querySelector('#reading').addEventListener(
+  'scroll',
+  event => {
+    if (event.target !== scrollSurface() || drag) return;
+    if (!detail) {
+      waitForIdle();
+      event.target.classList.toggle('scrolled', event.target.scrollTop > 0);
+    }
+    if (flight) {
+      // Restoring the opener's saved position isn't a new reading gesture.
+      if (Math.abs(event.target.scrollTop - flight.top) <= 1) return;
+      landTitle();
+    }
+    restore();
+    reading(true);
+    readingTimer = setTimeout(() => reading(false), 3900);
+  },
+  true
+);
 
 // Cache the stationary type bounds once per destination. Moving the
 // pointer changes the light and pupil without remeasuring the layout.
 function aimPreview(focused = false) {
-  const {left, top, right, bottom} = preview.bounds;
-  const distance = Math.hypot(Math.max(0, left-mouseX, mouseX-right),
-                              Math.max(0, top-mouseY, mouseY-bottom));
-  const radius = Math.max(78, Math.min(innerWidth, innerHeight) * .15);
-  let near = Number.isFinite(distance) && !drag ? Math.max(0, 1 - distance/radius) : 0;
-  if (hint) near = .7;
+  const { left, top, right, bottom } = preview.bounds;
+  const distance = Math.hypot(
+    Math.max(0, left - mouseX, mouseX - right),
+    Math.max(0, top - mouseY, mouseY - bottom)
+  );
+  const radius = Math.max(78, Math.min(innerWidth, innerHeight) * 0.15);
+  let near = Number.isFinite(distance) && !drag ? Math.max(0, 1 - distance / radius) : 0;
+  if (hint) near = 0.7;
   if (focused) near = 1;
   const strength = Math.round(near * near * (3 - 2 * near) * 64) / 64;
   if (strength === preview.proximity) return;
@@ -214,7 +237,7 @@ function selectPreview(side) {
   let previous;
   if (preview) {
     // A quick reversal may interrupt a label before a single letter appears.
-    if (!facing && side && Number(getComputedStyle(preview.teaser).opacity) > .5) previous = preview;
+    if (!facing && side && Number(getComputedStyle(preview.teaser).opacity) > 0.5) previous = preview;
     preview.teaser.hidden = true;
     preview.teaser.style.removeProperty('--clearance');
   }
@@ -228,7 +251,7 @@ function selectPreview(side) {
     side.proximity = null;
   } else {
     delete body.dataset.preview;
-    eye.preview(0,0);
+    eye.preview(0, 0);
   }
   if (facing) {
     camera.style.translate = side ? `${-side.x * 1.4}vmin ${-side.y * 1.4}vmin` : '';
@@ -268,11 +291,11 @@ function suggestNeighbor(event, x, y) {
   // North and south have a full-width scroll surface. Leave its native
   // scrollbar available even if a title was already showing beside it.
   const panel = facing.panel;
-  if (facing.y && x > .88 && event.clientX >= panel.clientWidth &&
-      panel.scrollHeight > panel.clientHeight) return restore();
+  if (facing.y && x > 0.88 && event.clientX >= panel.clientWidth && panel.scrollHeight > panel.clientHeight)
+    return restore();
   if (preview && event.target.closest('.preview')) return aimPreview();
   const across = facing.x * y - facing.y * x;
-  if (Math.abs(across) < .88 || event.buttons || event.target.closest('.intro, .chapter-index')) {
+  if (Math.abs(across) < 0.88 || event.buttons || event.target.closest('.intro, .chapter-index')) {
     return restore();
   }
   const side = at(orbit.indexOf(facing) + Math.sign(across));
@@ -286,7 +309,10 @@ function suggestNeighbor(event, x, y) {
 function turn(side) {
   if (facing !== side) {
     reading(false);
-    if (facing) facing.panel.inert = true;
+    if (facing) {
+      facing.panel.inert = true;
+      facing.panel.classList.remove('chapter-return');
+    }
     facing = side;
     if (side) {
       explored.add(side);
@@ -301,14 +327,15 @@ function turn(side) {
 // the same article can have different positions. Avoid writes per scroll.
 function visitPosition() {
   const outgoing = view === bio.id ? bio : view !== 'home' && scrollSurface();
-  if (outgoing) positions.set(historyKey, {
-    top: outgoing.scrollTop,
-    focus: detail && outgoing.contains(document.activeElement) ? document.activeElement : null
-  });
+  if (outgoing)
+    positions.set(historyKey, {
+      top: outgoing.scrollTop,
+      focus: detail && outgoing.contains(document.activeElement) ? document.activeElement : null,
+    });
   historyKey = history.state?.scrollKey;
   if (!historyKey) {
     historyKey = crypto.getRandomValues(new Uint32Array(4)).join('-');
-    history.replaceState({...history.state, scrollKey:historyKey}, '');
+    history.replaceState({ ...history.state, scrollKey: historyKey }, '');
   }
   return positions.get(historyKey);
 }
@@ -324,7 +351,7 @@ function setDetail(entry, top) {
   }
   detail = entry;
   if (!entry) return;
-  const {panel, side, heading, chapters, article, opener} = entry;
+  const { panel, side, heading, chapters, article, opener } = entry;
   side.overviewTop = panel.scrollTop;
   aimAt(entry.folder ? entries.get(entry.folder).opener : opener);
   camera.classList.toggle('mirror', side.name === 'east');
@@ -333,14 +360,16 @@ function setDetail(entry, top) {
   // Browsers can fetch an SVG sprite even while its parent is hidden.
   if (heading.id === 'skills') {
     for (const mark of article.querySelectorAll('use[data-href]')) {
-      mark.setAttribute('href',mark.dataset.href);
+      mark.setAttribute('href', mark.dataset.href);
       delete mark.dataset.href;
     }
   }
   article.hidden = chapters.hidden = false;
   if (heading.id === 'timing') {
     if (typeof loadScoreTrials === 'function') loadScoreTrials(article);
-    else article.querySelector('#trial-status').textContent = 'The interactive timeline is unavailable. The findings and original data are below.';
+    else
+      article.querySelector('#trial-status').textContent =
+        'The interactive timeline is unavailable. The findings and original data are below.';
   }
   article.scrollTop = top ?? 0;
 }
@@ -352,7 +381,7 @@ function landTitle() {
   if (!flight) return;
   flight.animation.cancel();
   flight.label.remove();
-  flight.target.classList.remove('in-flight', 'emerging');
+  flight.target.classList.remove('in-flight');
   flight = null;
 }
 
@@ -365,28 +394,68 @@ function titleBox(node, panel) {
   const angle = parseFloat(style.rotate);
   if (angle) {
     const pad = parseFloat(style.paddingBottom);
-    return {x: rect.left + (rect.width + Math.sign(angle) * pad) / 2,
-      y: angle > 0 ? rect.top : rect.bottom, size: parseFloat(style.fontSize), color: style.color, angle};
+    return {
+      x: rect.left + (rect.width + Math.sign(angle) * pad) / 2,
+      y: angle > 0 ? rect.top : rect.bottom,
+      size: parseFloat(style.fontSize),
+      color: style.color,
+      angle,
+    };
+  }
+  if (node.matches('h3, .chapter-index strong, .travelling-title:not(.section-title)')) {
+    // Read a quick reversal from the travelling copy, not its hidden target.
+    const moving = node === flight?.label;
+    if (!rect.height || (!moving && (rect.top < bounds.top - 1 || rect.bottom > bounds.bottom + 1))) return;
+    const line = parseFloat(style.lineHeight);
+    const icon = node.dataset.program || node.dataset.topic;
+    const rowHeight = icon ? Math.max(line, parseFloat(getComputedStyle(node, '::before').height)) : line;
+    return {
+      x: rect.left,
+      y: rect.top + rect.height / 2,
+      color: style.color,
+      size: parseFloat(style.fontSize),
+      line,
+      height: rect.height,
+      width: rect.width - parseFloat(style.paddingRight),
+      gap: style.columnGap,
+      wrapped: rect.height > rowHeight + 1,
+    };
   }
   // A wrapped or scrolled-away heading should resolve in place.
-  if (!rect.height || rect.height > 1.25 * parseFloat(style.lineHeight) ||
-      rect.top < bounds.top || rect.bottom > bounds.bottom) return;
-  return {x: rect.left, y: rect.top + (rect.height - parseFloat(style.paddingBottom)) / 2, color: style.color,
-    size: node === flight?.label ? rect.height : parseFloat(style.fontSize)};
+  if (
+    !rect.height ||
+    rect.height > 1.25 * parseFloat(style.lineHeight) ||
+    rect.top < bounds.top ||
+    rect.bottom > bounds.bottom
+  )
+    return;
+  return {
+    x: rect.left,
+    y: rect.top + (rect.height - parseFloat(style.paddingBottom)) / 2,
+    color: style.color,
+    size: parseFloat(style.fontSize),
+  };
 }
 
 function changeDetail(entry, side, top) {
   const item = entry || detail;
-  const {panel, heading, opener} = item;
+  const { panel, heading, opener } = item;
   const name = opener.querySelector('strong');
   const source = entry ? name : heading;
   const target = entry ? heading : name;
-  const canTravel = facing === side && item.side === side && !(entry && detail) &&
-    !document.hidden && !body.classList.contains('paused') && panorama.radius > .6 &&
-    source.textContent === target.textContent && source.animate;
+  const samePanel = facing === side && item.side === side;
+  const canTravel =
+    samePanel &&
+    !(entry && detail) &&
+    !document.hidden &&
+    !body.classList.contains('paused') &&
+    panorama.radius > 0.6 &&
+    source.textContent === target.textContent &&
+    source.animate;
   // A quick reversal picks up at the current position of the moving title.
   const start = canTravel && titleBox(flight?.target === source ? flight.label : source, panel);
   landTitle();
+  panel.classList.toggle('chapter-return', !entry && samePanel);
   setDetail(entry, top);
   if (start) flyTitle(start, target, panel, entry ? 555 : 415);
 }
@@ -400,6 +469,8 @@ function flyTitle(start, target, panel, duration) {
   const label = document.createElement('span');
   const size = Math.max(start.size, end.size);
   label.className = 'travelling-title';
+  if (target.dataset.program) label.dataset.program = target.dataset.program;
+  if (target.dataset.topic) label.dataset.topic = target.dataset.topic;
   if (target.matches('h2')) {
     label.classList.add('section-title');
     for (const part of target.childNodes) label.append(part.cloneNode(true));
@@ -408,37 +479,118 @@ function flyTitle(start, target, panel, duration) {
   label.style.fontSize = size + 'px';
   body.append(label);
   target.classList.add('in-flight');
-  const frames = [start, end].map(({x, y, size: height, color, angle = 0}) => ({
-    transform: `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg) scale(${height / size})`, color
-  }));
+  const chapter = !!end.line;
+  if (chapter && !target.dataset.program) {
+    // A long trip across a two-column index gets a little more time than
+    // a short lift on a phone. Keep the return fractionally quicker.
+    const distance = Math.hypot(end.x - start.x, end.y - start.y);
+    duration = (target.matches('h3') ? 295 : 240) + Math.min(180, distance * 0.3);
+  }
+  function frame(box) {
+    const position = 'translate3d(' + box.x + 'px, ' + box.y + 'px, 0)';
+    if (chapter) {
+      return {
+        transform: position, color: box.color, fontSize: box.size + 'px',
+        lineHeight: box.line + 'px', height: box.height + 'px', columnGap: box.gap,
+      };
+    }
+    return {
+      transform: position + ' rotate(' + (box.angle || 0) + 'deg) scale(' + box.size / size + ')',
+      color: box.color,
+    };
+  }
+
+  let frames;
+  if (start.wrapped || end.wrapped) {
+    // When line breaks differ, never rewrap a legible name mid-flight.
+    // Move each fixed layout a short distance toward the other, with one
+    // invisible frame between them. The same timing works in reverse.
+    label.classList.add('reflow');
+    const dx = end.x - start.x;
+    const dy = end.y - start.y;
+    const offset = Math.min(0.28, 30 / Math.max(1, Math.hypot(dx, dy)));
+    const transfer = (box, travel, opacity, at) => ({
+      ...frame({ ...box, x: box.x + dx * travel, y: box.y + dy * travel }),
+      width: box.width + 'px', opacity, offset: at,
+    });
+    frames = [
+      transfer(start, 0, 1, 0), transfer(start, offset, 0, 0.49),
+      transfer(end, -offset, 0, 0.5), transfer(end, 0, 1, 1),
+    ];
+    duration = 325;
+  } else frames = [frame(start), frame(end)];
   const animation = label.animate(frames, {
-    duration, easing: 'cubic-bezier(.25,.05,.19,1)', fill: 'both'
+    duration,
+    easing: frames.length === 2 ? 'cubic-bezier(.25,.05,.19,1)' : 'ease-in-out',
+    fill: 'both',
   });
-  flight = {animation, target, label, top: scrollSurface().scrollTop};
-  animation.onfinish = () => { if (flight?.animation === animation) landTitle(); };
+  flight = { animation, target, label, top: scrollSurface().scrollTop };
+  animation.onfinish = () => {
+    if (flight?.animation === animation) landTitle();
+  };
 }
 
 function closeDetail() {
   const parent = history.state?.parent;
-  if (parent === view || entries.has(parent)) return history.back();
+  if (parent === view || parent === bio.id || entries.has(parent)) return history.back();
   // Direct links use the item's owning folder when there is no visit to restore.
-  history.replaceState({depth: history.state?.depth || 0}, '', '#' + (detail?.folder || view));
+  history.replaceState({ depth: history.state?.depth || 0 }, '', '#' + (detail?.folder || view));
   showView();
 }
 
-// A skill can link directly to a project nested under a course.
-const courseProjects = new Map(Array.from(document.querySelectorAll('.course-projects details[id]'),
-  node => [node.id, node]));
+// Only published stops have their own URL. Open their owning chapter first.
+const chapterStops = new Map();
+for (const node of document.querySelectorAll('.course-projects details[id], [data-stop][id], .engineering-record[id]')) {
+  const article = node.closest('article[aria-labelledby]');
+  const entry = entries.get(article.getAttribute('aria-labelledby'));
+  if (entry) chapterStops.set(node.id, { node, entry });
+}
+
+function revealStop(node, article, saved) {
+  for (let el = node; el !== article; el = el.parentElement) {
+    if (el.matches('details')) el.open = true;
+  }
+  const target = node.matches('details') ? node.querySelector('summary') : node;
+  if (!saved) {
+    // Local scroll only. scrollIntoView can also shift the animated panorama.
+    const align = () => {
+      const padding = parseFloat(getComputedStyle(article).scrollPaddingTop) || 16;
+      article.scrollTop += target.getBoundingClientRect().top - article.getBoundingClientRect().top - padding;
+    };
+    align();
+    const initial = article.scrollTop;
+    document.fonts.ready.then(() => requestAnimationFrame(() => {
+      if (location.hash === '#' + node.id && article.scrollTop === initial) align();
+    }));
+  }
+  return target;
+}
+
+const softwareSteps = [...document.querySelectorAll('#software .chapter-index a')];
+const nextStep = document.createElement('a');
+nextStep.className = 'next-step';
+nextStep.hidden = true;
+west.returnButton.after(nextStep);
+function updateReadingPath(entry, parent) {
+  const index = softwareSteps.indexOf(entry.opener);
+  const next = (!parent || parent === 'software') && index >= 0 && softwareSteps[index + 1];
+  nextStep.hidden = !next;
+  if (!next) return;
+  const name = next.querySelector('strong');
+  nextStep.href = next.hash;
+  nextStep.dataset.program = name.dataset.program;
+  nextStep.textContent = name.textContent + ' →';
+  nextStep.setAttribute('aria-label', 'Next in Software, ' + name.textContent);
+}
 
 function showView() {
   document.querySelector('dialog[open]')?.close();
   const id = location.hash.slice(1);
-  const project = courseProjects.get(id);
-  const entry = entries.get(project ? 'coursework' : id);
+  const stop = chapterStops.get(id);
+  const entry = stop?.entry || entries.get(id);
   const side = entry?.side || sides.find(item => item.panel.id === id);
   const next = side?.panel.id || (id === bio.id ? id : 'home');
   if (view === next && detail === entry && historyKey === history.state?.scrollKey) return;
-  if (next !== 'home') eye.finishIntro();
 
   endHint();
   release(false);
@@ -447,11 +599,21 @@ function showView() {
   const top = saved?.top;
   const parent = entry && entries.get(history.state?.parent || entry.folder);
   body.toggleAttribute('data-resume-link', parent?.heading.id === 'resume');
-  if (entry) side.returnButton.lastChild.textContent = parent ? ' ' + parent.heading.textContent : side.returnLabel;
+  if (entry) {
+    const label = parent?.heading.textContent || (history.state?.parent === bio.id ? 'About' : null);
+    side.returnButton.lastChild.textContent = label ? ' ' + label : side.returnLabel;
+    if (side === west) updateReadingPath(entry, history.state?.parent);
+  }
   const previous = view;
+  const previousEntry = detail;
+  const handoff = window.studies?.capture(previous, previousEntry, next, entry);
   const returning = detail?.side === side ? detail?.opener : null;
-  if (!detail && !entry) landTitle();
-  if (detail || entry) {
+  if (detail === entry) {
+    landTitle();
+    // Returning from an anchor should restore the same article without
+    // hiding it, resetting the scroll surface or replaying its entrance.
+    if (entry && saved) entry.article.scrollTop = top;
+  } else {
     changeDetail(entry, side, top);
     if (previous && (entry || returning)) cue(entry ? 'focus' : 'unfocus');
   }
@@ -468,34 +630,38 @@ function showView() {
   for (const item of sides) {
     if (item === side) item.link.setAttribute('aria-current', 'page');
     else item.link.removeAttribute('aria-current');
-    if (atHome) item.link.setAttribute('aria-keyshortcuts', item.key);
-    else item.link.removeAttribute('aria-keyshortcuts');
+    for (const link of [item.link, item.edgeLink]) {
+      if (atHome) link.setAttribute('aria-keyshortcuts', item.key);
+      else link.removeAttribute('aria-keyshortcuts');
+    }
   }
   back.hidden = atHome;
   bio.inert = view !== bio.id;
   if (!bio.inert) bio.scrollTop = top ?? 0;
   if (side && !entry && top !== undefined) side.panel.scrollTop = top;
   turn(side);
+  if (handoff) window.studies.begin(handoff);
   if (previous && !side) cue(atHome ? 'return' : 'dive');
   if (atHome) {
-    document.title = 'Seaboose — Sebastian Marquez';
+    document.title = 'Sebastian Marquez';
     eye.look(0, 0);
-    if (previous) enter.focus({preventScroll: true});
+    if (previous) enter.focus({ preventScroll: true });
   } else {
     const title = entry?.heading.textContent || side?.link.textContent || 'Sebastian Marquez';
-    document.title = title + ' | Seaboose';
-    if (project) {
-      project.closest('.course-projects').parentElement.open = true;
-      project.open = true;
-      if (!saved) project.scrollIntoView({block:'start', behavior:'instant'});
-    }
-    const target = saved?.focus || project?.querySelector('summary') || entry?.heading || returning || document.querySelector('#' + view + ' h2');
-    target.focus({preventScroll: true});
+    document.title = view === bio.id ? 'Sebastian Marquez' : title + ' | Sebastian Marquez';
+    const stopTarget = stop && revealStop(stop.node, entry.article, saved);
+    const target =
+      saved?.focus ||
+      stopTarget ||
+      entry?.heading ||
+      returning ||
+      document.querySelector('#' + view + ' h2');
+    target.focus({ preventScroll: true });
   }
   eye.refresh();
 }
 
-function navigate(destination) {
+function navigate(destination, followPath = false) {
   if (view === destination) {
     if (detail) return closeDetail();
     showHelp(false);
@@ -505,7 +671,11 @@ function navigate(destination) {
   // Only a deliberate section entry retires the first-visit demonstration.
   if (!learned && sides.some(side => side.panel.id === destination)) {
     learned = true;
-    try { localStorage.setItem(hintKey, 'opened'); } catch { /* Storage is optional. */ }
+    try {
+      localStorage.setItem(hintKey, 'opened');
+    } catch {
+      /* Storage is optional. */
+    }
   }
   const depth = history.state?.depth || 0;
   if (destination === 'home' && depth) {
@@ -513,10 +683,18 @@ function navigate(destination) {
     return;
   }
   const nextDepth = view === 'home' || depth ? depth + 1 : 0;
-  const fromIndex = detail?.heading.id === 'skills' || detail?.article.querySelector('a[data-entry]');
-  const parent = fromIndex && (entries.has(destination) || courseProjects.has(destination)) ? detail.heading.id
-    : !detail && entries.get(destination)?.panel.id === view ? view : null;
-  history.pushState({depth: nextDepth, parent}, '', '#' + destination);
+  // A link inside an article leads back to that article, including when
+  // the link opens a specific exercise or a different section entirely.
+  const nextEntry = entries.get(destination) || chapterStops.get(destination)?.entry;
+  let parent = null;
+  if (nextEntry) {
+    if (detail) parent = detail.heading.id;
+    else if (view === bio.id || nextEntry.panel.id === view) parent = view;
+  }
+  if (followPath) {
+    // Next advances within the same list. Back still returns to that list.
+    history.replaceState({ depth, parent: history.state?.parent || null }, '', '#' + destination);
+  } else history.pushState({ depth: nextDepth, parent }, '', '#' + destination);
   showView();
 }
 
@@ -530,8 +708,9 @@ function openPreview(event) {
   const start = titleBox(side.teaser.firstElementChild, home);
   eye.commit();
   navigate(side.panel.id);
-  if (event.pointerType === 'mouse') pickedAt = {x:event.clientX, y:event.clientY};
-  if (start && !side.panel.scrollTop && side.heading.animate) flyTitle(start, side.heading, side.panel, 480);
+  if (event.pointerType === 'mouse') pickedAt = { x: event.clientX, y: event.clientY };
+  if (!window.studies?.busy && start && !side.panel.scrollTop && side.heading.animate)
+    flyTitle(start, side.heading, side.panel, 480);
 }
 
 document.addEventListener('click', event => {
@@ -540,23 +719,42 @@ document.addEventListener('click', event => {
   if (link?.matches('[href^="#"]')) {
     event.preventDefault();
     if (preview && link === preview.teaser) return openPreview(event);
-    if (detail?.article.contains(link)) link.focus({preventScroll:true});
-    navigate(link.hash.slice(1));
+    if (detail?.article.contains(link)) link.focus({ preventScroll: true });
+    navigate(link.hash.slice(1), link.matches('.next-step'));
+  } else if (
+    window.studies?.direct &&
+    !preview &&
+    view === 'home' &&
+    event.target === home &&
+    event.pointerType === 'mouse'
+  ) {
+    const side = tappedSide(event, 0.29);
+    if (side) navigate(side.panel.id);
+    else if (!body.classList.contains('paused')) restore();
   } else if (event.target === camera && facing && !preview) {
     if (detail) return closeDetail();
     if (event.pointerType === 'mouse') {
-      returnDistance = Math.hypot(event.clientX - innerWidth / 2, event.clientY - camera.offsetTop - camera.offsetHeight / 2);
+      returnDistance = Math.hypot(
+        event.clientX - innerWidth / 2,
+        event.clientY - camera.offsetTop - camera.offsetHeight / 2
+      );
     }
     navigate('home');
-  } else if (!event.target.closest('footer,button,summary,input') && !detail && view !== bio.id &&
-             !body.classList.contains('paused')) {
+  } else if (
+    !event.target.closest('footer,button,summary,input') &&
+    !detail &&
+    view !== bio.id &&
+    !body.classList.contains('paused')
+  ) {
     if (event.pointerType === 'touch' && !event.target.closest('.intro, .chapter-index')) {
-      previewSide(tappedSide(event, facing ? .84 : .5));
+      previewSide(tappedSide(event, facing ? 0.84 : 0.5));
     } else restore();
   }
 });
 
 function pause(value) {
+  // Finish a partially revealed view before stopping its animation clock.
+  if (value && window.studies?.busy) window.studies.play({ type: 'skip' });
   body.classList.toggle('paused', value);
   const label = value ? 'Play motion' : 'Pause motion';
   motion.setAttribute('aria-label', label);
@@ -569,7 +767,6 @@ function pause(value) {
     release(false);
     restore();
     reading(false);
-    for (const line of document.querySelectorAll('.emerging')) line.classList.remove('emerging');
     panorama.stop();
     eye.look(0, 0);
   }
@@ -583,7 +780,6 @@ window.addEventListener('keydown', event => {
   if (event.target.matches('input[type="range"]') && event.key !== 'Escape') return;
   if (event.key === '?') {
     info.focus();
-    pinned = true;
     showHelp(true);
     return;
   }
@@ -591,12 +787,18 @@ window.addEventListener('keydown', event => {
     if (drag) return release(false);
     if (preview) {
       restore();
-      (facing?.heading || enter).focus({preventScroll:true});
+      (facing?.heading || enter).focus({ preventScroll: true });
       return;
     }
     if (!instructions.hidden) {
       showHelp(false);
-      info.focus({preventScroll: true});
+      info.focus({ preventScroll: true });
+      return;
+    }
+    if (view === 'home' && window.studies && event.target.closest('[data-edge]')) {
+      window.studies.attend(0, 0, body);
+      eye.look(0, 0);
+      enter.focus({ preventScroll: true });
       return;
     }
     if (detail) closeDetail();
@@ -617,24 +819,31 @@ window.addEventListener('keydown', event => {
   // focus. Within an article the arrow keys retain native scrolling.
   event.preventDefault();
   if (body.classList.contains('paused')) return navigate(side.panel.id);
+  if (view === 'home' && !preview && window.studies) {
+    side.edgeLink.focus({ preventScroll: true });
+    window.studies.attend(side.x, side.y, side.edgeLink);
+    eye.look(side.x, side.y, true);
+    return;
+  }
   previewSide(side);
   if (preview) aimPreview(true);
-  (preview?.teaser || facing?.heading).focus({preventScroll:true});
+  (preview?.teaser || facing?.heading).focus({ preventScroll: true });
 });
 
 function direction(x, y) {
   const horizontal = Math.abs(x) >= Math.abs(y);
-  return sides.find(side => horizontal ? side.x === Math.sign(x) : side.y === Math.sign(y));
+  return sides.find(side => (horizontal ? side.x === Math.sign(x) : side.y === Math.sign(y)));
 }
 
 function tappedSide(event, threshold) {
-  const x = event.clientX * 2 / innerWidth - 1, y = event.clientY * 2 / innerHeight - 1;
+  const x = (event.clientX * 2) / innerWidth - 1,
+    y = (event.clientY * 2) / innerHeight - 1;
   return Math.max(Math.abs(x), Math.abs(y)) > threshold ? direction(x, y) : null;
 }
 
 // Fractional turns keep a diagonal stroke continuous at a quadrant boundary.
 function bearingOffset(side, x, y) {
-  return Math.atan2(side.x * y - side.y * x, side.x * x + side.y * y) * 2 / Math.PI;
+  return (Math.atan2(side.x * y - side.y * x, side.x * x + side.y * y) * 2) / Math.PI;
 }
 
 // A demonstration can run once per page, even without local storage.
@@ -643,18 +852,31 @@ const explored = new Set();
 let learned = false;
 let demonstrated = false;
 let hint;
-try { learned = localStorage.getItem(hintKey) === 'opened'; } catch { /* Use this page's state. */ }
+try {
+  learned = localStorage.getItem(hintKey) === 'opened';
+} catch {
+  /* Use this page's state. */
+}
 
 function canGuide() {
-  return document.activeElement === body && view === 'home' && !eye.overPupil &&
-    !preview && !leaning && !drag && instructions.hidden && !document.hidden && !body.classList.contains('paused');
+  return (
+    document.activeElement === body &&
+    view === 'home' &&
+    !eye.overPupil &&
+    !preview &&
+    !leaning &&
+    !drag &&
+    instructions.hidden &&
+    !document.hidden &&
+    !body.classList.contains('paused')
+  );
 }
 
 function glance() {
   if (!canGuide()) return;
   const side = orbit.find(item => !explored.has(item));
   if (!side) return;
-  eye.look(side.x * .68, side.y * .68);
+  eye.look(side.x * 0.68, side.y * 0.68);
   idle = setTimeout(() => eye.look(0, 0), 620);
 }
 
@@ -674,34 +896,45 @@ function teach() {
   help.classList.remove('ready');
   const side = west;
   body.classList.add('guiding');
-  eye.look(0, -.12);
+  eye.look(0, -0.12);
   const stages = [
     [340, () => eye.look(side.x, side.y)],
     [230, () => previewSide(side)],
     // Allow the title to form, then hold it for two seconds of reading.
-    [2600, () => { eye.look(0, 0); restore(); }],
-    [1080, () => { endHint(); help.classList.add('ready'); waitForIdle(); }]
+    [
+      2600,
+      () => {
+        eye.look(0, 0);
+        restore();
+      },
+    ],
+    [
+      1080,
+      () => {
+        endHint();
+        help.classList.add('ready');
+        waitForIdle();
+      },
+    ],
   ];
   function next() {
     const stage = stages.shift();
-    if (stage) hint = setTimeout(() => { stage[1](); next(); }, stage[0]);
+    if (stage)
+      hint = setTimeout(() => {
+        stage[1]();
+        next();
+      }, stage[0]);
   }
   next();
 }
 replay.addEventListener('click', () => {
   showHelp(false);
-  enter.focus({preventScroll: true});
+  enter.focus({ preventScroll: true });
   restore();
   teach();
 });
 
 function interrupt(event) {
-  if (body.classList.contains('arriving')) {
-    // A deliberate keyboard action can go straight to its destination.
-    if (event.type !== 'keydown') return;
-    if (!['Tab', 'Enter', 'Escape', ' ', '?'].includes(event.key) && !sides.some(side => side.key === event.key)) return;
-    eye.finishIntro();
-  }
   if (event.type === 'pointermove' && !event.movementX && !event.movementY) return;
   if (hint) {
     endHint(preview && (event.type.startsWith('pointer') || event.key === 'Enter' || event.key === 'Escape'));
@@ -709,7 +942,7 @@ function interrupt(event) {
   if (event.type !== 'pointermove') waitForIdle();
 }
 for (const input of ['pointermove', 'pointerdown', 'wheel', 'keydown']) {
-  window.addEventListener(input, interrupt, {capture: true, passive: true});
+  window.addEventListener(input, interrupt, { capture: true, passive: true });
 }
 
 // The eye is at the opposite edge, so two adjacent items should draw
@@ -717,8 +950,11 @@ for (const input of ['pointermove', 'pointerdown', 'wheel', 'keydown']) {
 function aimAt(row) {
   const side = entries.get(row.hash.slice(1)).side;
   const box = row.getBoundingClientRect();
-  eye.look(side.x || (box.left + box.right) / innerWidth - 1,
-    side.y || ((box.top + box.bottom) / innerHeight - 1) * 1.55, true);
+  eye.look(
+    side.x || (box.left + box.right) / innerWidth - 1,
+    side.y || ((box.top + box.bottom) / innerHeight - 1) * 1.55,
+    true
+  );
 }
 document.addEventListener('focusin', event => {
   if (event.target.matches('.chapter-index a')) {
@@ -730,43 +966,47 @@ document.addEventListener('focusin', event => {
 // Only visual tracking needs a layout read. Keep selection and drag events synchronous.
 let trackingFrame, gaze;
 function lookAtContent(event, row) {
-  gaze = {row, detail, view, x:event.clientX, y:event.clientY, target:event.target};
+  gaze = { row, detail, view, x: event.clientX, y: event.clientY, target: event.target };
   if (trackingFrame) return;
   trackingFrame = requestAnimationFrame(() => {
     trackingFrame = 0;
     const point = gaze;
     gaze = null;
-    if (!point || point.view !== view || point.detail !== detail || drag || body.classList.contains('paused')) return;
+    if (!point || point.view !== view || point.detail !== detail || drag || body.classList.contains('paused'))
+      return;
     if (point.row) return aimAt(point.row);
     const box = camera.getBoundingClientRect();
-    eye.look((point.x - box.left - box.width / 2) / (innerWidth * .75),
-      (point.y - box.top - box.height / 2) / (innerHeight * .5), !!point.target.closest('a,button,summary'));
+    eye.look(
+      (point.x - box.left - box.width / 2) / (innerWidth * 0.75),
+      (point.y - box.top - box.height / 2) / (innerHeight * 0.5),
+      !!point.target.closest('a,button,summary')
+    );
   });
 }
 
 let mouseX, mouseY;
 function track(event) {
-  if (hint) return;
+  if (window.studies?.busy || window.studies?.frozen || hint) return;
   if (drag?.id === event.pointerId) {
     if (!body.classList.contains('paused')) {
-      eye.look(event.clientX * 2 / innerWidth - 1, event.clientY * 2 / innerHeight - 1);
+      eye.look((event.clientX * 2) / innerWidth - 1, (event.clientY * 2) / innerHeight - 1);
     }
     return pull(event);
   }
   // WebKit can send pointer movement when the eye passes under a still mouse.
   // Let an arrow-key turn finish until the visitor actually moves again.
-  const previousX = mouseX, previousY = mouseY;
+  const previousX = mouseX,
+    previousY = mouseY;
   if (event.pointerType === 'mouse') {
     if (mouseX === event.clientX && mouseY === event.clientY) return;
     mouseX = event.clientX;
     mouseY = event.clientY;
   }
-  // Remember the resting cursor without replaying it after the intro.
-  if (body.classList.contains('arriving')) return;
   waitForIdle();
   if (help.contains(event.target) || !instructions.hidden) return;
   if (body.classList.contains('paused')) return;
-  if (view === bio.id) return eye.look(event.clientX * 2 / innerWidth - 1, event.clientY * 2 / innerHeight - 1);
+  if (view === bio.id)
+    return eye.look((event.clientX * 2) / innerWidth - 1, (event.clientY * 2) / innerHeight - 1);
   const cx = innerWidth / 2;
   const cy = innerHeight / 2;
   const dx = event.clientX - cx;
@@ -782,11 +1022,18 @@ function track(event) {
   }
 
   if (event.pointerType === 'touch' || detail) return;
-  if (event.target.closest('footer')) return restore();
-  const distance = Math.hypot(x,y);
+  if (event.target.closest('footer')) {
+    if (view === 'home') window.studies?.attend(0, 0, event.target);
+    return restore();
+  }
+  if (window.studies?.direct && view === 'home' && !preview && !drag) {
+    window.studies.attend(x, y, event.target);
+    return;
+  }
+  const distance = Math.hypot(x, y);
   if (pickedAt) {
     // Keep the new page still under small corrections after a corner click.
-    if (Math.hypot(event.clientX-pickedAt.x,event.clientY-pickedAt.y) < Math.min(48,cy*.11)) return;
+    if (Math.hypot(event.clientX - pickedAt.x, event.clientY - pickedAt.y) < Math.min(48, cy * 0.11)) return;
     pickedAt = null;
   }
   if (returnDistance) {
@@ -800,32 +1047,33 @@ function track(event) {
 
   if (facing) return suggestNeighbor(event, x, y);
 
-  const px = previousX / cx - 1, py = previousY / cy - 1;
+  const px = previousX / cx - 1,
+    py = previousY / cy - 1;
   if (preview) {
-    if (distance < .24) return restore();
-    if (event.target.closest('.preview') && distance < .8) return previewSide(preview);
+    if (distance < 0.24) return restore();
+    if (event.target.closest('.preview') && distance < 0.8) return previewSide(preview);
     // A straight stroke along an edge never crosses the angle bisector.
     // Switch on the outward crossing only, so hand jitter can't bounce back.
     const across = preview.x * y - preview.y * x;
     const prior = preview.x * py - preview.y * px;
-    if (Math.abs(across) > .82 && Math.abs(prior) <= .82 && preview.x*x + preview.y*y > .72) {
+    if (Math.abs(across) > 0.82 && Math.abs(prior) <= 0.82 && preview.x * x + preview.y * y > 0.72) {
       return previewSide(at(orbit.indexOf(preview) + Math.sign(across)));
     }
     // A little resistance in each quadrant keeps the title still while
     // approaching it. Follow a sweep through either side of the seam.
     const angle = bearingOffset(preview, x, y);
-    if (Math.abs(angle) < .59) {
-      const drift = Math.max(0, Math.abs(angle) - .25);
+    if (Math.abs(angle) < 0.59) {
+      const drift = Math.max(0, Math.abs(angle) - 0.25);
       return previewSide(preview, Math.sign(angle) * drift * 1.36);
     }
-    return previewSide(direction(x,y));
+    return previewSide(direction(x, y));
   }
 
   if (distance <= rest) return restore();
   const side = direction(x, y);
   const t = Math.min(1, (distance - rest) / (reach - rest));
   const fraction = t * t * (3 - 2 * t);
-  if (fraction > .32) return previewSide(side);
+  if (fraction > 0.32) return previewSide(side);
   leaning = true;
   panorama.face(side, peek * fraction, null, 14, bearingOffset(side, x, y));
 }
@@ -846,13 +1094,19 @@ window.addEventListener('pointermove', track);
 document.documentElement.addEventListener('pointerleave', event => {
   if (event.pointerType === 'touch') return;
   // Keep a title reachable after a brief overshoot into browser chrome.
-  if (!detail && !drag && !hint && instructions.hidden && !body.classList.contains('paused') &&
-      (preview || leaning)) {
-    const x = Math.max(-1, Math.min(1, event.clientX * 2 / innerWidth - 1));
-    const y = Math.max(-1, Math.min(1, event.clientY * 2 / innerHeight - 1));
+  if (
+    !detail &&
+    !drag &&
+    !hint &&
+    instructions.hidden &&
+    !body.classList.contains('paused') &&
+    (preview || leaning)
+  ) {
+    const x = Math.max(-1, Math.min(1, (event.clientX * 2) / innerWidth - 1));
+    const y = Math.max(-1, Math.min(1, (event.clientY * 2) / innerHeight - 1));
     if (Math.max(Math.abs(x), Math.abs(y)) === 1) {
-      if (preview && preview.x*x + preview.y*y > .75) return;
-      if (!facing) return previewSide(direction(x,y));
+      if (preview && preview.x * x + preview.y * y > 0.75) return;
+      if (!facing) return previewSide(direction(x, y));
     }
   }
   leave();
@@ -867,54 +1121,65 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // Scrolling belongs to the selected surface, never to navigation.
-window.addEventListener('wheel', event => {
-  if (event.ctrlKey || help.contains(event.target) || drag?.active || view === 'home') return;
-  if (view === bio.id && !bio.classList.contains('revealed')) return event.preventDefault();
-  restore();
-  const surface = view === bio.id ? bio : scrollSurface();
-  if (surface && !surface.contains(event.target)) {
-    event.preventDefault();
-    const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? innerHeight : 1;
-    surface.scrollBy(0, event.deltaY * unit);
-  }
-}, {passive:false});
+window.addEventListener(
+  'wheel',
+  event => {
+    if (event.ctrlKey || help.contains(event.target) || drag?.active || view === 'home') return;
+    if (view === bio.id && !bio.classList.contains('revealed')) return event.preventDefault();
+    restore();
+    const surface = view === bio.id ? bio : scrollSurface();
+    if (surface && !surface.contains(event.target)) {
+      event.preventDefault();
+      const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? innerHeight : 1;
+      surface.scrollBy(0, event.deltaY * unit);
+    }
+  },
+  { passive: false }
+);
 
 let blockClick = false;
 window.addEventListener('pointerdown', event => {
   blockClick = false;
-  // Consume the whole first tap, including a press that straddles the
-  // last frame. It must never open the biography or begin a drag.
-  if (body.classList.contains('arriving')) {
-    if (event.isPrimary && event.button === 0) {
-      blockClick = true;
-      event.preventDefault();
-    }
-    return;
-  }
   if (help.contains(event.target)) return;
   if (pendingEdge) cancelSettle();
   waitForIdle(true);
-  if (!event.isPrimary || event.button !== 0 || view === bio.id || detail || event.shiftKey ||
-      body.classList.contains('paused') || window.visualViewport?.scale > 1 ||
-      event.target.closest('a:not(#enter, .preview, .chapter-index a),button,summary,input,footer')) return;
+  if (
+    !event.isPrimary ||
+    event.button !== 0 ||
+    view === bio.id ||
+    detail ||
+    event.shiftKey ||
+    body.classList.contains('paused') ||
+    window.visualViewport?.scale > 1 ||
+    event.target.closest('a:not(#enter, .preview, .chapter-index a),button,summary,input,footer')
+  )
+    return;
   // Allow text selection in the introduction. Chapter links still need
   // pointer capture so releasing a short drag won't activate the link.
   if (facing && event.pointerType === 'mouse' && event.target.closest('.intro')) return;
   const touchHome = !facing && event.pointerType === 'touch' && handheld.matches;
-  drag = {id:event.pointerId, x:event.clientX, y:event.clientY, from:facing || preview, touchHome,
-    original:preview, overText:!!event.target.closest('section')};
+  drag = {
+    id: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+    from: facing || preview,
+    touchHome,
+    original: preview,
+    overText: !!event.target.closest('section'),
+  };
   // A browser can move a tap onto a nearby link. Use the actual contact
   // point for the outer quarters, leaving the pupil and titles as links.
   if (touchHome && (event.target === home || event.target === enter)) {
-    const side = tappedSide(event, .5);
+    const side = tappedSide(event, 0.5);
     if (side || event.target === home) drag.tap = side; // A central gap dismisses a preview.
   }
 });
 
 // A stroke chooses at most one neighbor. Letting go only holds the preview.
 function pull(event) {
-  const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-  const distance = Math.hypot(dx,dy);
+  const dx = event.clientX - drag.x,
+    dy = event.clientY - drag.y;
+  const distance = Math.hypot(dx, dy);
   const horizontal = Math.abs(dx) > Math.abs(dy);
   if (!drag.active) {
     if (distance < (drag.tap !== undefined ? swipeDistance : 8)) return;
@@ -927,12 +1192,13 @@ function pull(event) {
   // On the landing page a thumb stroke points directly at a preview.
   // Use the same travel on both axes, even on a tall screen.
   if (drag.touchHome) {
-    return previewSide(distance >= swipeDistance ? direction(dx,dy) : drag.original);
+    return previewSide(distance >= swipeDistance ? direction(dx, dy) : drag.original);
   }
-  const x = dx / innerWidth, y = dy / innerHeight;
+  const x = dx / innerWidth,
+    y = dy / innerHeight;
   let target = drag.original;
-  if (Math.hypot(x,y) >= .12) {
-    if (!drag.from) target = direction(x,y);
+  if (Math.hypot(x, y) >= 0.12) {
+    if (!drag.from) target = direction(x, y);
     else {
       const step = horizontal ? -Math.sign(dx) : Math.sign(dy) * (drag.from.x || -1);
       target = at(orbit.indexOf(drag.from) + step);
@@ -954,7 +1220,7 @@ function release(keep) {
 }
 window.addEventListener('pointerup', event => {
   if (drag?.id !== event.pointerId) return;
-  const {active, tap} = drag;
+  const { active, tap } = drag;
   release(true);
   if (!active && tap !== undefined) {
     blockClick = true;
@@ -967,15 +1233,16 @@ window.addEventListener('pointercancel', event => {
 body.addEventListener('lostpointercapture', event => {
   if (event.target === body && drag?.active && drag.id === event.pointerId) release(false);
 });
-document.addEventListener('click', event => {
-  if (body.classList.contains('arriving')) {
-    eye.finishIntro();
-    waitForIdle(true);
-  } else if (!blockClick || !event.detail) return;
-  blockClick = false;
-  event.stopImmediatePropagation();
-  event.preventDefault();
-}, true);
+document.addEventListener(
+  'click',
+  event => {
+    if (!blockClick || !event.detail) return;
+    blockClick = false;
+    event.stopImmediatePropagation();
+    event.preventDefault();
+  },
+  true
+);
 
 pause(reduced.matches);
 showView();

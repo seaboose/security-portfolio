@@ -1,0 +1,22 @@
+{
+  "replay/round.mp4": {
+    "parts": 4,
+    "sha256": "e237661fcd9eb8452823bfd962c30756ffe7fe53da31845a4270de2924571971"
+  },
+  "study/live.mp4": {
+    "parts": 2,
+    "sha256": "966e5b90996e8f592d7782639b60e692a705c7fc66755a6c693540ff155e9fc5"
+  },
+  "study/live.webm": {
+    "parts": 2,
+    "sha256": "e5517aa3c61cb2797d7ee6d18a4799ea3abd3068d1453d4cb01874db1041668e"
+  },
+  "study/script.mp4": {
+    "parts": 2,
+    "sha256": "8cfe4c7e078e32a752d58a322da8ae714c8c6f293e4bd27d85bb0ac4ecf9a0ff"
+  },
+  "study/script.webm": {
+    "parts": 2,
+    "sha256": "f1f0bf57ab9088be16de23ae4116907f83550927b66f092019781dbd0fe220c3"
+  }
+}

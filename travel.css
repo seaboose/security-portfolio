@@ -6,42 +6,85 @@
   pointer-events: none;
   user-select: none;
   white-space: nowrap;
-  font: 500 1em/1 Oxanium, sans-serif;
-  letter-spacing: -.04em;
+  font:
+    500 1em/1 Oxanium,
+    sans-serif;
+  letter-spacing: -0.04em;
   transform-origin: left center;
   translate: 0 -50%;
   text-shadow: 0 4px 9px #000;
 }
 .travelling-title.section-title {
   font-family: Arial, sans-serif;
-  line-height: .96;
-  letter-spacing: -.063em;
+  line-height: 0.96;
+  letter-spacing: -0.063em;
 }
-.section-title span { color: var(--accent) }
-.in-flight { opacity: 0 }
+.section-title span {
+  color: var(--accent);
+}
+/* Keep the real control focused, but paint the label only once even while
+   the eye is adjusting the row's sharpness in response to the pointer. */
+#reading .chapter-index a strong.in-flight,
+#reading .chapters h3.in-flight,
+.in-flight {
+  opacity: 0 !important;
+}
+#reading .chapter-index a strong {
+  font-style: normal;
+}
+.travelling-title.reflow {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#reading .chapter-index strong:not([data-program]),
+.travelling-title.reflow {
+  text-wrap: pretty;
+}
+#reading .chapter-index strong[data-topic],
+#reading .chapters h3[data-topic],
+.travelling-title[data-topic] {
+  display: flex;
+  align-items: center;
+  column-gap: .32em;
+  line-height: 1.06;
+}
+#reading .chapter-index strong[data-topic]::before,
+#reading .chapters h3[data-topic]::before,
+.travelling-title[data-topic]::before {
+  width: 1.18em;
+  height: 1.18em;
+  margin-inline-end: 0;
+  flex: none;
+}
 
-/* Only the article body comes up from depth. The title has its own path.
-   Animation is tied to display so turning past another panel won't replay it. */
+/* Set the destination before measuring it. The index returns as a single
+   stationary surface so the heading never chases an arriving row. */
+section[data-side].chapter-return > :is(.intro, .chapter-index) {
+  animation: overview-arrival .25s .08s backwards ease-out;
+}
+section[data-side]:not(.chapter-return):not([inert]) .intro > p,
+section[data-side]:not(.chapter-return):not([inert]) .chapter-index a {
+  animation: overview-arrival .32s .12s backwards ease-out;
+}
+
+/* No stagger on links inside an article. A nested link to a different
+   title resolves in place rather than borrowing the chapter's label. */
 .chapters article > :not(h3) {
-  animation: article-arrival .3s .35s both cubic-bezier(.18,.65,.27,1);
+  animation: article-arrival .27s .18s backwards cubic-bezier(.18,.65,.27,1);
 }
-.chapters .return { animation: overview-arrival .25s .1s both }
-/* Stagger the overview only after the click. Hidden indexes keep their
-   layout for scroll restoration, but don't spend their animation early. */
-section[data-side]:not([inert]) .intro > p { animation: overview-arrival .3s .22s both }
-section[data-side]:not([inert]) .chapter-index a {
-  animation: article-arrival .35s .2s backwards cubic-bezier(.18,.65,.27,1);
-}
-section[data-side]:not([inert]) .chapter-index a:nth-child(2) { animation-delay: .27s }
-section[data-side]:not([inert]) .chapter-index a:nth-child(3) { animation-delay: .34s }
-section[data-side]:not([inert]) .chapter-index a:nth-child(n+4) { animation-delay: .41s }
-.chapter-index a .emerging [data-shift], .chapter-index a .emerging [data-shift]::after {
-  animation-delay: .27s;
-  animation-fill-mode: backwards;
+.chapters article > h3,
+.chapters .return,
+.chapters .next-step {
+  animation: overview-arrival .22s backwards ease-out;
 }
 @keyframes article-arrival {
-  from { opacity: 0; translate: 0 14px }
+  from {
+    opacity: 0;
+    translate: 0 7px;
+  }
 }
 @keyframes overview-arrival {
-  from { opacity: 0 }
+  from {
+    opacity: 0;
+  }
 }

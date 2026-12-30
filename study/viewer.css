@@ -1,0 +1,799 @@
+* {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  container-type: inline-size;
+  min-width: 0;
+  max-width: 100%;
+  font:
+    16px/1.42 Arial,
+    Helvetica,
+    sans-serif;
+  color: #f5f4f1;
+  text-align: left;
+  letter-spacing: normal;
+  --highlight: #f5f4f1;
+  --secondary: #e2e2df;
+  --ink: #111112;
+  --muted: #c4c4c1;
+  --rule: #49494b;
+  --paper: #f5f4f1;
+  color-scheme: dark;
+}
+[hidden] {
+  display: none !important;
+}
+.deck {
+  background: #171719;
+  border: 1px solid #464648;
+  border-radius: 4px;
+  overflow: hidden;
+}
+button,
+select {
+  border: 1px solid var(--rule);
+  background: #242425;
+  color: inherit;
+  border-radius: 5px;
+  cursor: pointer;
+  font:
+    600 14px/1.3 Arial,
+    Helvetica,
+    sans-serif;
+  padding: 8px 11px;
+  min-height: 35px;
+}
+button:disabled {
+  opacity: 0.43;
+  cursor: default;
+}
+/* Hover and the current recording must stay distinct on touch screens. */
+button:not(:disabled):not([aria-pressed]):hover,
+button[aria-pressed='true'],
+#play {
+  color: var(--ink);
+  background: var(--highlight);
+  border-color: var(--highlight);
+}
+:focus-visible {
+  outline: 3px solid #ffb938;
+  outline-offset: 2px;
+}
+a {
+  color: var(--highlight);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.switch,
+.intro,
+.labels,
+.numbers,
+.transport,
+.tools,
+.chapters,
+.note,
+.credit,
+.eyeline,
+.line,
+.eyeline span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.switch {
+  padding: 11px 15px 0;
+}
+.switch button {
+  border-radius: 6px;
+  min-height: 38px;
+}
+.switch button[aria-pressed='false']:hover {
+  border-color: var(--highlight);
+  background: #303031;
+}
+.switch button:last-child {
+  margin-left: auto;
+}
+.intro,
+.credit,
+.tools,
+.transport {
+  padding: 10px 16px;
+}
+.intro,
+.credit,
+.line,
+.eyeline {
+  justify-content: space-between;
+}
+#method {
+  font-size: 15px;
+  color: #e1e1df;
+  max-width: 80ch;
+}
+small,
+output,
+.line,
+.label,
+.numbers,
+.credit b {
+  font:
+    14px/1.42 Consolas,
+    monospace;
+}
+#route,
+.transport output,
+.tools label {
+  white-space: nowrap;
+}
+#route,
+.credit {
+  color: var(--muted);
+}
+.labels,
+.numbers {
+  gap: 0;
+  background: #0b0b0b;
+}
+.labels span,
+.numbers span {
+  width: 43.36%;
+  padding: 7px 15px;
+  font-weight: 600;
+  color: var(--highlight);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.labels span + span,
+.numbers span + span {
+  width: 56.64%;
+  color: var(--secondary);
+  border-left: 1px solid var(--rule);
+}
+.labels i {
+  background: currentColor;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.labels span + span i {
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+.labels em {
+  color: #c4c4c1;
+  font:
+    14px Arial,
+    Helvetica,
+    sans-serif;
+  margin-left: 7px;
+}
+.film {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1130/360;
+  background: #0b0b0b;
+  cursor: pointer;
+}
+video {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#center {
+  position: absolute;
+  top: 50%;
+  left: 43.36%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 58px;
+  height: 58px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0;
+  border: 3px solid #ffffff;
+  box-shadow: 0 5px 26px #04182780;
+}
+#center svg {
+  display: block;
+  margin: auto;
+}
+#center:hover {
+  background: var(--highlight);
+}
+.numbers span {
+  font-weight: 400;
+  color: var(--muted);
+}
+.numbers span + span {
+  color: var(--muted);
+}
+.numbers b {
+  color: var(--highlight);
+  font-size: 17px;
+}
+.numbers span + span b {
+  color: var(--secondary);
+}
+.numbers b + b {
+  margin-left: 15px;
+}
+.numbers .lost {
+  background: #8f372e;
+  border-radius: 4px;
+  padding: 0 5px;
+  color: #fff !important;
+}
+.transport {
+  padding-bottom: 3px;
+}
+#timing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  justify-content: space-between;
+  padding: 5px 15px;
+  font:
+    13px/1.4 Consolas,
+    monospace;
+  color: #cececb;
+  border-bottom: 1px solid var(--rule);
+}
+#map,
+#game {
+  display: none;
+}
+#timing .cadence {
+  flex-basis: 100%;
+  color: var(--muted);
+  font: 13px/1.4 Arial, Helvetica, sans-serif;
+  text-wrap: pretty;
+}
+.rail {
+  position: relative;
+  flex: 1;
+  height: 30px;
+  min-width: 70px;
+}
+.rail canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.rail input {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  margin: 0;
+  width: 100%;
+  height: 24px;
+  cursor: pointer;
+}
+input {
+  accent-color: var(--highlight);
+}
+#seconds {
+  width: 7ch;
+}
+#expand {
+  font:
+    22px/1 Arial,
+    Helvetica,
+    sans-serif;
+  padding: 6px 11px;
+}
+#play {
+  min-width: 78px;
+}
+.tools {
+  gap: 6px;
+  padding-top: 4px;
+  font-size: 14px;
+}
+.tools button {
+  font-size: 13px;
+  padding: 5px 10px;
+  min-height: 32px;
+}
+.tools #moment {
+  border-color: transparent;
+  background: transparent;
+  color: var(--secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tools #moment:hover {
+  text-decoration-thickness: 2px;
+}
+.tools label {
+  cursor: pointer;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tools label input {
+  width: 17px;
+  height: 17px;
+}
+.chapters {
+  padding: 0 15px;
+  gap: 0;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--rule);
+  background: #151516;
+}
+.chapters button {
+  background: none;
+  border-radius: 0;
+  flex: auto;
+  font-weight: 500;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: #dcdcd9;
+  padding: 10px 6px;
+}
+.chapters button[aria-pressed='true'],
+.chapters button:hover:not(:disabled) {
+  border-color: var(--highlight);
+  color: var(--highlight);
+  background: #303031;
+}
+.note {
+  background: var(--paper);
+  color: #151515;
+  gap: 5%;
+  align-items: start;
+  padding: 20px 25px;
+  min-height: 203px;
+}
+.body {
+  width: 58%;
+  min-width: 0;
+}
+.eyeline small {
+  color: #383837;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 13px;
+}
+.eyeline span {
+  gap: 6px;
+}
+.eyeline button {
+  color: #151515;
+  min-height: 30px;
+  padding: 3px 8px;
+  font-size: 17px;
+  background: none;
+  border-color: #b8b8b5;
+}
+h3 {
+  font:
+    400 clamp(23px, 3cqw, 32px)/1.08 'Times New Roman',
+    Times,
+    serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  margin: 5px 0 10px;
+}
+p {
+  font-size: clamp(16px, 1.58cqw, 18px);
+  line-height: 1.45;
+  margin: 0;
+}
+.support {
+  width: 37%;
+  align-self: center;
+}
+#log {
+  border-top: 2px solid #292929;
+}
+.line,
+.label {
+  padding: 7px 1px;
+  border-bottom: 1px solid #d3d3d0;
+  font-size: 15px;
+}
+.label {
+  color: #383837;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 13px;
+}
+.line span + span {
+  font-weight: bold;
+  text-align: right;
+}
+#chart {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #383837;
+  text-decoration: none;
+}
+#chart > span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#mini {
+  color: #121212;
+  margin-bottom: 9px;
+  font-size: 15px;
+}
+#mini .line {
+  font-size: 14px;
+  border: 0;
+  padding: 4px 0 2px;
+}
+#mini svg {
+  display: block;
+  width: 100%;
+  background: #dededb;
+  border-radius: 3px;
+}
+.credit {
+  font-size: 14px;
+}
+.credit b {
+  color: #f5f4f1;
+}
+.credit a {
+  white-space: nowrap;
+}
+#fail {
+  padding: 15px;
+  color: #ffe3c1;
+}
+#deck:fullscreen {
+  height: 100%;
+  overflow: auto;
+  border-radius: 0;
+}
+#deck:fullscreen .pair {
+  width: min(100%, 151vh);
+  margin: auto;
+}
+@container (max-width:860px) {
+  .switch {
+    gap: 6px;
+  }
+  .switch button {
+    font-size: 14px;
+    padding: 7px 9px;
+  }
+  .intro {
+    align-items: start;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 64px;
+  }
+  .note {
+    gap: 3%;
+    padding: 17px;
+  }
+  .body {
+    width: 56%;
+  }
+  .support {
+    width: 41%;
+  }
+  .labels em {
+    font-size: 12px;
+  }
+  .chapters button {
+    font-size: 13px;
+  }
+  .chapters {
+    padding: 0 5px;
+  }
+  .credit {
+    font-size: 13px;
+  }
+  .numbers span {
+    padding: 5px 12px;
+  }
+}
+@container (max-width:640px) {
+  .switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 8px 8px 0;
+    gap: 5px;
+  }
+  .switch button:last-child {
+    margin-left: 0;
+  }
+  .switch button {
+    min-height: 37px;
+    padding: 4px;
+  }
+  .intro {
+    padding: 8px 10px;
+    min-height: 0;
+  }
+  #method {
+    font-size: 14px;
+  }
+  #route {
+    font-size: 12px;
+  }
+  .labels span,
+  .numbers span {
+    padding: 7px 8px;
+    font-size: 14px;
+    gap: 5px;
+  }
+  .labels em {
+    display: none;
+  }
+  .numbers span {
+    display: block;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .numbers b {
+    font-size: 13px;
+  }
+  .numbers b + b {
+    margin-left: 4px;
+  }
+  #center {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #fff;
+  }
+  #center svg {
+    width: 19px;
+    height: 19px;
+  }
+  .transport,
+  .tools {
+    padding: 6px 8px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .transport output {
+    font-size: 12px;
+  }
+  #seconds {
+    width: 6ch;
+  }
+  .rail {
+    order: -1;
+    flex-basis: 100%;
+    height: 26px;
+  }
+  #speed {
+    margin-left: auto;
+    padding: 6px;
+    font-size: 13px;
+  }
+  #expand {
+    padding: 5px 8px;
+  }
+  #play {
+    min-width: 62px;
+    padding: 6px;
+  }
+  .tools {
+    padding-top: 2px;
+  }
+  .tools label {
+    font-size: 13px;
+    margin-left: 0;
+  }
+  .tools button {
+    padding: 5px 7px;
+  }
+  .chapters {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .chapters button {
+    font-size: 12px;
+    padding: 8px 2px;
+  }
+  .note {
+    display: block;
+    padding: 14px;
+  }
+  .body,
+  .support {
+    width: auto;
+  }
+  .support {
+    margin-top: 14px;
+  }
+  .line,
+  .label {
+    font-size: 13px;
+    padding: 5px 1px;
+  }
+  .credit {
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .credit b {
+    font-size: 13px;
+  }
+  .eyeline small {
+    font-size: 12px;
+  }
+  .eyeline button {
+    min-height: 34px;
+    padding: 4px 9px;
+  }
+}
+@container (max-width:365px) {
+  .tools button {
+    font-size: 12px;
+  }
+  .chapters {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .switch button {
+    font-size: 13px;
+  }
+  .numbers span {
+    font-size: 11px;
+  }
+  .numbers b {
+    font-size: 12px;
+  }
+}
+
+@container (max-width:570px) {
+  .pair {
+    display: grid;
+    grid-template-columns: 35% 65%;
+    grid-template-rows: 32px auto 32px auto;
+    background: #0b0b0b;
+  }
+  .labels,
+  .numbers,
+  .film {
+    display: contents;
+  }
+  .labels span,
+  .labels span + span,
+  .numbers span,
+  .numbers span + span {
+    width: auto;
+    padding: 3px 7px;
+    white-space: nowrap;
+    border: 0;
+  }
+  .labels span {
+    grid-area: 3/1;
+  }
+  .labels span + span {
+    grid-area: 1/1;
+  }
+  .numbers span {
+    grid-area: 3/2;
+    align-self: center;
+    text-align: right;
+  }
+  .numbers span + span {
+    grid-area: 1/2;
+  }
+  #map {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: clamp(144px, 55cqw, 246px);
+    grid-area: 4/1/5/3;
+    justify-self: center;
+    cursor: pointer;
+  }
+  video,
+  #game {
+    grid-area: 2/1/3/3;
+    width: 100%;
+    aspect-ratio: 16/9;
+    height: auto;
+    object-fit: cover;
+    object-position: right;
+    cursor: pointer;
+    min-width: 0;
+  }
+  #game {
+    display: block;
+    z-index: 1;
+    pointer-events: none;
+  }
+  #center {
+    z-index: 2;
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    grid-area: 2/1/3/3;
+    align-self: end;
+    justify-self: start;
+    margin: 10px;
+  }
+  #timing {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  #timing .cadence {
+    font-size: 12px;
+  }
+  .tools label {
+    font-size: 12px;
+  }
+}
+
+#swap {
+  color: #252525;
+  border-color: #6f6f6d;
+  background: transparent;
+  margin-top: 10px;
+}
+#swap:hover:not(:disabled) {
+  color: #fff;
+  background: #252525;
+}
+.pair {
+  scroll-margin-top: 14px;
+}
+
+@media (pointer: coarse) {
+  .tools button,
+  .eyeline button,
+  .transport button,
+  .switch button,
+  .chapters button {
+    min-height: 40px;
+  }
+  .eyeline button {
+    min-width: 40px;
+  }
+}
+
+/* At the portfolio's narrowest reading width, put the lives and damage
+   on separate lines so the counter remains legible on a small phone. */
+@container (max-width: 275px) {
+  .pair {
+    grid-template-columns: 43% 57%;
+    grid-template-rows: auto auto auto auto;
+  }
+  .numbers span,
+  .numbers span + span {
+    white-space: normal;
+  }
+  .labels span,
+  .labels span + span {
+    font-size: 12px;
+  }
+  .switch button {
+    overflow-wrap: anywhere;
+  }
+  .eyeline small {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Only the embedded recording moves the frame controls above the images. */
+.film-steps {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  padding: 9px 8px;
+  font-variant-numeric: tabular-nums;
+}
+.film-steps button { font-size: 14px; padding-inline: 12px; min-height: 42px; }
+.film-steps #seconds { width: 8ch; text-align: center; white-space: nowrap; }
+@container (max-width: 300px) {
+  .film-steps { gap: 5px; font-size: 14px; }
+  .film-steps button { padding-inline: 6px; }
+}
