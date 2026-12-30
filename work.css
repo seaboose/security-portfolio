@@ -1425,6 +1425,101 @@ body:not(.paused) #folder-fibers .lit:not(.growing) path:last-child {
     gap: 0;
   }
 }
+/* The index covers all writeups, including those outside the current filter. */
+.software-index {
+  width: 100%;
+  margin: 1em 0 2em;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font: 15px/1.4 var(--ui);
+}
+.software-index tr {
+  border-bottom: 1px solid var(--divider);
+}
+.software-index :is(th, td) {
+  text-align: left;
+  vertical-align: baseline;
+  padding: 0.65em 0;
+}
+.software-index thead th {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.software-index thead th:first-child {
+  width: 25%;
+}
+.software-index tr > :nth-child(2) {
+  width: 13%;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.software-index tbody th {
+  color: var(--ink);
+  font-weight: 600;
+}
+.software-index td div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.1em;
+}
+.software-index a {
+  display: inline-flex;
+  align-items: center;
+  margin: -4px 0;
+  padding: 6px 0;
+  min-height: 30px;
+  color: var(--copy);
+  text-decoration: underline;
+  text-decoration-color: var(--divider);
+  text-underline-offset: 0.21em;
+}
+.software-index a:is(:hover, :focus-visible) {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+.software-index a:focus-visible {
+  outline-offset: 1px;
+}
+.puzzles .issue-heading {
+  text-wrap: balance;
+  line-height: 1.22;
+}
+.puzzles .issue-intro {
+  margin: 0 0 1.25em;
+}
+.software-issues summary strong {
+  text-wrap: pretty;
+}
+.software-issues summary::after {
+  flex: none;
+}
+@container (width < 520px) {
+  .software-index {
+    font-size: 14px;
+  }
+  .software-index thead th:first-child {
+    width: 32%;
+  }
+  .software-index tr > :nth-child(2) {
+    width: 18%;
+  }
+  .software-index td div {
+    gap: 0 1em;
+  }
+  .software-index td:last-child, .software-index th:last-child {
+    padding-left: 0.6em;
+  }
+  .software-index tbody th {
+    font-size: 14px;
+  }
+  .software-index a {
+    line-height: 1.35;
+    margin-block: 0;
+    min-height: 36px;
+  }
+}
 .puzzle-log .puzzle-question {
   margin-top: 1.4em;
   color: var(--ink);

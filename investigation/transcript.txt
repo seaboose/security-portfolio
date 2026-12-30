@@ -1,35 +1,35 @@
 SURGE / INVESTIGATION WALKTHROUGH
 
 00:00 — Start
-Two runs used different walking speeds.
-I scripted the same one-minute test twice and raised the walking speed in one run.
+Walking speed in two scripted runs.
+Both runs use the same script and starting position, but the character walks faster in the second run.
 Survive · 60 seconds per run · Seed 1337
 
 00:12 — Replay
-The recording links a warning to a step.
-I used the timeline to find the moment when the character moved farther than the rule allowed.
+Speed warnings on the timeline.
+Selecting a warning shows the two recorded positions and the time between them.
 2,078 source records
 
 00:37 — Inspect
 The step ended at 20.006 seconds.
-Over 33.334 milliseconds the character covered 20 cm, about 3.83 cm beyond the 16.17 cm allowed.
+Over 33.334 milliseconds the positions differed by 20 cm. The rule allowed 16.167 cm.
 Observed 20.000 cm
 Allowed 16.167 cm
 Records 689 and 692 · 33.334 ms apart
 
 00:50 — Explain
 The step exceeded the limit by 3.83 cm.
-The positions measure the excess distance. They leave the reason for it open.
+Two positions establish the minimum distance traveled, but they cannot identify who controlled the character.
 Evidence item E1
 
 01:20 — Export
-The first evidence link opens both positions.
-Select E1 in the exported report to check the distance and elapsed time.
+Evidence in the exported report.
+Select E1 to check both positions and the elapsed time.
 Portable HTML report
 Draft · awaiting review
 
 01:40 — Compare
-At normal speed, 53 intervals went unchecked.
-Surge raised no warnings at normal speed. At the higher speed it flagged 94 intervals and couldn’t assess another 44.
+Intervals excluded from the comparison.
+At normal speed Surge flagged no intervals and skipped 53. At the higher speed it flagged 94 and skipped 44.
 Increased speed · 94 alerts · 44 unknown intervals
 Normal speed · 0 alerts · 53 unknown intervals

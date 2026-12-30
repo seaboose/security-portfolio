@@ -13,7 +13,7 @@ import {
   RingGeometry,
   CanvasTexture,
   DoubleSide,
-} from './assets/vendor/three-eye.js?v=71b0d52630ca';
+} from './assets/vendor/three-eye.js?v=263527307a25';
 
 const frame = `
   uniform vec2 gaze, inertia;
@@ -163,7 +163,7 @@ const irisFragment = `
 `;
 
 // The same inverse mapping as createPigmentSheet in silver.js. Move the
-// print inside the fixed silhouette, tapering shear to zero at its edge.
+// print inside the fixed silhouette, letting the edge slide along its tangent.
 const bandVertex = `
   uniform vec2 outerShear, outerFold;
   uniform sampler2D silverPrint;
@@ -173,7 +173,8 @@ const bandVertex = `
     float weight = 1.-smoothstep(.52,.99,length(field));
     vec2 tangent = vec2(-field.y,field.x);
     vec2 offset = outerShear + tangent*outerFold.x - field*outerFold.y;
-    pigmentUV = .5 + .497*(field-weight*offset);
+    float slide = (1.-weight)*(.18*dot(tangent,outerShear)+.6*outerFold.x);
+    pigmentUV = .5 + .497*(field-weight*offset-tangent*slide);
     float ridge = texture2D(silverPrint,pigmentUV).g;
     float depth = -.087 + weight*(.047*ridge + .087*dot(field,outerShear));
     gl_Position = projectionMatrix*modelViewMatrix*vec4(field*(1.-depth*.25),depth,1.);
@@ -192,13 +193,13 @@ const bandFragment = `
     float dv = texture2D(silverPrint,pigmentUV+stepUV.yx).g - texture2D(silverPrint,pigmentUV-stepUV.yx).g;
     float exposure = .815 + 1.36*dot(field,outerShear);
     float diffuse = .64*dot(vec2(du,dv),vec2(.07,-.11)+outerShear);
-    float opacity = .96*smoothstep(.32,.49,r)*(1.-smoothstep(.813,.958,r));
+    float opacity = .96*smoothstep(.32,.49,r)*(1.-smoothstep(.879,.958,r));
     gl_FragColor = vec4(vec3(pigment*exposure+diffuse),opacity);
   }
 `;
 
-// Each strand shares a moving root with the iris. Only anchors inside
-// the fixed perimeter shift tangentially with the pigmented band.
+// Each strand shares a moving root with the iris. The fibers at
+// the perimeter follow the pigmented band without stretching the silhouette.
 const fiberVertex =
   frame +
   `
@@ -222,7 +223,7 @@ const fiberVertex =
     vec2 radial = normalize(anchor.xy);
     vec2 tangentRoot = vec2(-radial.y,radial.x);
     float freedom = 1.-smoothstep(.82,.995,length(anchor.xy));
-    float shear = (dot(tangentRoot,outerShear)+outerFold.x)*.36*freedom;
+    float shear = (dot(tangentRoot,outerShear)+outerFold.x)*(.17+.19*freedom);
     float squeeze = dot(radial,outerShear);
     vec3 end = vec3(anchor.xy + tangentRoot*shear,-.055+.06*sin(phi));
     float strain = length(end-start)/(length(anchor.xy-axis*strand.x)+.01);
@@ -238,7 +239,7 @@ const fiberVertex =
     float drag = .105*(1.+slackness*1.7);
     vec2 delay = rebound-inertia;
     vec2 trail = inertia + delay*(.69*(1.-depth)+.24*t);
-    float bowing = .18+slack*1.36;
+    float bowing = .18+slack*.94;
     float bend = (strand.y + anchor.w*(t-.4))*bowing + slack*(.021*ripple+.012*floatDrift);
     float spring = shear*.64 + squeeze*.084*sin(phi);
     bend += spring*t;
@@ -297,7 +298,7 @@ const fiberFragment = `
     float flank = smoothstep(.02,.62,abs(dot(n,view)));
     vec3 color = base*response.y*exposure*(.44+.56*flank) + vec3(.22,.95,1.)*response.z;
     float membrane = 1.-smoothstep(.88,.986,length(world.xy)*4./(4.-world.z));
-    float opacity = tips*.9*membrane;
+    float opacity = tips*.38*membrane;
     // A fully faded tip must not write depth over the bundle behind it.
     if (opacity<.012) discard;
     gl_FragColor = vec4(vec3(dot(color,vec3(.2,.7,.1))*1.24),opacity);

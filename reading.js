@@ -335,6 +335,47 @@ connectFolders();
 // Navigation may replace the static links only after the reader has initialized.
 const readingReady = true;
 
+// Count a tool once per writeup. The score table is the source for both names and credits.
+function indexCrackmeTools(rows) {
+  const index = document.querySelector('.software-index');
+  const tools = new Map();
+  for (const { entry } of rows) {
+    const summary = entry.querySelector('summary');
+    // Keep a stable destination for a new score row even before it has a named anchor.
+    if (!summary.id) {
+      const original = entry.querySelector('a[href^="https://crackmes.one/crackme/"]');
+      summary.id = 'crackme-' + original.pathname.split('/').filter(Boolean).pop();
+    }
+    summary.dataset.stop = '';
+    const title = summary.querySelector('.case-name strong').textContent.trim();
+    const names = entry.querySelectorAll('.case-tools > span:not(:first-child, .separator)');
+    for (const name of names) {
+      const tool = name.textContent.trim();
+      if (!tools.has(tool)) tools.set(tool, new Map());
+      tools.get(tool).set(summary.id, title);
+    }
+  }
+
+  const byCount = ([a, first], [b, second]) => second.size - first.size || a.localeCompare(b, 'en');
+  for (const [tool, cases] of [...tools].sort(byCount)) {
+    const row = index.tBodies[0].insertRow();
+    const heading = document.createElement('th');
+    heading.scope = 'row';
+    heading.textContent = tool;
+    row.append(heading);
+    row.insertCell().textContent = String(cases.size);
+    const titles = document.createElement('div');
+    row.insertCell().append(titles);
+    for (const [id, name] of cases) {
+      const link = document.createElement('a');
+      link.href = '#' + id;
+      link.textContent = name;
+      titles.append(link);
+    }
+  }
+  index.hidden = !tools.size;
+}
+
 // Filter the dated writeups. Keep the lifetime score and tool notes independent.
 function setupCrackmeFilters() {
   const filters = document.querySelector('.score-filters');
@@ -372,8 +413,32 @@ function setupCrackmeFilters() {
     filterCases();
     levels.focus({ preventScroll: true });
   });
+  indexCrackmeTools(rows);
   filters.hidden = false;
   filterCases();
+
+  // Restoring the disclosure state keeps the same link under the reader on Back.
+  return {
+    snapshot() {
+      return {
+        level: levels.value,
+        topic: topics.value,
+        expanded: rows.map(row => row.entry.open),
+      };
+    },
+    restore(saved, target) {
+      if (saved) {
+        levels.value = saved.level;
+        topics.value = saved.topic;
+        rows.forEach((row, i) => { row.entry.open = saved.expanded[i]; });
+        filterCases();
+      }
+      if (target?.closest('#solve-list details[hidden]')) {
+        levels.value = topics.value = '';
+        filterCases();
+      }
+    },
+  };
 }
 
-setupCrackmeFilters();
+const crackmeList = setupCrackmeFilters();

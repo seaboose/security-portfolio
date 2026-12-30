@@ -27,12 +27,12 @@ function showScoreTrials(article, sessions) {
   const answer = article.querySelector('#trial-answer');
   const cases = article.querySelector('#trial-cases');
   const explanations = {
-    match: 'The game received a match before the deadline and held the point back.',
-    late: 'I delayed the report. Insight finished the scan before the deadline, but the game had already awarded the point by the time the result arrived.',
-    collision: 'The look-alike stored the matching bytes as ordinary data. The revised rule left it alone.',
-    clean: 'The comparison file didn’t match. The game awarded the point as scheduled.',
+    match: 'The match reached the game before the scoring deadline.',
+    late: 'Insight finished scanning before the deadline. The delayed report arrived after the game settled the score.',
+    collision: 'The revised rule excluded a harmless file that contained the same bytes as ordinary data.',
+    clean: 'The comparison file didn’t match.',
     error:
-      'When the scan failed, the game awarded the point under the rule I’d chosen. The file remained unclassified.',
+      'The scoring rule allowed play to continue after a scan error. The file remained unclassified.',
   };
   let rows, current;
   const byRepeat = (a, b) => a.repetition - b.repetition;
@@ -92,7 +92,7 @@ function showScoreTrials(article, sessions) {
         if (button.hasAttribute('aria-pressed')) button.setAttribute('aria-pressed', String(button === pick));
       }
       const feedback =
-        pick.value === 'reveal' ? '' : Number(pick.value) === awarded ? 'Right. ' : 'Other way around. ';
+        pick.value === 'reveal' ? '' : Number(pick.value) === awarded ? 'Correct. ' : 'The recorded outcome differs. ';
       answer.textContent =
         feedback +
         (awarded ? 'Point awarded (+1). ' : 'Point withheld (+0). ') +

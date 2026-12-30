@@ -610,8 +610,6 @@ h3,
 .chapter-index strong,
 .chapters article > h3,
 .preview strong,
-.travelling-title,
-.travelling-title.section-title,
 .evidence-list strong,
 #fallback h1 {
   font-family: var(--display);
@@ -626,7 +624,6 @@ h3,
   letter-spacing: 0.015em;
 }
 section :is(h3, p),
-.travelling-title,
 .preview strong,
 body[data-side] .preview strong {
   text-shadow: none;

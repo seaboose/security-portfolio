@@ -67,6 +67,16 @@
       root.innerHTML = template;
       const $ = id => root.getElementById(id),
         find = sel => root.querySelector(sel);
+      // Until the responsive styles load, keep the original link available.
+      // The unstyled game canvas alone would be 640px wide on a phone.
+      const fallback = document.createElement('slot');
+      root.append(fallback);
+      $('deck').hidden = true;
+      find('link').addEventListener('load', () => {
+        fallback.remove();
+        $('deck').hidden = false;
+      }, { once: true });
+
       const movie = find('video'),
         scene = find('.film'),
         rail = find('.rail canvas'),

@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self' 'sha256-JN0cxHSkWByeBIoxkOzCHo5b7fk9S6uBL2mDcCU31MQ='"><meta name="referrer" content="no-referrer">
-  <meta name="portfolio-release" content="71b0d52630ca">
+  <meta name="portfolio-release" content="263527307a25">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <title>Sebastian Marquez · Information security resume</title>
   <meta name="description" content="Sebastian Marquez, Information Security master’s student at Cal Poly Pomona focused on detection engineering and reverse engineering.">
-  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=71b0d52630ca">
+  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=263527307a25">
   <link rel="preload" href="fonts/Oxanium.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
@@ -118,15 +118,15 @@
       .row { gap: 2pt 7pt }
     }
   </style>
-  <link rel="stylesheet" media="screen" href="silver-pages.css?v=71b0d52630ca">
-  <script src="silver-theme.js?v=71b0d52630ca"></script>
-  <link rel="stylesheet" href="programs.css?v=71b0d52630ca" media="screen">
+  <link rel="stylesheet" media="screen" href="silver-pages.css?v=263527307a25">
+  <script src="silver-theme.js?v=263527307a25"></script>
+  <link rel="stylesheet" href="programs.css?v=263527307a25" media="screen">
 </head>
 <body>
   <nav aria-label="Resume navigation">
     <a href="index.html#resume"><span aria-hidden="true">← </span>Interactive resume</a>
-    <a href="assets/sebastian-marquez-resume.pdf?v=71b0d52630ca" download aria-label="PDF resume download">PDF <span aria-hidden="true">↓</span></a>
-    <a href="assets/sebastian-marquez-resume.docx?v=71b0d52630ca" download aria-label="Word resume download">Word <span aria-hidden="true">↓</span></a>
+    <a href="assets/sebastian-marquez-resume.pdf?v=263527307a25" download aria-label="PDF resume download">PDF <span aria-hidden="true">↓</span></a>
+    <a href="assets/sebastian-marquez-resume.docx?v=263527307a25" download aria-label="Word resume download">Word <span aria-hidden="true">↓</span></a>
   </nav>
   <main>
     <header>
@@ -138,7 +138,7 @@
         <a href="https://github.com/seaboose">GitHub</a>
         <a href="https://www.linkedin.com/in/smarquez-infosec/">LinkedIn</a>
       </div>
-      <p class="summary">I study Information Security at Cal Poly Pomona. I build tools to investigate recorded events and analyze compiled code. My research grew out of competitive gaming and an interest in how to tell who was at the controls.</p>
+      <p class="summary">I study Information Security at Cal Poly Pomona and build Windows tools for telemetry analysis and reverse engineering. Competitive gaming led me to research AI detection in gameplay recordings.</p>
     </header>
     <section>
       <h2>Education</h2>
@@ -150,7 +150,7 @@
             <span class="date">Expected June 2028</span>
           </div>
           <p>Completed Fundamentals of IT Auditing and Managing Software Defined Networks.</p>
-          <p>My <a href="assets/cpp-genai-audit.pdf?v=71b0d52630ca#page=10">audit</a> found that the university’s AI guidelines described a review without saying when to request one.</p>
+          <p>My <a href="assets/cpp-genai-audit.pdf?v=263527307a25#page=10">audit</a> found that the university’s AI guidelines omitted the criteria for requesting a review.</p>
         </article>
         <article>
           <div class="row">
@@ -170,22 +170,22 @@
       <div>
         <article>
           <h3><a href="index.html#surge" data-program="surge">Surge</a> · Telemetry analysis · Windows</h3>
-          <p>I built Surge to trace warnings back to recorded events. My <a href="surge.html#systems-evidence">C++ collector</a> compares code in memory with a Windows library on disk. In Python, I checked a <a href="index.html#walking">speed warning</a> against positions recorded by a game I made.</p>
-          <p>My game can withhold a point when a file scan finds a match. In <a href="index.html#timing">100 controlled trials</a>, I tested its deadline. The game awarded the point in all 20 trials where I delayed the report, even though the scan finished on time.</p>
+          <p>I wrote a <a href="surge.html#systems-evidence">C++ collector</a> that compares selected bytes in a loaded DLL with the file on disk. My Python checks trace <a href="index.html#walking">movement alerts</a> to recorded positions and timestamps.</p>
+          <p>I tested file scan reporting in Survive, my Unreal Engine game, across <a href="index.html#timing">100 controlled trials</a>. A match blocked scoring in all 20 trials with prompt reports and in none of the 20 with delayed reports. All 40 scans finished on time.</p>
         </article>
         <article>
           <h3><a href="index.html#insight" data-program="insight">Insight</a> · Reverse engineering</h3>
-          <p>I used Insight to trace the <a href="index.html#harness">instructions that determine when my character can dash again</a>. Qwen3 8B read the comparison backwards in both compiled versions of the timer. It passed 3 of 9 checks in each build because both rules allow a dash at the exact deadline.</p>
+          <p>Insight maps x64 instructions to file offsets and bytes in Windows executables. My Python tests showed that Qwen3 8B read a timer comparison backward in both C++ builds. It passed 3 of 9 checks per build, all at the deadline.</p>
         </article>
         <article>
-          <h3><a href="index.html#parallax" data-program="parallax">Parallax</a> · Code obfuscation and model evaluation</h3>
-          <p>I compare how AI models interpret obfuscated code across attempts. One model predicted all 256 outputs correctly. After seeing eight passing tests, it missed 80. With one answer per condition, I can’t tell whether the feedback caused the change.</p>
+          <h3><a href="index.html#parallax" data-program="parallax">Parallax</a> · Code obfuscation and <a href="index.html#harness">model evaluation</a></h3>
+          <p>Parallax benchmarks neural networks and local language models on obfuscated code. It measures training and inference time and scores model predictions against the outputs of compiled C++ programs.</p>
         </article>
       </div>
     </section>
     <section>
       <h2><a href="index.html#lab">Home lab</a></h2>
-      <p>I connected Windows and Ubuntu virtual machines in VirtualBox. I set up Active Directory, DNS and DHCP on Windows Server and used Ansible over SSH to administer Ubuntu Server.</p>
+      <p>I run four virtual machines on a private VirtualBox network. I configured Active Directory, DNS and DHCP on Windows Server and administer Ubuntu Server with Ansible over SSH.</p>
     </section>
     <section>
       <h2>Event security experience</h2>

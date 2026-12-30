@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self' 'sha256-NuVj7p21B77nCqJSIYqwfyie6DLRvVUul/lyCx5Fg3I='"><meta name="referrer" content="no-referrer">
-  <meta name="portfolio-release" content="71b0d52630ca">
+  <meta name="portfolio-release" content="263527307a25">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Surge | Checking a 20 cm step against the recording</title>
-  <link rel="icon" type="image/png" sizes="64x64" href="../iris.png?v=71b0d52630ca">
+  <link rel="icon" type="image/png" sizes="64x64" href="../iris.png?v=263527307a25">
   <style>
     @font-face {
       font-family: Oxanium;
@@ -65,10 +65,10 @@
       .chapter-list { grid-template-columns: repeat(2, 1fr) }
     }
   </style>
-  <script src="chapters.js?v=71b0d52630ca" defer></script>
-  <link rel="stylesheet" media="screen" href="../silver-pages.css?v=71b0d52630ca">
-  <script src="../silver-theme.js?v=71b0d52630ca"></script>
-  <link rel="stylesheet" href="../programs.css?v=71b0d52630ca" media="screen">
+  <script src="chapters.js?v=263527307a25" defer></script>
+  <link rel="stylesheet" media="screen" href="../silver-pages.css?v=263527307a25">
+  <script src="../silver-theme.js?v=263527307a25"></script>
+  <link rel="stylesheet" href="../programs.css?v=263527307a25" media="screen">
 </head>
 <body id="recorded-tour">
   <header>
@@ -78,8 +78,8 @@
   <main>
     <div class="intro">
       <p class="label" data-program="surge">Surge · Recorded in v0.4.4 · Replayed in v0.4.5</p>
-      <h1>One step behind a speed warning</h1>
-      <p>I built a game called Survive so I could give Surge, my recording analysis app, a round I knew a program had played. In this test I ran one script twice and turned up the walking speed the second time. Surge flagged 94 intervals in the faster run. At 0:37 in the video, the game clock reads 20.006 seconds. The <b>Inspect</b> chapter opens at that step.</p>
+      <h1>Walking speed in the Surge replay</h1>
+      <p>Surge flagged 94 intervals in the faster of two scripted runs in Survive. Both used the same starting conditions. Open <b>Inspect</b> at 0:37 in the video to see the readings for one warning at 20.006 seconds on the game clock.</p>
     </div>
     <div class="player" id="compare">
       <div>
@@ -98,8 +98,8 @@
       </aside>
     </div>
     <section class="resources" aria-labelledby="evidence">
-      <h2 id="evidence">Records 689 and 692 put the step 3.83 cm over the limit</h2>
-      <p>In the November 4 report, <a href="evidence/v0.4.5/demonstration-report.html#E1">open E1, the first item of evidence</a>. The two readings are 33.334 milliseconds apart. At walking speed the character could have covered 16.167 cm. I don’t know the exact path between the readings, but even a straight line measures 20.000 cm. That puts the step at least 3.83 cm over the limit. The measurements alone can’t tell me who was at the controls.</p>
+      <h2 id="evidence">Distance between records 689 and 692</h2>
+      <p>The November 4 report lists both positions under <a href="evidence/v0.4.5/demonstration-report.html#E1">E1, the first item of evidence</a>. In 33.334 milliseconds the walking rule allowed 16.167 cm. Even the straight line between those positions measures 20.000 cm, at least 3.83 cm over the limit. The positions alone cannot identify who was at the controls.</p>
       <div class="links">
         <a href="evidence/v0.4.5/demonstration-report.html">Draft report</a>
         <a href="evidence/demonstration-verification.json">Evidence checks (JSON)</a>
@@ -108,7 +108,7 @@
       </div>
       <details>
         <summary>Compare the earlier trial on November 1</summary>
-        <p>E1 means the first item in a particular report. I also had a warning called <a href="evidence/report.html#E1">E1 on November 1</a>. Check the game clock before comparing the two. That one came at 20.002 seconds, between records 677 and 680.</p>
+        <p>Each report numbers its own evidence. The <a href="evidence/report.html#E1">November 1 report</a> assigns E1 to a different interval, between records 677 and 680 at 20.002 seconds.</p>
         <div class="links">
           <a href="evidence/report.html">Earlier report</a>
           <a href="evidence/evidence-audit.public.json">Trial checks (JSON)</a>

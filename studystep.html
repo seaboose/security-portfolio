@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="en">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self'"><meta name="referrer" content="no-referrer">
-  <meta name="portfolio-release" content="71b0d52630ca">
+  <meta name="portfolio-release" content="263527307a25">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>StudyStep | Sebastian Marquez</title>
-  <meta name="description" content="A hint helped me answer a DNS question. StudyStep kept my unaided score at 0/1, so I closed the card and tried explaining a problem with a server.">
+  <meta name="description" content="StudyStep stores readings, flashcards and quiz history on your computer. The Windows preview tracks hint use, schedules reviews and checks for changes to saved articles.">
   <link rel="canonical" href="https://seaboose.me/studystep.html">
-  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=71b0d52630ca">
-  <link rel="stylesheet" href="guides.css?v=71b0d52630ca">
-  <script defer src="guides.js?v=71b0d52630ca"></script>
-  <link rel="stylesheet" media="screen" href="silver-pages.css?v=71b0d52630ca">
-  <script src="silver-theme.js?v=71b0d52630ca"></script>
-  <link rel="stylesheet" href="programs.css?v=71b0d52630ca" media="screen">
+  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=263527307a25">
+  <link rel="stylesheet" href="guides.css?v=263527307a25">
+  <script defer src="guides.js?v=263527307a25"></script>
+  <link rel="stylesheet" media="screen" href="silver-pages.css?v=263527307a25">
+  <script src="silver-theme.js?v=263527307a25"></script>
+  <link rel="stylesheet" href="programs.css?v=263527307a25" media="screen">
 </head>
 <body>
   <header>
@@ -22,8 +22,8 @@
   <main>
     <div class="intro">
       <small data-program="studystep">StudyStep · v0.4.0 preview</small>
-      <h1>I got the question right and scored 0/1 unaided</h1>
-      <p>I use StudyStep to make flashcards from my reading and keep track of what I can recall. On one networking card, I recognized the right answer after I opened a hint. StudyStep keeps a separate score for what I can answer on my own, so that score stayed at 0/1. With the choices out of sight, I tried explaining why I could reach a server by its address but couldn’t find it by name.</p>
+      <h1>Study sets and practice history</h1>
+      <p>StudyStep is a Windows app for making flashcards and quizzes from saved readings. It stores study sets and practice history locally. The v0.4.0 preview tracks answers with and without hints separately.</p>
       <div class="links">
         <a href="https://github.com/seaboose/StudyStep">v0.4.0 source ↗</a>
         <a href="https://github.com/seaboose/StudyStep/releases/tag/v0.3.2">Public release v0.3.2 ↗</a>
@@ -41,81 +41,81 @@
     <section class="step" id="step-1">
       <div>
         <small>01 / 06 · Find</small>
-        <h2>Start with the article behind the topic</h2>
-        <p>The Domain Name System (DNS) lets me look up a server’s address by name. I saved the introduction to Wikipedia’s DNS article in StudyStep so I could return to the wording I’d read even if someone edited the page.</p>
-        <details><summary>See the earlier screen</summary><a href="assets/guides/studystep-1-before.png?v=71b0d52630ca"><img src="assets/guides/studystep-1-before.png?v=71b0d52630ca" loading="lazy" alt="The empty study set offers a file upload or a Wikipedia search."></a></details>
+        <h2>Saving a source passage</h2>
+        <p>The Domain Name System (DNS) maps names to addresses. StudyStep saves a copy of the introduction to Wikipedia’s DNS article, so the original wording remains available after an edit.</p>
+        <details><summary>See the earlier screen</summary><a href="assets/guides/studystep-1-before.png?v=263527307a25"><img src="assets/guides/studystep-1-before.png?v=263527307a25" loading="lazy" alt="The empty study set offers a file upload or a Wikipedia search."></a></details>
       </div>
       <figure>
-        <a href="assets/guides/studystep-1.png?v=71b0d52630ca"><img src="assets/guides/studystep-1.png?v=71b0d52630ca" alt="StudyStep’s Wikipedia source preview for Domain Name System." fetchpriority="high"></a>
-        <figcaption>StudyStep v0.4.0 preview · <a href="assets/guides/studystep-1.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
+        <a href="assets/guides/studystep-1.png?v=263527307a25"><img src="assets/guides/studystep-1.png?v=263527307a25" alt="StudyStep’s Wikipedia source preview for Domain Name System." fetchpriority="high"></a>
+        <figcaption>StudyStep v0.4.0 preview · <a href="assets/guides/studystep-1.png?v=263527307a25">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-2">
       <div>
         <small>02 / 06 · Open</small>
-        <h2>Practice with a separate sample set</h2>
-        <p>The DNS question came from <i>Networking basics</i>, a sample set I imported separately. I can practice with those cards offline. To generate a new question from my reading I’d first need to install a local model through Ollama.</p>
-        <details><summary>See the earlier screen</summary><a href="assets/guides/studystep-2-before.png?v=71b0d52630ca"><img src="assets/guides/studystep-2-before.png?v=71b0d52630ca" loading="lazy" alt="The import window shows a study set in JSON format, ready to preview."></a></details>
+        <h2>Importing a study set</h2>
+        <p>The DNS question comes from <i>Networking basics</i>, a separately imported sample set. The cards work offline. Generating new questions from a reading requires a local model installed through Ollama.</p>
+        <details><summary>See the earlier screen</summary><a href="assets/guides/studystep-2-before.png?v=263527307a25"><img src="assets/guides/studystep-2-before.png?v=263527307a25" loading="lazy" alt="The import window shows a study set in JSON format, ready to preview."></a></details>
       </div>
       <figure>
-        <a href="assets/guides/studystep-2.png?v=71b0d52630ca"><img src="assets/guides/studystep-2.png?v=71b0d52630ca" alt="The Networking basics study guide with key points and a DNS recall question." loading="lazy"></a>
-        <figcaption>StudyStep v0.4.0 preview · <a href="assets/guides/studystep-2.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
+        <a href="assets/guides/studystep-2.png?v=263527307a25"><img src="assets/guides/studystep-2.png?v=263527307a25" alt="Networking basics study guide with key points and a DNS recall question." loading="lazy"></a>
+        <figcaption>StudyStep v0.4.0 preview · <a href="assets/guides/studystep-2.png?v=263527307a25">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-3">
       <div>
         <small>03 / 06 · Practice</small>
-        <h2>The answer stays hidden until I turn the card over</h2>
-        <p>“What does DNS translate?” After I answer, I check the back of the card and rate how easily I remembered it. If I struggled, I can bring the card back sooner.</p>
-        <details><summary>See the earlier screen</summary><a href="assets/guides/studystep-3-before.png?v=71b0d52630ca"><img src="assets/guides/studystep-3-before.png?v=71b0d52630ca" loading="lazy" alt="The flashcard asks what DNS translates. The reference answer is still hidden."></a></details>
+        <h2>Flashcard review intervals</h2>
+        <p>The card asks “What does DNS translate?” Reveal the reference answer to rate how easily you recalled it. A difficult card can return sooner.</p>
+        <details><summary>See the earlier screen</summary><a href="assets/guides/studystep-3-before.png?v=263527307a25"><img src="assets/guides/studystep-3-before.png?v=263527307a25" loading="lazy" alt="A flashcard asks what DNS translates, with the answer still hidden."></a></details>
       </div>
       <figure>
-        <a href="assets/guides/studystep-3.png?v=71b0d52630ca"><img src="assets/guides/studystep-3.png?v=71b0d52630ca" alt="The DNS flashcard reveals the reference answer and three recall ratings." loading="lazy"></a>
-        <figcaption>StudyStep v0.4.0 preview · <a href="assets/guides/studystep-3.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
+        <a href="assets/guides/studystep-3.png?v=263527307a25"><img src="assets/guides/studystep-3.png?v=263527307a25" alt="The DNS flashcard reveals the reference answer and three recall ratings." loading="lazy"></a>
+        <figcaption>StudyStep v0.4.0 preview · <a href="assets/guides/studystep-3.png?v=263527307a25">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-4">
       <div>
         <small>04 / 06 · Adapt</small>
-        <h2>I asked to see the explanation again</h2>
-        <p>A hint affects the score for one question. To revisit the whole topic I chose “Needs practice.” StudyStep suggested “Review the explanation.” That preference stays in effect until I switch back to “Use practice results.”</p>
-        <details><summary>See the earlier screen</summary><a href="assets/guides/studystep-4-before.png?v=71b0d52630ca"><img src="assets/guides/studystep-4-before.png?v=71b0d52630ca" loading="lazy" alt="The unanswered question asks for the main job of DNS and offers a hint."></a></details>
+        <h2>Hint use and topic ratings</h2>
+        <p>The DNS answer was correct after a hint, so the unaided score stayed at 0/1. A topic rating controls the next activity separately. Choosing “Needs practice” prompts “Review the explanation” until you switch back to “Use practice results.”</p>
+        <details><summary>See the earlier screen</summary><a href="assets/guides/studystep-4-before.png?v=263527307a25"><img src="assets/guides/studystep-4-before.png?v=263527307a25" loading="lazy" alt="A hint is available for the question about the main job of DNS."></a></details>
       </div>
       <figure>
-        <a href="assets/guides/studystep-4.png?v=71b0d52630ca"><img src="assets/guides/studystep-4.png?v=71b0d52630ca" alt="The Next activity panel shows the suggested task and editable topic assessment." loading="lazy"></a>
-        <figcaption>StudyStep v0.4.0 preview · <a href="assets/guides/studystep-4.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
+        <a href="assets/guides/studystep-4.png?v=263527307a25"><img src="assets/guides/studystep-4.png?v=263527307a25" alt="The Next activity panel shows the suggested task and editable topic assessment." loading="lazy"></a>
+        <figcaption>StudyStep v0.4.0 preview · <a href="assets/guides/studystep-4.png?v=263527307a25">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-5">
       <div>
         <small>05 / 06 · Follow</small>
-        <h2>Compare the wording I studied with the latest revision</h2>
-        <p>I set StudyStep to check the article weekly. A spelling correction hardly matters to my card. A change to the explanation might. The check needs an internet connection and runs while the app is open or catches up at the next launch.</p>
-        <details><summary>See the earlier screen</summary><a href="assets/guides/studystep-5-before.png?v=71b0d52630ca"><img src="assets/guides/studystep-5-before.png?v=71b0d52630ca" loading="lazy" alt="Domain Name System is set to update weekly, with a source change ready to review."></a></details>
+        <h2>Changes to a saved article</h2>
+        <p>The weekly check compares the saved passage with the current article. It needs an internet connection and runs while the app is open. If the app was closed, it checks at the next launch.</p>
+        <details><summary>See the earlier screen</summary><a href="assets/guides/studystep-5-before.png?v=263527307a25"><img src="assets/guides/studystep-5-before.png?v=263527307a25" loading="lazy" alt="Domain Name System is set to update weekly, with a source change ready to review."></a></details>
       </div>
       <figure>
-        <a href="assets/guides/studystep-5.png?v=71b0d52630ca"><img src="assets/guides/studystep-5.png?v=71b0d52630ca" alt="A weekly check of Domain Name System shows newly added wording and the Mark reviewed button." loading="lazy"></a>
-        <figcaption>StudyStep v0.4.0 preview · <a href="assets/guides/studystep-5.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
+        <a href="assets/guides/studystep-5.png?v=263527307a25"><img src="assets/guides/studystep-5.png?v=263527307a25" alt="A weekly check of Domain Name System shows newly added wording and the Mark reviewed button." loading="lazy"></a>
+        <figcaption>StudyStep v0.4.0 preview · <a href="assets/guides/studystep-5.png?v=263527307a25">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-6">
       <div>
         <small>06 / 06 · Read</small>
-        <h2>A question I saved for later</h2>
-        <p>While reading about website addresses, I wondered how my computer finds a printer on the local network. I saved the Multicast DNS article so I could finish the lesson first.</p>
-        <details><summary>See the earlier screen</summary><a href="assets/guides/studystep-6-before.png?v=71b0d52630ca"><img src="assets/guides/studystep-6-before.png?v=71b0d52630ca" loading="lazy" alt="StudyStep suggests Multicast DNS as a related topic and explains the connection."></a></details>
+        <h2>Related reading</h2>
+        <p>The reading list saves the link to Multicast DNS and explains how it relates to the current topic. The article stays available for the next study session.</p>
+        <details><summary>See the earlier screen</summary><a href="assets/guides/studystep-6-before.png?v=263527307a25"><img src="assets/guides/studystep-6-before.png?v=263527307a25" loading="lazy" alt="StudyStep suggests Multicast DNS as a related topic and explains the connection."></a></details>
       </div>
       <figure>
-        <a href="assets/guides/studystep-6.png?v=71b0d52630ca"><img src="assets/guides/studystep-6.png?v=71b0d52630ca" alt="The reading list shows Multicast DNS, its connection to the study topic, and a link to the article." loading="lazy"></a>
-        <figcaption>StudyStep v0.4.0 preview · <a href="assets/guides/studystep-6.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
+        <a href="assets/guides/studystep-6.png?v=263527307a25"><img src="assets/guides/studystep-6.png?v=263527307a25" alt="The reading list shows Multicast DNS, its connection to the study topic, and a link to the article." loading="lazy"></a>
+        <figcaption>StudyStep v0.4.0 preview · <a href="assets/guides/studystep-6.png?v=263527307a25">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="note" id="assessment">
       <small>Practice · DNS</small>
-      <h2>What I remembered after the hint</h2>
-      <p>I wanted to know how much of my answer came from the hint. I could repeat the question later or use DNS to explain a problem with my server.</p>
-      <details><summary>Repeat the card</summary><p>“What does DNS translate?” Right after the quiz I can still picture the answer. I’d wait until that memory fades before trying the same question again.</p></details>
-      <details><summary>Check the server’s address</summary><p>“I can reach my server by its IP address. Why can’t I find it by name?” The address that worked gives me something to check. I’d look up what DNS returns for the name and compare the two.</p></details>
+      <h2>Practice without the hint</h2>
+      <p>An immediate retry can reward remembering the answer choices. I can repeat the card later or ask a question that requires applying the same idea.</p>
+      <details><summary>Repeat the card</summary><p>“What does DNS translate?” Try answering from memory before revealing the back of the card.</p></details>
+      <details><summary>Check the server’s address</summary><p>“I can reach my server by its IP address. Why can’t I find it by name?” I’d compare the address returned by DNS with the one that worked.</p></details>
       <div class="links"><a href="https://github.com/seaboose/StudyStep/blob/main/docs/release-0.4.0.md">Read the changes in 0.4.0</a></div>
     </section>
   </main>

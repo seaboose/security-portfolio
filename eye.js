@@ -49,10 +49,6 @@ const eye = (() => {
   const mode = new URLSearchParams(location.search).get('render');
   const version = new URL(document.currentScript.src).search;
   let lens, nextLens, beforePaint;
-  let releaseRenderer;
-  const rendererReady = new Promise(resolve => {
-    releaseRenderer = resolve;
-  });
   let lastLens = 0,
     blendUntil = 0;
   let scale = 1,
@@ -97,11 +93,11 @@ const eye = (() => {
         curl: curl + (pick() - 0.5) * (24 - 12 * fork),
         tension: 0.55 + 0.45 * pick(),
         phase: i * 2.41 + pick(),
-        width: weight * (j ? 0.62 + pick() ** 2 * 2.74 : 3.65 + 2.8 * pick()),
+        width: weight * (j ? 0.55 + pick() ** 2 * 1.24 : 1.45 + 1.18 * pick()),
         branch,
       };
       // On a small display the finer strands fall within the same pixel.
-      if (!handheld || j < 3) threads.push(thread);
+      if (j < (handheld ? 2 : 3)) threads.push(thread);
     }
   }
 
@@ -149,10 +145,7 @@ const eye = (() => {
     rimPose.breath = micro * (0.008 * Math.sin(seconds * 1.47) + 0.0042 * Math.sin(seconds * 2.32 + 0.73));
   }
 
-  const rimSeed = seed;
   function drawRim() {
-    // The registration must survive a texture upgrade without moving the fibers.
-    seed = rimSeed;
     const rim = getCanvas('rim');
     rim.setTransform(
       rim.canvas.width / 1600,
@@ -175,38 +168,9 @@ const eye = (() => {
     ])
       shell.addColorStop(at, color);
     disc(rim, 0, 0, 566, shell);
-    // Tissue near the rim catches grazing light on one side, then recedes
-    // into the background. No continuous stroke traces the silhouette.
+    // Keep the fixed shell soft. The pigment and its fibers move together
+    // in turnIris, so there are no detached strokes outside the limb.
     silver.printRim(rim);
-    const arcs = handheld ? 210 : 530;
-    for (let i = 0; i < arcs; i++) {
-      const a = pick() * fullTurn;
-      const r = 32 * pick() - 9;
-      const sweep = 0.04 + 0.38 * pick();
-      const light = 0.42 + 0.4 * Math.cos(a + 2.15);
-      const width = 0.6 + 6 * pick() ** 3;
-      rim.beginPath();
-      for (let j = 0; j <= 20; j++) {
-        const t = j / 20;
-        const b = a + sweep * t;
-        const radius = r + radiusAt(b) + 6 * Math.sin(5 * t + i) + pick();
-        rim.lineTo(radius * Math.cos(b), radius * Math.sin(b));
-      }
-      rim.lineWidth = width;
-      rim.strokeStyle = i % 3 ? '#75cfe1' : '#010409';
-      rim.globalAlpha = i % 3 ? (0.01 + 0.17 * pick() ** 3) * light : 0.27;
-      rim.stroke();
-    }
-    for (const { ox, oy, radius, width } of threads) {
-      const x = ox * radius,
-        y = oy * radius;
-      const size = 9 + width * 5;
-      const joint = rim.createRadialGradient(x, y, 0, x, y, size);
-      joint.addColorStop(0, '#4c85961e');
-      joint.addColorStop(1, '#20475a00');
-      rim.globalAlpha = 0.36 - oy * 0.13;
-      disc(rim, x, y, size, joint);
-    }
   }
 
   // Canvas also positions the return cue when the 3D layer is active.
@@ -232,7 +196,7 @@ const eye = (() => {
       // A tangential tug twists the bundle. Short strands lie flatter
       // against the pigment while the opposite side stretches taut.
       const freedom = 1 - smooth((radius / 540 - 0.82) / 0.175);
-      const shear = (ox * rimPose.y - oy * rimPose.x + rimPose.twist) * 540 * 0.36 * freedom;
+      const shear = (ox * rimPose.y - oy * rimPose.x + rimPose.twist) * 540 * (0.17 + 0.19 * freedom);
       const squeeze = ox * rimPose.x + oy * rimPose.y;
       const endX = 540 + ox * radius - oy * shear;
       const endY = 540 + oy * radius + ox * shear;
@@ -267,9 +231,9 @@ const eye = (() => {
       strands.beginPath();
       strands.moveTo(startX, startY);
       strands.bezierCurveTo(cx, cy, ex, ey, endX, endY);
-      if (!handheld || width > 3) {
-        strands.globalAlpha = 0.82;
-        strands.lineWidth = 2.35 * thickness;
+      if (!handheld && width > 1.2) {
+        strands.globalAlpha = 0.28;
+        strands.lineWidth = 1.5 * thickness;
         strands.strokeStyle = '#021018';
         strands.stroke();
       }
@@ -466,14 +430,13 @@ const eye = (() => {
       !HTMLCanvasElement.prototype.transferControlToOffscreen ||
       !window.createImageBitmap
     )
-      return releaseRenderer();
+      return;
     if (document.hidden)
       await new Promise(resolve => document.addEventListener('visibilitychange', resolve, { once: true }));
     const canvas = document.createElement('canvas');
     canvas.id = 'lens';
     let worker;
     function fallback() {
-      releaseRenderer();
       worker?.terminate();
       nextLens = lens = null;
       camera.classList.remove('dimensional');
@@ -496,11 +459,7 @@ const eye = (() => {
       worker.onmessage = ({ data }) => {
         if (data === 'fallback') return fallback();
         if (data.ready) nextLens = { canvas, send: latestFrame(worker, fallback) };
-        if (data === 'painted' && nextLens) {
-          nextLens.ready = true;
-          if (wake.pending()) revealLens(performance.now());
-          releaseRenderer();
-        }
+        if (data === 'painted' && nextLens) nextLens.ready = true;
       };
       worker.postMessage({ canvas: screen, threads, field: relief, digits, print }, [
         screen,
@@ -517,7 +476,7 @@ const eye = (() => {
   function revealLens(now) {
     lens = nextLens;
     nextLens = null;
-    blendUntil = wake.pending() ? now : now + 250;
+    blendUntil = now + 250;
     camera.insertBefore(lens.canvas, gaze);
     camera.classList.add('dimensional');
   }
@@ -1020,10 +979,8 @@ const eye = (() => {
       return;
     }
     if (!force) studio?.render(now, { pupil, x, y });
-    // During preparation the front layer is fully opaque. Paint the static
-    // fallback once and send the first pose to the worker as soon as it asks.
-    // Repainting hidden fibers here competes with the first visible smoke.
-    const preparingEye = wake.pending() && (!texturesSettled || (!force && !nextLens));
+    // Seed the opening once behind the cover. Hidden fibers do not need a redraw.
+    const preparingEye = wake.pending() && (!texturesSettled || !force);
     const veiled = !force && !nextLens && studio?.pose?.opacity === 0;
     if ((preparingEye || veiled) && !pausedMotion()) {
       last = Math.max(last, now);
@@ -1062,8 +1019,9 @@ const eye = (() => {
       (1 - 0.38 * (reading?.quiet || 0));
     pace += (speed - pace) * (1 - Math.exp(-5 * dt));
     if (!paused) seconds += dt * pace;
-    // Warm the lens offscreen after the source textures have been decoded.
-    if (detailReady && fieldReady && texture === 1 && !preparing && !paused) {
+    // Calibrate uses the prepared canvas. Upload the optional 3D lens after
+    // the transition so a slow graphics driver cannot stall the opening.
+    if (detailReady && fieldReady && texture === 1 && !preparing && !paused && !wake.pending() && !studio?.busy) {
       preparing = true;
       upgrade();
     }
@@ -1375,7 +1333,6 @@ const eye = (() => {
     texturesSettled = true;
     if (!wake.pending() || pausedMotion() || document.hidden) return;
     refresh();
-    if (preparing) await within(rendererReady, 550);
   }
   document.addEventListener('visibilitychange', refresh);
   window.addEventListener('resize', () => {

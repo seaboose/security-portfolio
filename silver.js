@@ -114,7 +114,7 @@ function createSilverLens(camera, gaze, bytes) {
     shadeRim(ctx, handheld, pose) {
       if (!stock) return;
       // A fixed working size bounds CPU cost and survives layout changes.
-      if (paintPigment === undefined) paintPigment = createPigmentSheet(stock, handheld ? 352 : 480);
+      if (paintPigment === undefined) paintPigment = createPigmentSheet(stock, handheld ? 328 : 448);
       paintPigment?.(ctx, pose);
     },
     pose(t, x, y, r, paused) {
@@ -185,7 +185,7 @@ function createPigmentSheet(stock, size) {
       const r = Math.hypot(x, y);
       if (r <= 0.32 || r >= 0.958) continue;
       const pixel = 4 * (row * size + col);
-      color[pixel + 3] = 245 * smoothstep(0.32, 0.49, r) * (1 - smoothstep(0.813, 0.958, r));
+      color[pixel + 3] = 245 * smoothstep(0.32, 0.49, r) * (1 - smoothstep(0.879, 0.958, r));
       mesh[count++] = pixel;
       mesh[count++] = x;
       mesh[count++] = y;
@@ -203,9 +203,10 @@ function createPigmentSheet(stock, size) {
         py = mesh[i + 2],
         weight = mesh[i + 3];
       // Inverse mapping crowds the ridges on the near side, opening
-      // the gaps opposite. The weight pins the outer edge to the shell.
-      const u = center + radius * (px - weight * (x - py * twist - px * breath));
-      const v = center + radius * (py - weight * (y + px * twist - py * breath));
+      // the gaps opposite. The outer ridges follow the fibers tangentially.
+      const slide = (1 - weight) * (0.18 * (px * y - py * x) + 0.6 * twist);
+      const u = center + radius * (px - weight * (x - py * twist - px * breath) + py * slide);
+      const v = center + radius * (py - weight * (y + px * twist - py * breath) - px * slide);
       const col = Math.floor(u),
         row = Math.floor(v);
       const dx = u - col,

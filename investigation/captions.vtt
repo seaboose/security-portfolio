@@ -1,19 +1,19 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:12.000
-Two runs used different walking speeds. I scripted the same one-minute test twice and raised the walking speed in one run.
+Walking speed in two scripted runs. Both runs use the same script and starting position, but the character walks faster in the second run.
 
 00:00:12.000 --> 00:00:37.000
-The recording links a warning to a step. I used the timeline to find the moment when the character moved farther than the rule allowed.
+Speed warnings on the timeline. Selecting a warning shows the two recorded positions and the time between them.
 
 00:00:37.000 --> 00:00:50.000
-The step ended at 20.006 seconds. Over 33.334 milliseconds the character covered 20 cm, about 3.83 cm beyond the 16.17 cm allowed.
+The step ended at 20.006 seconds. Over 33.334 milliseconds the positions differed by 20 cm. The rule allowed 16.167 cm.
 
 00:00:50.000 --> 00:01:20.000
-The step exceeded the limit by 3.83 cm. The positions measure the excess distance. They leave the reason for it open.
+The step exceeded the limit by 3.83 cm. Two positions establish the minimum distance traveled, but they cannot identify who controlled the character.
 
 00:01:20.000 --> 00:01:40.000
-The first evidence link opens both positions. Select E1 in the exported report to check the distance and elapsed time.
+Evidence in the exported report. Select E1 to check both positions and the elapsed time.
 
 00:01:40.000 --> 00:01:52.000
-At normal speed, 53 intervals went unchecked. Surge raised no warnings at normal speed. At the higher speed it flagged 94 intervals and couldn’t assess another 44.
+Intervals excluded from the comparison. At normal speed Surge flagged no intervals and skipped 53. At the higher speed it flagged 94 and skipped 44.

@@ -44,11 +44,8 @@
     margin-inline-end: .36em;
   }
 
-  /* Anchor the name to the centre of its icon at both ends of a transfer.
-     The fixed copy interpolates the gap and height as well as the type. */
   #reading .chapter-index strong[data-program],
-  #reading .chapters h3[data-program],
-  .travelling-title[data-program] {
+#reading .chapters h3[data-program] {
     display: flex;
     align-items: center;
     line-height: 1;
@@ -58,11 +55,8 @@
   }
   #reading .chapters h3[data-program] { column-gap: .29em; }
   #reading .chapter-index strong[data-program]::before,
-  #reading .chapters h3[data-program]::before,
-  .travelling-title[data-program]::before { margin-inline-end: 0; flex: none; }
+#reading .chapters h3[data-program]::before { margin-inline-end: 0; flex: none; }
   #reading .chapters h3[data-program]::before { --edge-size: 1.04em; }
-  .travelling-title[data-program] { width: max-content; contain: layout style; }
-  .travelling-title[data-program]::before { width: auto; height: 100%; aspect-ratio: 1; }
 
   .resume-work [data-program]::before { --edge-size: 1.45em; }
   .intro > [data-program]::before { --edge-size: 2.25em; flex: none; margin-inline-end: 0; }

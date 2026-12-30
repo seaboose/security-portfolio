@@ -175,8 +175,8 @@
         inspect(3);
         $('verdict').textContent =
           b.dataset.choice === 'stay'
-            ? 'You stayed on course. The model turned. I never tested the other path in Survive.'
-            : 'You chose the same turn as the model. It changed course again before the bomb landed, so I can only show the gap it predicted.';
+            ? 'The model turned here. The recording can’t show what would have happened on the straight path.'
+            : 'Your turn matches the model’s decision. The gap is a prediction because the model changed course again before impact.';
         $('answer').hidden = false;
       })
   );

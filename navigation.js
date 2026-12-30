@@ -199,11 +199,6 @@ document.querySelector('#reading').addEventListener(
       waitForIdle();
       event.target.classList.toggle('scrolled', event.target.scrollTop > 0);
     }
-    if (flight) {
-      // Restoring the opener's saved position isn't a new reading gesture.
-      if (Math.abs(event.target.scrollTop - flight.top) <= 1) return;
-      landTitle();
-    }
     restore();
     reading(true);
     readingTimer = setTimeout(() => reading(false), 3900);
@@ -309,10 +304,7 @@ function suggestNeighbor(event, x, y) {
 function turn(side) {
   if (facing !== side) {
     reading(false);
-    if (facing) {
-      facing.panel.inert = true;
-      facing.panel.classList.remove('chapter-return');
-    }
+    if (facing) facing.panel.inert = true;
     facing = side;
     if (side) {
       explored.add(side);
@@ -330,6 +322,7 @@ function visitPosition() {
   if (outgoing)
     positions.set(historyKey, {
       top: outgoing.scrollTop,
+      crackmes: detail?.heading.id === 'crackmes' ? crackmeList.snapshot() : null,
       focus: detail && outgoing.contains(document.activeElement) ? document.activeElement : null,
     });
   historyKey = history.state?.scrollKey;
@@ -372,162 +365,6 @@ function setDetail(entry, top) {
         'The interactive timeline is unavailable. The findings and original data are below.';
   }
   article.scrollTop = top ?? 0;
-}
-
-// A single, non-interactive copy can cross the panel's scroll mask. The
-// actual heading keeps keyboard focus and its final place in the layout.
-let flight;
-function landTitle() {
-  if (!flight) return;
-  flight.animation.cancel();
-  flight.label.remove();
-  flight.target.classList.remove('in-flight');
-  flight = null;
-}
-
-function titleBox(node, panel) {
-  const rect = node.getBoundingClientRect();
-  const bounds = panel.getBoundingClientRect();
-  const style = getComputedStyle(node);
-  // Side titles read along the edge. Anchor their first letter as they
-  // rotate into the horizontal heading on entry.
-  const angle = parseFloat(style.rotate);
-  if (angle) {
-    const pad = parseFloat(style.paddingBottom);
-    return {
-      x: rect.left + (rect.width + Math.sign(angle) * pad) / 2,
-      y: angle > 0 ? rect.top : rect.bottom,
-      size: parseFloat(style.fontSize),
-      color: style.color,
-      angle,
-    };
-  }
-  if (node.matches('h3, .chapter-index strong, .travelling-title:not(.section-title)')) {
-    // Read a quick reversal from the travelling copy, not its hidden target.
-    const moving = node === flight?.label;
-    if (!rect.height || (!moving && (rect.top < bounds.top - 1 || rect.bottom > bounds.bottom + 1))) return;
-    const line = parseFloat(style.lineHeight);
-    const icon = node.dataset.program || node.dataset.topic;
-    const rowHeight = icon ? Math.max(line, parseFloat(getComputedStyle(node, '::before').height)) : line;
-    return {
-      x: rect.left,
-      y: rect.top + rect.height / 2,
-      color: style.color,
-      size: parseFloat(style.fontSize),
-      line,
-      height: rect.height,
-      width: rect.width - parseFloat(style.paddingRight),
-      gap: style.columnGap,
-      wrapped: rect.height > rowHeight + 1,
-    };
-  }
-  // A wrapped or scrolled-away heading should resolve in place.
-  if (
-    !rect.height ||
-    rect.height > 1.25 * parseFloat(style.lineHeight) ||
-    rect.top < bounds.top ||
-    rect.bottom > bounds.bottom
-  )
-    return;
-  return {
-    x: rect.left,
-    y: rect.top + (rect.height - parseFloat(style.paddingBottom)) / 2,
-    color: style.color,
-    size: parseFloat(style.fontSize),
-  };
-}
-
-function changeDetail(entry, side, top) {
-  const item = entry || detail;
-  const { panel, heading, opener } = item;
-  const name = opener.querySelector('strong');
-  const source = entry ? name : heading;
-  const target = entry ? heading : name;
-  const samePanel = facing === side && item.side === side;
-  const canTravel =
-    samePanel &&
-    !(entry && detail) &&
-    !document.hidden &&
-    !body.classList.contains('paused') &&
-    panorama.radius > 0.6 &&
-    source.textContent === target.textContent &&
-    source.animate;
-  // A quick reversal picks up at the current position of the moving title.
-  const start = canTravel && titleBox(flight?.target === source ? flight.label : source, panel);
-  landTitle();
-  panel.classList.toggle('chapter-return', !entry && samePanel);
-  setDetail(entry, top);
-  if (start) flyTitle(start, target, panel, entry ? 555 : 415);
-}
-
-function flyTitle(start, target, panel, duration) {
-  // Measure the destination without the camera's remaining tilt.
-  panel.style.transform = 'none';
-  const end = titleBox(target, panel);
-  panel.style.removeProperty('transform');
-  if (!end) return;
-  const label = document.createElement('span');
-  const size = Math.max(start.size, end.size);
-  label.className = 'travelling-title';
-  if (target.dataset.program) label.dataset.program = target.dataset.program;
-  if (target.dataset.topic) label.dataset.topic = target.dataset.topic;
-  if (target.matches('h2')) {
-    label.classList.add('section-title');
-    for (const part of target.childNodes) label.append(part.cloneNode(true));
-  } else label.textContent = target.textContent;
-  label.setAttribute('aria-hidden', 'true');
-  label.style.fontSize = size + 'px';
-  body.append(label);
-  target.classList.add('in-flight');
-  const chapter = !!end.line;
-  if (chapter && !target.dataset.program) {
-    // A long trip across a two-column index gets a little more time than
-    // a short lift on a phone. Keep the return fractionally quicker.
-    const distance = Math.hypot(end.x - start.x, end.y - start.y);
-    duration = (target.matches('h3') ? 295 : 240) + Math.min(180, distance * 0.3);
-  }
-  function frame(box) {
-    const position = 'translate3d(' + box.x + 'px, ' + box.y + 'px, 0)';
-    if (chapter) {
-      return {
-        transform: position, color: box.color, fontSize: box.size + 'px',
-        lineHeight: box.line + 'px', height: box.height + 'px', columnGap: box.gap,
-      };
-    }
-    return {
-      transform: position + ' rotate(' + (box.angle || 0) + 'deg) scale(' + box.size / size + ')',
-      color: box.color,
-    };
-  }
-
-  let frames;
-  if (start.wrapped || end.wrapped) {
-    // When line breaks differ, never rewrap a legible name mid-flight.
-    // Move each fixed layout a short distance toward the other, with one
-    // invisible frame between them. The same timing works in reverse.
-    label.classList.add('reflow');
-    const dx = end.x - start.x;
-    const dy = end.y - start.y;
-    const offset = Math.min(0.28, 30 / Math.max(1, Math.hypot(dx, dy)));
-    const transfer = (box, travel, opacity, at) => ({
-      ...frame({ ...box, x: box.x + dx * travel, y: box.y + dy * travel }),
-      width: box.width + 'px', opacity, offset: at,
-    });
-    frames = [
-      transfer(start, 0, 1, 0), transfer(start, offset, 0, 0.49),
-      transfer(end, -offset, 0, 0.5), transfer(end, 0, 1, 1),
-    ];
-    duration = 325;
-  } else frames = [frame(start), frame(end)];
-  const animation = label.animate(frames, {
-    duration,
-    easing: frames.length === 2 ? 'cubic-bezier(.25,.05,.19,1)' : 'ease-in-out',
-    fill: 'both',
-  });
-  flight = { animation, target, label, top: scrollSurface().scrollTop };
-  animation.onfinish = () => {
-    if (flight?.animation === animation) landTitle();
-  };
 }
 
 function closeDetail() {
@@ -596,6 +433,7 @@ function showView() {
   release(false);
   restore();
   const saved = visitPosition();
+  if (entry?.heading.id === 'crackmes') crackmeList.restore(saved?.crackmes, stop?.node);
   const top = saved?.top;
   const parent = entry && entries.get(history.state?.parent || entry.folder);
   body.toggleAttribute('data-resume-link', parent?.heading.id === 'resume');
@@ -609,12 +447,11 @@ function showView() {
   const handoff = window.studies?.capture(previous, previousEntry, next, entry);
   const returning = detail?.side === side ? detail?.opener : null;
   if (detail === entry) {
-    landTitle();
     // Returning from an anchor should restore the same article without
     // hiding it, resetting the scroll surface or replaying its entrance.
     if (entry && saved) entry.article.scrollTop = top;
   } else {
-    changeDetail(entry, side, top);
+    setDetail(entry, top);
     if (previous && (entry || returning)) cue(entry ? 'focus' : 'unfocus');
   }
   view = next;
@@ -658,7 +495,9 @@ function showView() {
       document.querySelector('#' + view + ' h2');
     target.focus({ preventScroll: true });
   }
-  eye.refresh();
+  // A running eye already has a pending frame. Never repaint the full
+  // iris synchronously in a chapter's click handler.
+  if (!previous || body.classList.contains('paused') || window.studies?.frozen) eye.refresh();
 }
 
 function navigate(destination, followPath = false) {
@@ -701,16 +540,11 @@ function navigate(destination, followPath = false) {
 window.addEventListener('popstate', showView);
 window.addEventListener('hashchange', showView);
 back.addEventListener('click', () => navigate('home'));
-// Move the same title from its preview position to the section header.
-// A scrolled-away heading stays offscreen when revisiting an overview.
 function openPreview(event) {
   const side = preview;
-  const start = titleBox(side.teaser.firstElementChild, home);
   eye.commit();
   navigate(side.panel.id);
   if (event.pointerType === 'mouse') pickedAt = { x: event.clientX, y: event.clientY };
-  if (!window.studies?.busy && start && !side.panel.scrollTop && side.heading.animate)
-    flyTitle(start, side.heading, side.panel, 480);
 }
 
 document.addEventListener('click', event => {
@@ -762,7 +596,6 @@ function pause(value) {
   replay.hidden = value || view !== 'home';
   if (value) {
     home.classList.remove('glint');
-    landTitle();
     endHint();
     release(false);
     restore();
@@ -1081,7 +914,6 @@ function track(event) {
 function leave() {
   pickedAt = null;
   mouseX = mouseY = undefined;
-  landTitle();
   returnDistance = 0;
   endHint();
   release(false);

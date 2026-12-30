@@ -782,7 +782,7 @@ window.createAtmosphere = function createAtmosphere(canvas, frontCanvas) {
     // The growing aperture already pushes smoke outward. Thin the
     // remaining edges only once the pupil has started to expand.
     const immersion = smooth(0.12, 0.49, s.diveProgress || 0);
-    const complete = read ? 1 : turn ? smooth(0.68, 0.97, t) : immersion;
+    const complete = read ? 1 : turn ? smooth(0.06, 0.61, t) : immersion;
     const calm = clamp(s.calm || 0);
     const pull = turn ? 0.21 * pulse * smooth(0.025, 0.21, t) * (1 - smooth(0.21, 0.43, t)) : 0;
     const time = s.time || 0,
@@ -869,21 +869,6 @@ window.createAtmosphere = function createAtmosphere(canvas, frontCanvas) {
         if (s.trail)
           for (const q of s.trail)
             hole(c, q.x, q.y, radius * 0.71, radius * 0.71, intensity * q.strength * 0.188, 0.19);
-      }
-      if (turn && s.titleSpot) {
-        const box = s.titleSpot;
-        // The heading leads the optical edge. Lighten its path before the
-        // actual front arrives, then release the patch as the wave overtakes it.
-        const visible = smooth(0, 0.037, t) * (1 - smooth(0.57, 0.75, t));
-        hole(
-          c,
-          box.x,
-          box.y,
-          max(0.23 * L, box.w * 1.18 + 34),
-          max(0.173 * L, box.h * 2.16),
-          0.94 * visible,
-          0.31
-        );
       }
       if (!concealed && aim?.strength > 0) hole(c, aim.x, aim.y, L * 0.44, L * 0.33, aim.strength, 0.49);
       if (!intro && s.memory)

@@ -8,8 +8,8 @@
       "id": "context",
       "start": 0,
       "label": "Start",
-      "title": "Two runs used different walking speeds",
-      "copy": "I scripted the same one-minute test twice and raised the walking speed in one run.",
+      "title": "Walking speed in two scripted runs",
+      "copy": "Both runs use the same script and starting position, but the character walks faster in the second run.",
       "facts": [
         "Survive · 60 seconds per run · Seed 1337"
       ]
@@ -18,8 +18,8 @@
       "id": "replay",
       "start": 12,
       "label": "Replay",
-      "title": "The recording links a warning to a step",
-      "copy": "I used the timeline to find the moment when the character moved farther than the rule allowed.",
+      "title": "Speed warnings on the timeline",
+      "copy": "Selecting a warning shows the two recorded positions and the time between them.",
       "facts": [
         "2,078 source records"
       ]
@@ -29,7 +29,7 @@
       "start": 37,
       "label": "Inspect",
       "title": "The step ended at 20.006 seconds",
-      "copy": "Over 33.334 milliseconds the character covered 20 cm, about 3.83 cm beyond the 16.17 cm allowed.",
+      "copy": "Over 33.334 milliseconds the positions differed by 20 cm. The rule allowed 16.167 cm.",
       "facts": [
         "Observed 20.000 cm",
         "Allowed 16.167 cm",
@@ -41,7 +41,7 @@
       "start": 50,
       "label": "Explain",
       "title": "The step exceeded the limit by 3.83 cm",
-      "copy": "The positions measure the excess distance. They leave the reason for it open.",
+      "copy": "Two positions establish the minimum distance traveled, but they cannot identify who controlled the character.",
       "facts": [
         "Evidence item E1"
       ]
@@ -50,8 +50,8 @@
       "id": "export",
       "start": 80,
       "label": "Export",
-      "title": "The first evidence link opens both positions",
-      "copy": "Select E1 in the exported report to check the distance and elapsed time.",
+      "title": "Evidence in the exported report",
+      "copy": "Select E1 to check both positions and the elapsed time.",
       "facts": [
         "Portable HTML report",
         "Draft · awaiting review"
@@ -61,8 +61,8 @@
       "id": "compare",
       "start": 100,
       "label": "Compare",
-      "title": "At normal speed, 53 intervals went unchecked",
-      "copy": "Surge raised no warnings at normal speed. At the higher speed it flagged 94 intervals and couldn’t assess another 44.",
+      "title": "Intervals excluded from the comparison",
+      "copy": "At normal speed Surge flagged no intervals and skipped 53. At the higher speed it flagged 94 and skipped 44.",
       "facts": [
         "Increased speed · 94 alerts · 44 unknown intervals",
         "Normal speed · 0 alerts · 53 unknown intervals"

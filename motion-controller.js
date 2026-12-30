@@ -1,8 +1,6 @@
 // A single clock runs on the portfolio's own RAF, using the original eye and hit targets.
 (() => {
   'use strict';
-  const stage = document.getElementById('motion-field');
-  const context = stage.getContext('2d');
   const root = document.documentElement;
   const args = new URLSearchParams(location.search);
   const opening = 'calibrate',
@@ -26,8 +24,7 @@
   let active = null,
     rate = 1,
     frozen = false,
-    ignored = false,
-    size = 1;
+    ignored = false;
   const settings = {};
   const preset = 'extreme';
   let profile = Optics.profileFor(args.get('opening'));
@@ -76,7 +73,7 @@
     armed = '';
   const historyOfFocus = new Map();
   let lastSmoke = -Infinity;
-  function field(iris, wave = null, progress = null, force = false, titleSpot = null) {
+  function field(iris, wave = null, progress = null, force = false) {
     const phase = active?.type || (view === 'home' ? 'home' : view === 'about' ? 'about' : 'read');
     const t = progress ?? (phase === 'read' ? 1 : 0);
     if (wake.pending() && phase === 'home' && !body.classList.contains('paused')) return;
@@ -161,7 +158,7 @@
       force ||
       still ||
       !!dive ||
-      phase !== 'home' ||
+      (phase !== 'home' && phase !== 'turn') ||
       lastSmoke > sceneClock ||
       (sceneClock - lastSmoke) * 1000 >= budget.current.interval - 1;
     const state = {
@@ -195,7 +192,6 @@
       revealAll,
       headings: compass.all(),
       trail,
-      titleSpot,
     };
     evidenceLayer.paint(state);
     // Refraction can move over the last smoke sample on a slow display.
@@ -208,20 +204,11 @@
   function makeDraw(a) {
     return a.type === 'intro'
       ? Calibrate.createOpening(camera, settings)
-      : window.createTurn(context, innerWidth, innerHeight, dark(), a.item.panel.id, a.layout, settings);
+      : window.createTurn(innerWidth, innerHeight, a.item, settings);
   }
   const signal = id => {
     body.dataset.studyAim = id || '';
   };
-  function fit() {
-    size = Math.min(devicePixelRatio || 1, 1.8, 2048 / Math.max(innerWidth, innerHeight));
-    stage.width = Math.round(innerWidth * size);
-    stage.height = Math.round(innerHeight * size);
-    context.setTransform(size, 0, 0, size, 0, 0);
-  }
-  function clear() {
-    context.clearRect(0, 0, innerWidth + 1, innerHeight + 1);
-  }
   function finish(report = true) {
     if (!active) return;
     const prev = active;
@@ -233,8 +220,7 @@
       body.classList.remove('opening-eye', 'opening-name', 'opening-menu', 'opening-ready');
     }
     discovery.reset();
-    clear();
-    stage.hidden = true;
+    delete body.dataset.turnReady;
     delete body.dataset.study;
     delete body.dataset.studyEffect;
     delete body.dataset.travelling;
@@ -246,8 +232,6 @@
       '--name-in',
       '--chrome-in',
       '--panel-a',
-      '--title-a',
-      '--type-blur',
       '--handoff',
     ])
       body.style.removeProperty(prop);
@@ -283,7 +267,6 @@
     endHint();
     showHelp(false);
     cancelSettle();
-    landTitle();
     release(false);
     restore();
     if (view !== 'home' || location.hash) {
@@ -330,46 +313,12 @@
       from: new DOMMatrixReadOnly(getComputedStyle(camera).transform).toFloat64Array(),
     };
   }
-  function measure(item) {
-    const heading = item.heading;
-    const computed = getComputedStyle(heading);
-    const b = rect(heading),
-      fontSize = parseFloat(computed.fontSize);
-    const range = document.createRange();
-    range.selectNodeContents(heading);
-    const textBox = range.getBoundingClientRect();
-    b.w = textBox.width;
-    const clip = rect(item.panel);
-    const rowEls = Array.from(item.panel.querySelectorAll('.chapter-index a'));
-    const allRows = rowEls.map(el => ({ ...rect(el), el }));
-    if (textBox.width) b.x = textBox.x;
-    return {
-      origin: compass.point(item.name)?.origin,
-      heading: {
-        ...b,
-        h: parseFloat(computed.lineHeight),
-        text: heading.textContent,
-        size: fontSize,
-        spacing: parseFloat(computed.letterSpacing) || 0,
-      },
-      allRows,
-      clip,
-      eye: irisBounds(),
-    };
-  }
   function start(a) {
     active = a;
     last = performance.now();
     a.awaitingFrame = a.type === 'intro';
     lastNotify = 0;
     a.elapsed = 0;
-    stage.hidden = false;
-    if (
-      !stage.width ||
-      Math.abs(innerWidth * size - stage.width) > 1 ||
-      Math.abs(innerHeight * size - stage.height) > 1
-    )
-      fit();
     cancelIdle();
     lastEdge = '';
     desired = 0;
@@ -397,10 +346,9 @@
     a.matrix = new Float64Array(16);
     a.w = innerWidth;
     a.h = innerHeight;
-    a.ms = a.reverse ? 1280 : 1600;
+    a.ms = a.reverse ? 280 : 340;
     start(a);
     item.panel.classList.add('study-surface', 'study-settled');
-    a.layout = measure(item);
     a.draw = makeDraw(a);
     paint(0);
   }
@@ -427,30 +375,6 @@
     paint(0);
     wake.reveal(true);
   }
-  function resolveRows(a, k, f) {
-    // The optical edge first exposes the entry name. Its description and
-    // fine print resolve behind it. All three sample the same reversible clock.
-    const band = Math.max(42, Math.min(innerWidth, innerHeight) * 0.145);
-    const wave = f.wave,
-      n = a.layout.allRows.length;
-    a.layout.allRows.forEach(({ el, x, y, w, h }, i) => {
-      const d = wave ? wave.r - Math.hypot(wave.x - x - w * 0.5, wave.y - y - h * 0.3) : -band;
-      const order = a.item.y > 0 ? n - 1 - i : i;
-      const strike = 0.56 + 0.038 * order;
-      const crossing = ease((d + band * 0.56) / (band * 1.35));
-      const front = Math.max(ease((k - strike) / 0.166) * crossing, ease((k - strike - 0.058) / 0.163));
-      const text = ease((k - strike - 0.052) / 0.168);
-      const notes = ease((k - strike - 0.095) / 0.166);
-      const offset = (1 - front) * (5 + 10 * settings.refraction);
-      const release = a.reverse ? 1 - ease((1 - k - 0.022 * i) / 0.245) : 1;
-      el.style.setProperty('--reveal-row', (front * release).toFixed(3));
-      el.style.setProperty('--row-copy', text.toFixed(3));
-      el.style.setProperty('--row-tag', notes.toFixed(3));
-      el.style.setProperty('--row-soft', ((1 - front) * (1.5 + 3.8 * settings.refraction)).toFixed(2) + 'px');
-      el.style.setProperty('--row-x', (-a.item.x * offset).toFixed(2) + 'px');
-      el.style.setProperty('--row-y', (-a.item.y * offset).toFixed(2) + 'px');
-    });
-  }
   function paintOpening(a, t) {
     const p = a.draw(t, a.ms, a.cursor, a.revisit);
     const change = !!pose?.interactive !== p.interactive;
@@ -470,8 +394,7 @@
   }
 
   function paintTurn(a, t) {
-    // Let the ink take the text first, then return the eye. A reverse
-    // turn has its own gaze and pupil response instead of a backwards click.
+    // The camera and smoke follow the same clock. Text stays on its hit target.
     const k = a.reverse ? 1 - t : t;
     pose = a.reverse
       ? a.draw.returnPose(t, a.item, a.fromGaze, a.cursor)
@@ -482,16 +405,13 @@
     camera.style.transform = 'matrix3d(' + a.matrix.join(',') + ')';
     const item = a.item;
     eye.motion(q * item.x, q * item.y, 0, 0);
-    const iris = irisBounds();
-    const f = a.draw(k, iris) || {};
-    field(iris, f.wave, k, false, f.focus);
-    resolveRows(a, k, f);
-    body.style.setProperty('--title-a', f.title ?? ease((k - 0.5) / 0.29));
-    const retreat = a.reverse ? 1 - ease(t / 0.255) : 1;
-    body.style.setProperty('--panel-a', (f.copy ?? ease((k - 0.6) / 0.38)) * retreat);
-    body.style.setProperty('--type-blur', Math.max(0, f.blur || 0) + 'px');
-    body.style.setProperty('--extras', 1 - ease(k / 0.14));
-    body.style.setProperty('--handoff', ease((k - 0.26) / 0.46));
+    // Frame zero already has the outgoing smoke. Reuse it on the click.
+    if (t > 0) field(irisBounds(), a.draw(k), k);
+    const visible = a.reverse ? 1 - ease(t / 0.48) : ease(k / 0.52);
+    body.style.setProperty('--panel-a', visible);
+    body.style.setProperty('--extras', 1 - ease(k / 0.28));
+    body.style.setProperty('--handoff', ease(k / 0.65));
+    body.toggleAttribute('data-turn-ready', !a.reverse && visible >= 0.5);
   }
 
   function paint(t) {
@@ -500,10 +420,7 @@
       paintOpening(active, t);
       return;
     }
-    clear();
-    context.save();
     paintTurn(active, t);
-    context.restore();
   }
   function render(now, reading) {
     stats = reading;
@@ -609,8 +526,7 @@
   function redraw() {
     if (active) {
       const a = active;
-      if (a.item) a.layout = measure(a.item);
-      else compass.layout();
+      if (!a.item) compass.layout();
       a.draw = makeDraw(a);
       paint(a.elapsed / a.ms);
     } else {
@@ -852,7 +768,6 @@
       return preset;
     },
   };
-  fit();
   root.dataset.tone = 'balanced';
   compass.layout();
   document.addEventListener(
@@ -890,7 +805,6 @@
     if (e.persisted) announceReady();
   });
   window.addEventListener('resize', () => {
-    fit();
     trail.length = 0;
     travel = 0;
     const a = active;
@@ -909,7 +823,6 @@
       a.from[13] *= innerHeight / a.h;
       a.w = innerWidth;
       a.h = innerHeight;
-      a.layout = measure(a.item);
       a.draw = makeDraw(a);
     }
     paint(a.elapsed / a.ms);
@@ -1004,6 +917,12 @@
         return;
       }
       if (frozen) freeze(false);
+      // A second action on a visible target must reach its normal handler.
+      if (active?.type === 'turn' && e.target.closest('a,button,summary,input,select,.camera')) {
+        finish();
+        announce('interact');
+        return;
+      }
       if (active) {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -1101,7 +1020,15 @@
           memory: [],
           trail,
         });
-        await new Promise(requestAnimationFrame);
+        // A stalled compositor can hold the next frame past the startup
+        // watchdog. Start Calibrate as soon as the cover has had its chance.
+        await new Promise(resolve => {
+          const fallback = setTimeout(resolve, 65);
+          requestAnimationFrame(() => {
+            clearTimeout(fallback);
+            resolve();
+          });
+        });
       }
     } else field(null, null, null, true);
     announceReady();

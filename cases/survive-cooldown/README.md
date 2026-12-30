@@ -1,16 +1,14 @@
-# Both timer builds allowed a dash at eight seconds
+# Comparing two x64 builds of the Survive dash timer
 
-At exactly eight seconds, the timer and Qwen3 8B agreed that I could dash again. Either direction of the comparison gives that answer when the clock and the deadline read the same time.
+After a dash, Survive checks whether enough time has passed for the character to dash again. I isolated the [timer](https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/Source/SurgeMovementLab/LabCharacter.cpp#L310-L320) to compare the instructions MSVC generated for two implementations of the same C++ rule. Both builds allow a dash when the clock reaches or passes the deadline.
 
-A dash moves the character a short distance quickly. After a dash, a timer limits when the character can dash again. I isolated the [dash timer from Survive](https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/Source/SurgeMovementLab/LabCharacter.cpp#L310-L320) and gave Qwen3 only the compiled instructions. At 7.75 seconds, the timer still blocked the dash, but Qwen3 said I could go. At 8.25 seconds, the timer allowed the dash and Qwen3 said to wait. The model had read the comparison backwards.
-
-I chose eight seconds for the test. Survive uses four and sixteen seconds for its [practice and reference profiles](https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/Source/SurgeMovementLab/SurviveProfile.h#L17-L18), respectively. This example isolates the timer. A dash still in progress can prevent another one in the game.
+The test below uses finite values. Survive’s [practice and reference profiles](https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/unreal/SurgeMovementLab/Source/SurgeMovementLab/SurviveProfile.h#L17-L18) use four and sixteen seconds respectively. In the game, a dash still in progress can also block another one.
 
 <a name="how-the-plain-build-compares-the-clock-and-deadline"></a>
 
 ## Reading the plain x64 build
 
-In this Windows x64 function the clock arrives in `xmm0` and the deadline in `xmm1`. For `!(now < deadline)` MSVC emits the following comparison.
+On Windows x64, this function receives the clock in `xmm0` and the deadline in `xmm1`. For `!(now < deadline)` MSVC emits the following comparison.
 
 ```asm
 comisd xmm1, xmm0  ; compare the deadline with the current time
@@ -56,8 +54,14 @@ foreach ($variant in 0, 1) {
 
 ## Only the three exact deadlines agreed with Qwen3 8B
 
-I showed Qwen3 the compiled instructions and kept the source out of its input. It read `now >= deadline` as `now <= deadline`. All three equalities passed. All six neighboring times failed.
+I gave Qwen3 8B the compiled instructions without the source. It read `now >= deadline` as `now <= deadline`. The rules agree at equality, so testing only the exact deadlines would have hidden the reversal.
 
-Feedback left the score at 3/9 for each build. The mistake was already present in the plain version, so this test can’t tell me what the additional instructions cost the model.
+| Time against an eight-second deadline | Both compiled timers | Qwen3 8B |
+| --- | --- | --- |
+| 7.75 s | Wait | Dash |
+| 8.00 s | Dash | Dash |
+| 8.25 s | Dash | Wait |
+
+Across all three deadlines the model passed 3 of 9 checks per build, before and after feedback. It already reversed the comparison in the plain build, so I couldn’t isolate the effect of the additional instructions.
 
 [Compare the predictions in Insight](https://seaboose.me/insight.html#paper-01-cooldown) · [Read the test results](https://github.com/seaboose/Insight/blob/main/examples/01-cooldown/Worked%20paper.md#L25)

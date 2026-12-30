@@ -1,11 +1,3 @@
-#motion-field {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 7;
-  pointer-events: none;
-}
 body[data-study] .camera {
   transition: none !important;
   will-change: transform, opacity;
@@ -26,11 +18,7 @@ body[data-study='turn'] .silver-scale {
   transform: none !important;
   pointer-events: none;
 }
-.study-surface .intro h2 {
-  opacity: var(--title-a, 0) !important;
-  filter: blur(var(--type-blur, 0px));
-  transition: none !important;
-}
+.study-surface .intro h2,
 .study-surface .intro > p {
   opacity: var(--panel-a, 0) !important;
   transition: none !important;
@@ -89,17 +77,12 @@ body[data-study='intro'].opening-eye #enter {
   pointer-events: auto;
 }
 body[data-study] .study-surface .chapter-index {
-  opacity: 1 !important;
+  opacity: var(--panel-a, 0) !important;
   transition: none !important;
 }
-body[data-study] .study-surface .chapter-index a {
-  opacity: var(--reveal-row, 0) !important;
-  filter: blur(var(--row-soft, 3px));
-  translate: var(--row-x, 0) var(--row-y, 0);
-  transition: none !important;
-}
-body[data-study] .study-surface .intro > p {
-  filter: blur(calc((1 - var(--panel-a, 0)) * 3px));
+body[data-turn-ready] #reading section[data-side].study-surface,
+body[data-turn-ready][data-study='turn'] #back {
+  pointer-events: auto;
 }
 body[data-study='turn'] #help {
   visibility: hidden;
@@ -195,7 +178,6 @@ body[data-view='home'] #directions [data-edge]:focus-visible {
   #veil,
   #instruments,
   #evidence-field,
-  #motion-field,
   #reading-field {
     display: none;
   }
@@ -214,16 +196,6 @@ body[data-study] #reading section[data-side][inert]:not(.study-surface) {
 #directions [data-edge]::before {
   background: radial-gradient(closest-side, var(--paper) 20%, transparent 100%);
 }
-body[data-study] .study-surface .chapter-index a > span {
-  opacity: var(--row-copy, 0);
-}
-body[data-study] .study-surface .chapter-index a > small {
-  opacity: var(--row-tag, 0);
-}
-body[data-study] .study-surface .chapter-index a::after {
-  opacity: var(--row-copy, 0);
-}
-
 /* Keep identity and utilities clear of the northern entry in short windows. */
 @media (max-width: 760px) and (orientation: landscape) {
   .silver-mast nav a {

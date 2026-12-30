@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; style-src 'self'"><meta name="referrer" content="no-referrer">
-  <meta name="portfolio-release" content="71b0d52630ca">
+  <meta name="portfolio-release" content="263527307a25">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Surge | Sebastian Marquez</title>
-  <meta name="description" content="I built Survive to study AI detection in Surge. When I let a model choose its moves during play, it lost a life on a route it had finished untouched in simulation.">
+  <meta name="description" content="Surge analyzes recorded telemetry on Windows. Compare scripted replay with live model control in Survive, inspect detection rules and review the training results.">
   <link rel="canonical" href="https://seaboose.me/surge.html">
-  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=71b0d52630ca">
-  <link rel="stylesheet" href="guides.css?v=71b0d52630ca">
-  <script defer src="guides.js?v=71b0d52630ca"></script>
-  <link rel="stylesheet" href="study/pair.css?v=71b0d52630ca">
-  <script defer src="study/records.js?v=71b0d52630ca"></script>
-  <script defer src="study/viewer.js?v=71b0d52630ca"></script>
-  <script defer src="study/pair.js?v=71b0d52630ca"></script>
-  <link rel="stylesheet" media="screen" href="silver-pages.css?v=71b0d52630ca">
-  <script src="silver-theme.js?v=71b0d52630ca"></script>
-  <link rel="stylesheet" href="programs.css?v=71b0d52630ca" media="screen">
+  <link rel="icon" type="image/png" sizes="64x64" href="iris.png?v=263527307a25">
+  <link rel="stylesheet" href="guides.css?v=263527307a25">
+  <script defer src="guides.js?v=263527307a25"></script>
+  <link rel="stylesheet" href="study/pair.css?v=263527307a25">
+  <script defer src="study/records.js?v=263527307a25"></script>
+  <script defer src="study/viewer.js?v=263527307a25"></script>
+  <script defer src="study/pair.js?v=263527307a25"></script>
+  <link rel="stylesheet" media="screen" href="silver-pages.css?v=263527307a25">
+  <script src="silver-theme.js?v=263527307a25"></script>
+  <link rel="stylesheet" href="programs.css?v=263527307a25" media="screen">
 </head>
 <body>
   <header>
@@ -26,12 +26,12 @@
   <main>
     <div class="intro">
       <small data-program="surge">Surge · Survival 9.3.4 · AI detection</small>
-      <h1>The win that cost the model a life</h1>
-      <p>Surge is my Windows app for analyzing telemetry. For my research on AI control, I use events from Survive, a game I built in Unreal Engine. The character wins by lasting a minute with at least one life left. Both rounds here count as wins. Only one cost the character a life.</p>
-      <p>To study AI control, I needed a recording of a model making its own decisions in the game. In Saved commands, Survive plays back a round the model finished untouched in simulation. In Live control, the model chooses each move from the positions and attack warnings Survive sends back. Pause at 44.18 seconds and use <b>+1 tick</b> to reach 44.20. Switch to <b>Saved commands</b> and compare the lives beside <b>YOU</b>.</p>
+      <h1>Scripted replay and live model control</h1>
+      <p>Surge applies detection rules to recorded telemetry on Windows. I built Survive in Unreal Engine to study how well Surge can distinguish human play from AI control. A win in Survival 9.3.4 requires at least one life left after a minute.</p>
+      <p>In <b>Saved commands</b>, Survive replays moves a model chose in simulation. In <b>Live control</b>, the same model chooses each move from the positions and attack warnings the game sends back. Pause Live control at 44.18 seconds and use <b>+1 tick</b> to reach 44.20. Switch to <b>Saved commands</b> and compare the lives beside <b>YOU</b>.</p>
     </div>
     <surge-study><a href="study/index.html#hit">Compare the simulation and live game ↗</a></surge-study>
-    <p class="film-check">The game log records a hit at 44.183 seconds in Live control. The camera still shows three lives. Its next image at 44.20 shows two. When Survive repeated the 476 commands I’d saved from model <code>7301-inhumane</code>, the hook missed and all 38 spell hits landed on the same ticks as in simulation.</p>
+    <p class="film-check">Both rounds ended in a win. In Live control the game logged a hit at 44.183 seconds. The camera still showed three lives until the next image at 44.20 showed two. With the 476 saved commands from model <code>7301-inhumane</code>, the hook missed, and all 38 spell hits landed on the same ticks as in simulation.</p>
     <p class="study-links">
       <a href="study/index.html#hit">Compare the recordings ↗</a>
       <a href="study/index.html#training">How I chose the round and trained the model ↗</a>
@@ -40,45 +40,45 @@
     <div class="surge-pair" data-research>
       <div class="pair-case" id="missed-death">
         <div class="pair-note">Study 22 · Stage 15 · Round 406095</div>
-        <h2>Why my forecast missed a fatal hit</h2>
-        <p>A hook took the character’s last life in an earlier round. When I fed the recorded clicks into my simulator, the hook landed right on time. When the simulator had to predict the clicks, the character escaped.</p>
-        <p>Recall, the program playing that round, followed fixed rules based on pictures of the game. I laid its recorded path over my forecast and worked back from the hook to the first place the paths split.</p>
+        <h2>The missed fatal hit on route 406095</h2>
+        <p>In this earlier study, a rule-based controller called Recall chose moves from images of the game. A hook took the character’s last life. My simulator reproduced the hit when it replayed Recall’s recorded clicks, but predicted an escape when it had to infer those clicks.</p>
+        <p>I traced both paths back from the hook to find the first difference that could have changed the outcome.</p>
         <figure>
           <a class="pair-zoom" href="study/trace.svg" aria-label="Enlarge the graph of the recorded and predicted paths">
             <img src="study/trace.svg" width="1200" height="1070" loading="lazy" alt="The paths first split by 11.08 cm. By the hook warning the gap was 121.15 cm. The predicted path turns away from a bomb and clears the hook. The recorded path ends in a fatal hit.">
             <span>Enlarge the paths <b aria-hidden="true">↗</b></span>
           </a>
-          <figcaption>At tick 3404 my forecast added a dodge to avoid a bomb. Removing that turn brought back the fatal hit at tick 3455 only when I kept the later commands fixed. When I dropped just that click and let Recall choose its next move, it raised a shield and survived.</figcaption>
+          <figcaption>At tick 3404 the forecast included a turn to dodge a bomb. Removing it restored the fatal hit at tick 3455 only when I held the later commands fixed. Given a new choice, Recall raised a shield and survived.</figcaption>
         </figure>
         <div class="pair-reading">
           <div><h3>The first gap opened before the warning</h3>
-            <p>At tick 3157, my simulated character was 11.08 cm off course. An order to move and attack had arrived three ticks late. I corrected the delay, but the character still survived. By the time the hook warning appeared in the original forecast, the two paths were already 121.15 cm apart.</p>
+            <p>At tick 3157 a move-and-attack order arrived three ticks late in the simulation. The paths diverged by 11.08 cm. Correcting that delay alone left the character alive. In the original forecast the gap had grown to 121.15 cm by the time the hook warning appeared.</p>
           </div>
           <div><h3>A turn to avoid a bomb also cleared the hook</h3>
-            <p>Follow the paths from the open circles. The turn around the bomb carried the character out of the hook’s reach. Removing that turn explained my error in this recording. The shield showed why I couldn’t assume the same change would be fatal in a new round.</p>
+            <p>The open circles mark the warning. Follow the predicted path around the bomb and the recorded path toward the hook. The extra turn explains why the original forecast missed the hit. The shield explains why removing a dodge need not be fatal when Recall can choose again.</p>
           </div>
         </div>
       </div>
       <div class="pair-case" id="practice">
         <div class="pair-note">Stage 16.5E · Training in simulation</div>
         <h2>Practice on Inhumane led to more hit-free finishes</h2>
-        <p>In a forecast, an escape that never happened counts as an error. In training, I’d reward a model for making that dodge.</p>
-        <p>The two wins in the film hid a difference I cared about. For the training comparison, I counted how often a model finished the whole minute with all three lives on Inhumane, the hardest setting.</p>
-        <p>The 32 pairs came from a separate experiment, Stage 16.5D. Within each pair the models started with identical weights. One practiced on Easy and the other on Inhumane. I trained both with Proximal Policy Optimization (PPO), which adjusted how often each model chose moves that earned it points for survival and damage.</p>
-        <p>Once training stopped, I gave both groups the same 48 new routes on Inhumane in simulation. A route fixes the starting conditions. Each model still chose its own path.</p>
+        <p>A character can win with one life left or with all three. I counted hit-free finishes to distinguish those outcomes.</p>
+        <p>This comparison uses a separate set of models from Stage 16.5D. All tests ran in simulation on Inhumane, the hardest setting.</p>
+        <p>Within each of the 32 pairs, the models started with identical weights. I used Proximal Policy Optimization (PPO) to train one model on Easy and the other on Inhumane. The rewards reflected both survival and damage dealt.</p>
+        <p>With training off, both groups faced the same 48 new routes. A route fixes the starting conditions and leaves each model free to choose its path.</p>
         <figure>
           <a class="pair-zoom" href="study/e-training.svg" aria-label="Enlarge the training comparison and both uncertainty intervals">
             <img src="study/e-training.svg" width="1200" height="1028" loading="lazy" alt="Easy practice gave 652 hit-free finishes in 1,536 rounds. Inhumane practice gave 827. Inhumane helped in 26 pairs and Easy helped in six. The interval for damage includes a loss of 8.03%.">
             <span>Enlarge the comparison <b aria-hidden="true">↗</b></span>
           </a>
-          <figcaption>Of 1,536 rounds per group, the models trained on Easy finished 652 untouched. Their partners trained on Inhumane finished 827. That’s 175 more clean finishes, a gain of 11.39 percentage points.</figcaption>
+          <figcaption>The models trained on Inhumane finished 827 of 1,536 rounds without a hit, up from 652 of 1,536 for Easy. That adds 175 hit-free finishes, a gain of 11.39 percentage points.</figcaption>
         </figure>
         <div class="pair-reading">
-          <div><h3>How much practice helped</h3>
-            <p>I’d set a target of five extra clean finishes per hundred rounds. The paired 95% interval for the gain runs from 3.71 to 19.14 percentage points. That leaves room for a gain smaller than five.</p>
+          <div><h3>Uncertainty in the gain</h3>
+            <p>The paired 95% interval spans 3.71 to 19.14 percentage points. A gain below my five-point target remains plausible.</p>
           </div>
-          <div><h3>The cost of staying out of range</h3>
-            <p>A model that stays far enough away to avoid a hit might also be too far away to land a spell. The Inhumane group dealt 3.21% more damage on average, but the interval allows a loss of 8.03%. I’d set my limit at 5%, so I’d repeat the training before choosing a schedule.</p>
+          <div><h3>Damage dealt</h3>
+            <p>I limited the acceptable loss in damage to 5% because avoiding attacks can also put the target out of range. The Inhumane group dealt 3.21% more damage on average, but the interval allows a loss of 8.03%. I’d repeat training before choosing a schedule.</p>
           </div>
         </div>
         <div class="pair-links"><a href="study/index.html#training">How I compared training schedules</a></div>
@@ -89,9 +89,9 @@
       <a href="https://github.com/seaboose/Surge">v0.4.6 candidate source ↗</a>
       <a href="https://github.com/seaboose/Surge/releases/tag/v0.4.5">Public release v0.4.5 ↗</a>
     </div>
-     <h2>Tracing a speed warning back to one step</h2>
-      <p>I started this project to learn detection engineering. Even recording a round posed a problem. If saving a file delayed the game, I could end up measuring a delay I’d introduced myself. I also needed to be able to open the recording safely afterward.</p>
-    <p>In a separate test I ran the same script twice, once at normal walking speed and once with the speed turned up. I knew a program had played both rounds. A warning about the distance it walked could tell me which run was faster, but the warning alone couldn’t identify the program. I recorded both runs in Surge v0.4.4 and opened them in v0.4.5.</p>
+     <h2>Walking speed alerts in Surge</h2>
+      <p>Saving a recording to disk can delay the game and change the timing I’m measuring. Part of learning detection engineering was working out how to collect those events without disrupting play and how to handle the files safely.</p>
+    <p>Surge v0.4.4 recorded two scripted runs in Survive, one at normal walking speed and one at a higher speed. The clips below show the review in v0.4.5.</p>
     <div class="links"><a href="investigation/index.html#recorded-tour">Watch the full replay</a></div>
     <nav aria-label="Surge steps">
       <a href="#step-1">01 Play</a>
@@ -104,96 +104,96 @@
       <div>
         <small>01 / 05 · Play · Survive · 60 seconds · Seed 1337</small>
         <h2>The same script at two speeds</h2>
-        <p>The recording shows the faster of two runs. Both lasted a minute and began at the same position.</p>
+        <p>Both runs used the same script, starting position and duration. The recording shows the faster run.</p>
         <a href="#step-2">Next · Check the recording →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-1.png?v=71b0d52630ca" aria-label="Surge round setup with Controlled speed violation selected and seed 1337" src="assets/guides/surge-1.mp4?v=71b0d52630ca"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-1.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-1.png?v=263527307a25" aria-label="Surge round setup with Controlled speed violation selected and seed 1337" src="assets/guides/surge-1.mp4?v=263527307a25"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-1.png?v=263527307a25">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-2">
       <div>
         <small>02 / 05 · Record</small>
-        <h2>Some steps went unchecked</h2>
-        <p>A single position tells me where the character was. To measure its speed I need another reading 15–150 milliseconds away. In the normal run Surge found no violations and skipped 53 intervals it couldn’t judge. In the faster one it flagged 94 and skipped 44.</p>
+        <h2>Which intervals Surge can measure</h2>
+        <p>Surge compares positions recorded 15–150 milliseconds apart. At normal speed it flagged no intervals and skipped 53 it couldn’t assess. At the higher speed it flagged 94 and skipped 44.</p>
         <a href="#step-3">Next · Find the flagged step →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-2.png?v=71b0d52630ca" aria-label="Surge's Recording view with game time and recording diagnostics" src="assets/guides/surge-2.mp4?v=71b0d52630ca"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-2.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-2.png?v=263527307a25" aria-label="Game time and recording diagnostics in Surge’s Recording view" src="assets/guides/surge-2.mp4?v=263527307a25"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-2.png?v=263527307a25">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-3">
       <div>
         <small>03 / 05 · Review</small>
-        <h2>The extra 3.83 cm in records 689 and 692</h2>
-        <p>At 20.006 seconds on the game clock, the character stood 20 cm from its position 33.334 milliseconds earlier. At the allowed walking speed it could have covered 16.167 cm. Subtract first, then round, and you’ll get the 3.83 cm in the report.</p>
+        <h2>Displacement between records 689 and 692</h2>
+        <p>At 20.006 seconds the character was 20 cm from its position 33.334 milliseconds earlier. The walking rule allowed 16.167 cm in that interval. The report rounds the excess to 3.83 cm.</p>
         <a href="#step-4">Next · Write up the alert →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-3.png?v=71b0d52630ca" aria-label="Surge replay at 20.006 seconds with the observed distance, allowance, and source record range" src="assets/guides/surge-3.mp4?v=71b0d52630ca"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-3.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-3.png?v=263527307a25" aria-label="Surge replay at 20.006 seconds with the observed distance, allowance, and source record range" src="assets/guides/surge-3.mp4?v=263527307a25"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-3.png?v=263527307a25">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-4">
       <div>
         <small>04 / 05 · Explain</small>
-        <h2>The distance alone can’t identify the controls</h2>
-        <p>I can account for every centimeter of that warning because I set the speed myself. Someone with just the file could check my calculation and still have no way to decide whether a person or a program was walking.</p>
+        <h2>What the warning establishes</h2>
+        <p>The straight line between the two positions gives a lower bound on the distance traveled. The file supports the speed warning even if the path curved. Identifying who controlled the character requires separate evidence.</p>
         <a href="#step-5">Next · Follow the citation →</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-4.png?v=71b0d52630ca" aria-label="Surge's investigation editor with analyst narrative and attached source evidence" src="assets/guides/surge-4.mp4?v=71b0d52630ca"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-4.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-4.png?v=263527307a25" aria-label="Analyst notes and attached source evidence in the Surge investigation editor" src="assets/guides/surge-4.mp4?v=263527307a25"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-4.png?v=263527307a25">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="step" id="step-5">
       <div>
         <small>05 / 05 · Export</small>
-        <h2>Checking my calculation without the game</h2>
-        <p>In the November 4 report, the link marked E1 takes you to the two readings behind the warning. With both times and the original coordinates, you can check the step without a copy of Survive.</p>
+        <h2>Evidence in the exported report</h2>
+        <p>The November 4 report lists both timestamps and the original coordinates under E1. You can check the calculation there without installing Survive.</p>
         <a href="investigation/evidence/v0.4.5/demonstration-report.html#E1">Inspect the exported interval</a>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="assets/guides/surge-5.png?v=71b0d52630ca" aria-label="Surge's report export interface showing report readiness and investigation export" src="assets/guides/surge-5.mp4?v=71b0d52630ca"></video>
-        <figcaption>Silent recording · <a href="assets/guides/surge-5.png?v=71b0d52630ca">Open full-size screenshot</a></figcaption>
+        <video controls playsinline preload="none" poster="assets/guides/surge-5.png?v=263527307a25" aria-label="Surge's report export interface showing report readiness and investigation export" src="assets/guides/surge-5.mp4?v=263527307a25"></video>
+        <figcaption>Silent recording · <a href="assets/guides/surge-5.png?v=263527307a25">Open full-size screenshot</a></figcaption>
       </figure>
     </section>
     <section class="note" id="survival-934">
       <small>Development studies · December 23–28, 2026</small>
-      <h2>My detector missed every program that could walk between attacks</h2>
-      <p>I knew exactly which 30 rounds came from software. Three programs could move only as part of an attack. On six Easy starts apiece my first detector, D0, flagged all 18 rounds. Two other programs could walk simply by clicking the ground. On those same starts D0 missed all 12 of their rounds. It could have learned a habit shared by the first three programs.</p>
-      <p>I also had to decide which clicks I could fairly compare. A program can try to attack and the game can refuse the order. The recording I gave Surge showed which orders the game accepted.</p><p>In Study 5 the programs also kept their own logs. I found 23 attempts with no matching order in the game. Two fell within the periods a later detector, D3, examined. Putting them back changed one verdict. I kept the original scores because I couldn’t recover the missing attempts for the human recordings.</p>
-      <h3>My scoring gave a missed death full credit</h3>
-      <p>In Study 20 I’d asked whether the character would lose a life over the next eight seconds. It had two left and lost both. I’d predicted the first hit and got full credit, even though I’d missed the one that killed it. I began counting deaths separately. That’s how I came to investigate <a href="#missed-death">the hook that missed in my forecast</a>.</p>
+      <h2>D0 missed all 12 rounds with independent movement</h2>
+      <p>Of the five programs in this test, three could move only as part of an attack. My first detector, D0, flagged all 18 of their rounds across six Easy starts. The other two could walk by clicking the ground between attacks. D0 missed all 12 of those rounds on the same starts. It may have detected a movement pattern specific to the first three programs.</p>
+      <p>Surge recorded accepted orders. An attack that the game refused left no corresponding order, even when the program logged the attempt.</p><p>In Study 5 I found 23 such attempts. Two fell inside the periods a later detector, D3, examined. Including them changed one verdict. I kept the original scores because the human recordings lacked equivalent records of attempted clicks.</p>
+      <h3>Scoring hits and deaths separately</h3>
+      <p>In Study 20 I scored whether the character would lose a life in the next eight seconds. When it lost both remaining lives, predicting the first hit earned full credit. My forecast missed the fatal hit. I began scoring deaths separately and later traced <a href="#missed-death">another missed death to a predicted dodge</a>.</p>
       <div class="links"><a href="https://github.com/seaboose/Surge/tree/main/docs/survive-research">Corrections to all 22 studies and the path comparison ↗</a></div>
       <h3 id="training">One pair accounted for 25 of the 29 extra wins</h3>
-      <p>Watching a character stand still under a bomb tells me very little about the model. It might have missed the warning on screen. It might also have seen the danger and chosen to keep attacking. To study the choice, I gave the model positions and warnings directly from my simulation of Survival 9.3.4.</p>
-      <p>I rewarded damage as well as survival. That gave the model a reason to keep attacking when it could have spent the minute dodging. One small network ranked the available moves. Another estimated the reward still to come. I trained them together with Proximal Policy Optimization (PPO), which can make a move more likely when it works out better than expected.</p>
-      <p>My first training experiment used three models, each starting from different random weights. After 768 practice rounds on Easy I turned learning off. Each model finished all 48 routes it had practiced on. Only 7301-96 met every target, including 95% accuracy with spells. More Easy practice raised scores there, so I checked what I’d be giving up elsewhere. All three finished fewer rounds on Inhumane, the hardest setting.</p>
-      <p>After the models lost ground on Inhumane, I tried mixing all four settings during practice. I couldn’t just give each model the same number of games. A model that dies ten seconds in gets far fewer chances to make a choice than one that plays the full minute.</p>
-      <p>I took eight untrained models and made five copies of each. Four practiced on a single difficulty apiece. The fifth rotated through all four. I stopped at update 48, after 344,832 decisions per copy, then gave each copy 24 familiar routes per difficulty.</p>
-      <p>I compared the copies that rotated with their partners that stayed on Easy. Out of 768 rounds the Easy models survived 711 (92.6%) and their partners 740 (96.4%). In run 7301 alone, 7301-mixed finished 93 of 96 while 7301-easy finished 68. Without that pair, just four of the 29 extra wins remain.</p>
+      <p>I supplied positions and warnings directly from the Survival 9.3.4 simulator. Otherwise, if the model kept attacking during a bomb warning, I couldn’t tell whether it had missed the warning on screen or chosen to keep attacking.</p>
+      <p>A reward for survival alone would let a model spend the entire round dodging. I included damage dealt in the reward. One network ranked the available moves and another estimated the remaining reward. Proximal Policy Optimization (PPO) adjusted how often the model chose each move.</p>
+      <p>The first three models started from different random weights. After 768 practice rounds on Easy, all three finished the 48 familiar routes with learning off. Only 7301-96 met every target, including 95% spell accuracy. Extra practice on Easy raised scores there but reduced the number of finishes on Inhumane for all three models.</p>
+      <p>I tried rotating through all four difficulties. Early deaths reduce the number of choices a model can make, so I matched the number of decisions across schedules.</p>
+      <p>Each of eight starting models had five copies. Four trained on a single difficulty each and the fifth rotated through all four. At update 48, after 344,832 decisions per copy, I tested each copy on 24 familiar routes per difficulty.</p>
+      <p>The Easy group survived 711 of 768 rounds (92.6%) and the mixed group survived 740 (96.4%). In run 7301, 7301-mixed finished 93 of 96 and 7301-easy finished 68. The other seven pairs accounted for only four of the 29 extra wins.</p>
       <p>The gain of 3.8 percentage points fell short of the five I’d required. Resampling starts and routes separately gave a 95% interval from a loss of 2.1 points to a gain of 11.6. I’d also required the entire interval to be above zero. Easy remained the reference and the final test routes stayed untouched.</p>
       <details><summary>Two different models shared a filename</summary>
       <p>The two copies from Stage 16.5C, run 7301, share the filename step-048.npz and have no separate documented names. I use the evaluation IDs 7301-mixed for the model trained on all four settings and 7301-easy for its Easy partner. My local NumPy trainer strata165 calls ppo165 to apply PPO to two feedforward networks with one hidden layer of 32 units each.</p></details>
       <h3 id="training-repeat">A five-point gain would have required 100.77% survival</h3>
-      <p>I wanted to know whether I’d see the same gain if I started the models from scratch and gave them routes they’d never practiced. This time I used 32 new starting models and 48 new routes. The copies trained on Easy survived 95.77% of their rounds. Even perfect play could add only 4.23 points. Mixed practice reached 96.92%, an extra 71 finishes in 6,144 pairs. The paired interval still allowed a small loss, so I left the schedule open.</p>
+      <p>I repeated the comparison with 32 new starting models and 48 new routes. The Easy group survived 95.77% of its rounds. Even perfect play could add only 4.23 percentage points. Mixed practice reached 96.92%, an extra 71 finishes across 6,144 pairs. The paired interval still allowed a small loss. I left the schedule open.</p>
       <p><a href="replay/index.html#training">See the paired scores and the interrupted camera test ↗</a></p>
-      <h3 id="training-live">A win could hide two lost lives</h3>
-      <p>In the four live trials I predicted which rounds the models would finish. I missed the lost lives in both wins. I went back to the <a href="#practice">training comparison</a> to show what a finish count leaves out. After I corrected the simulation, I could predict <a href="study/index.html#fresh">six new games</a> down to each move, provided the game clock could wait while the model chose. In ordinary play the delay still varies.</p>
+      <h3 id="training-live">Live control and the timing of decisions</h3>
+      <p>My forecasts matched survival in four live trials but missed the lives lost in both wins. The <a href="#practice">training comparison</a> counts hit-free finishes separately. After correcting the simulation, I predicted every choice in <a href="study/index.html#fresh">six new games</a> with the game clock set to wait for each decision. In ordinary play the delay varies.</p>
     </section>
     <section class="note" id="systems-evidence">
       <small>Independent check · Windows</small>
-      <h2>I could still check the readable part of a library</h2>
-      <p>Surge also depends on what Windows will let me read. In a separate test I used a C++ program to compare two parts of a library (DLL) in its own memory with a reference. Both matched. Then I made one part unreadable. I could still verify the other one, and the program reported the inaccessible part as <strong>Unknown</strong>.</p>
+      <h2>Partial reads of a Windows library</h2>
+      <p>Surge’s C++ collector compared two ranges of a Windows library (DLL) in its own process with a reference file. Both matched. When I made one range unreadable, the collector reported <strong>Unknown</strong> for that range and still verified the other.</p>
       <div class="links"><a href="https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/demos/native/expected.json">Compare the recorded verdicts</a><a href="https://github.com/seaboose/Surge/blob/8ec22fafec65c70f8150de9044ec51bb5c6dcfb1/native/code_range_collector.cpp#L215-L242">Read the C++ check</a></div>
-      <h3>Five repeats still covered just 15 bytes</h3>
-      <p>In Ghidra I could see three locations in the library. My samples covered nine bytes at one and six at another. Five readings gave me ten matches at those same two locations. I had no measurement for the third.</p>
-      <div class="links"><a href="https://github.com/seaboose/Surge/blob/d0ba9181d3ebadcf5e6e216331efff5680369bb7/docs/native-comparison.md#what-i-measured">Check the range measurements</a><a href="https://github.com/seaboose/Surge/blob/d0ba9181d3ebadcf5e6e216331efff5680369bb7/native/README.md#build-and-check-the-public-source">Build and test the C++ collector</a><a href="index.html#resume">Interactive resume</a></div>
-      <h3 id="dash-timer">A dash can pass its timer and still fail</h3>
-      <p>A dash moves the character in a short burst. At the exact deadline the timer permits another dash. If the previous one is still in progress, Survive can turn down the request anyway.</p>
+      <h3>Coverage across five reads</h3>
+      <p>Ghidra showed three locations in the library. The collector sampled nine bytes at one and six at another. Five readings produced ten matches across the same 15 bytes. The third location remained untested.</p>
+      <div class="links"><a href="https://github.com/seaboose/Surge/blob/d0ba9181d3ebadcf5e6e216331efff5680369bb7/docs/native-comparison.md#what-i-measured">Check the range measurements</a><a href="https://github.com/seaboose/Surge/blob/d0ba9181d3ebadcf5e6e216331efff5680369bb7/native/README.md#build-and-check-the-public-source">Build and test the C++ collector</a><a href="index.html#resume">Interactive Resume</a></div>
+      <h3 id="dash-timer">Timer and movement checks in Survive</h3>
+      <p>A dash moves the character in a short burst. The compiled timer permits another dash at the exact deadline. Survive can still reject the request if the previous dash is in progress.</p>
       <div class="links"><a href="https://github.com/seaboose/security-portfolio/tree/main/cases/survive-cooldown">See the isolated C++ example</a><a href="insight.html#paper-01-cooldown">Check the compiled timer in Insight</a></div>
     </section>
   </main>

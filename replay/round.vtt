@@ -2,7 +2,7 @@ WEBVTT
 
 00:00:00.000 --> 00:00:05.717
 476 saved commands
-I sent Survive the model’s moves. Follow YOU in the game and the turquoise arrow in simulation.
+Follow YOU in Survive and the turquoise arrow in simulation.
 
 00:00:05.717 --> 00:00:09.867
 One choice every four ticks
@@ -18,7 +18,7 @@ Bolt lands at 18.55 seconds. Root follows at 18.85.
 
 00:00:21.500 --> 00:00:27.900
 A wall in the way
-At 22.20 and 22.60 seconds, Survive adjusts the destinations I sent because of a wall.
+At 22.20 and 22.60 seconds, Survive adjusts both destinations to account for a wall.
 
 00:00:27.900 --> 00:00:34.167
 422 decisions to wait
@@ -30,12 +30,12 @@ In training I awarded 0.20 points for landing Root. Getting hit cost 1.25.
 
 00:00:40.750 --> 00:00:47.200
 A gap between pictures
-I checked position 60 times a second. The camera saved about 15 images a second.
+Positions update 60 times a second. The camera captured about 15 images a second.
 
 00:00:47.200 --> 00:00:53.967
 Timing a response
-I set the model’s decision times. That schedule affects the delay Surge measures after a warning.
+The four-tick decision schedule affects the delay Surge measures after a warning.
 
 00:00:53.967 --> 00:01:00.000
 All 38 hits landed on time
-I knew the moves worked. I still had to let the model choose during play.
+The replay matched the timing of every spell hit. Live control was a separate test.
