@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import '../cases/parallax/verify.mjs';
 import {createHash} from 'node:crypto';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -148,6 +149,22 @@ for (const file of ['silver.css','silver-pages.css','programs.css']) {
 }
 const comparison = home.split('<article aria-labelledby="parallax"')[1].split('</article>')[0];
 assert.deepEqual([...comparison.matchAll(/<meter min="0" max="256" value="(\d+)"/g)].map(m=>Number(m[1])),[256,256,176]);
+const rates = [...comparison.matchAll(/data-px="([a-z]+)"[^>]*>[^<]*<strong>([0-9.]+)%/g)].map(m => [m[1],m[2]]);
+assert.deepEqual(rates,[['plain','95.05'],['reordered','84.34'],['aligned','95.05']]);
+assert(comparison.includes('10.71 percentage points'));
+assert(comparison.includes('href="parallax.html"'));
+assert(comparison.includes('href="https://github.com/seaboose/Parallax"'));
+// The standalone app uses hashes for its two embedded resources.
+const lab = read('parallax.html');
+assert(lab.includes("default-src 'none'") && lab.includes("base-uri 'none'") && lab.includes("form-action 'none'"));
+assert.doesNotMatch(lab, /unsafe-inline|unsafe-eval|<script[^>]+src=/i);
+for (const tag of ['style','script']) {
+  const blocks = [...lab.matchAll(new RegExp('<' + tag + '[^>]*>(.*?)</' + tag + '>', 'gis'))];
+  assert.equal(blocks.length, 1);
+  const hash = createHash('sha256').update(blocks[0][1]).digest('base64');
+  assert(lab.includes(tag + "-src 'sha256-" + hash + "'"), 'Invalid Parallax ' + tag + ' hash');
+}
+assert(existsSync(resolve(root,'cases/parallax/workbench.png')));
 assert(comparison.includes('one saved response per condition'), 'Keep the single-response limitation');
 assert(home.includes('44.183 seconds') && home.includes('44.20') && home.includes('data-film-hit'));
 assert(home.includes('id="dns-card" data-stop') && home.includes('class="trial clock-example"'));

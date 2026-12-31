@@ -20,9 +20,9 @@ Insight disassembles Windows x64 binaries without executing them. It maps instru
 
 ### [Parallax](https://seaboose.me/#parallax)
 
-Parallax is a Windows application for evaluating how accurately models interpret obfuscated code and how much computation they use. It scores predictions against compiled C++ programs on inputs withheld from training.
+Parallax compares model predictions with the output of obfuscated C++ programs. The public browser edition trains a classifier on a single task and shows how individual answers change during training. The Windows research workbench stays private.
 
-The [browser comparison](showcase.js) uses saved predictions from an earlier pilot. Both revisions start from the same answer. Only one includes test feedback.
+[Run Parallax 0.1.0](https://seaboose.me/parallax.html) · [Source and tests](https://github.com/seaboose/Parallax) · [Lookup table experiment](cases/parallax/README.md)
 
 ### [StudyStep](https://seaboose.me/studystep.html)
 

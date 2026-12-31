@@ -1,0 +1,134 @@
+/* One fixture explains the observation. The three rates describe the full comparison. */
+#reading .px-layout {
+  --sample: #943a18;
+  container: layout-study / inline-size;
+  margin: 1.4em 0;
+  color: var(--ink);
+  font: 15px/1.4 var(--ui);
+  border-block: 1px solid var(--divider);
+}
+:root[data-silver='dark'] #reading .px-layout {
+  --sample: #ffc180;
+}
+#reading .px-layout figcaption,
+.px-layout .px-sample {
+  font: 13px/1.4 var(--mono);
+  color: var(--muted);
+  margin: 0;
+  text-align: left;
+}
+#reading .px-layout figcaption {
+  padding: 15px 0 5px;
+}
+.px-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--divider);
+}
+#reading .px-choices button {
+  cursor: pointer;
+  font: 500 clamp(13px, 3.15cqw, 16px)/1.3 var(--ui);
+  color: var(--copy);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  text-align: left;
+  padding: 10px 3px 9px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  border-radius: 0;
+}
+#reading .px-choices strong {
+  display: block;
+  font: 400 clamp(22px, 6.7cqw, 40px)/1.14 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  margin-top: 4px;
+  color: inherit;
+}
+#reading .px-choices button[aria-pressed='true'] {
+  color: var(--sample);
+  border-color: currentColor;
+}
+#reading .px-choices button:is(:hover, :focus-visible) {
+  background: var(--panel);
+}
+#reading .px-choices button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.px-demo {
+  display: grid;
+  grid-template-columns: min(36%, 188px) 1fr;
+  gap: 6%;
+  align-items: center;
+  padding: 20px 0;
+}
+#reading .px-demo svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  fill: currentColor;
+}
+.px-layout .px-target {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.px-layout .px-seen {
+  fill: var(--sample);
+  stroke: var(--paper);
+  stroke-width: 0.6;
+}
+#reading .px-layout output {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin: 12px 0;
+  font: 13px/1.4 var(--ui);
+  color: var(--copy);
+}
+.px-layout output span::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--ink);
+  margin-right: 6px;
+}
+.px-layout output .px-dot::before {
+  border-color: transparent;
+  border-radius: 50%;
+  background: var(--sample);
+}
+#reading .px-layout output strong {
+  display: block;
+  font: 600 16px/1.45 var(--ui);
+  color: var(--ink);
+}
+.px-layout .px-caption {
+  font: 14px/1.45 var(--ui);
+  color: var(--copy);
+}
+@container layout-study (max-width: 425px) {
+  .px-demo {
+    grid-template-columns: 40% 1fr;
+    gap: 6px 5%;
+    padding-block: 14px;
+  }
+  .px-demo > div {
+    display: contents;
+  }
+  .px-demo .px-sample {
+    grid-column: 1 / -1;
+  }
+  .px-demo svg {
+    grid-row: 2;
+  }
+  .px-demo .px-caption {
+    grid-column: 1 / -1;
+    padding-bottom: 4px;
+  }
+}

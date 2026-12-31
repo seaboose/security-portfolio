@@ -1,0 +1,100 @@
+{
+  "study": 15,
+  "checkpoint": "C",
+  "newLabels": 256,
+  "collections": 3,
+  "tasksPerProject": 5,
+  "drawsPerTask": 3,
+  "casesPerClass": 128,
+  "qualification": [
+    {
+      "project": "date",
+      "plainPasses": [15, 15, 15]
+    },
+    {
+      "project": "nlohmann/json",
+      "plainPasses": [15, 15, 15]
+    }
+  ],
+  "evaluation": [
+    {
+      "project": "dynamic_bitset",
+      "plainCorrect": [3665, 3660, 3626],
+      "reorderedCorrect": [2875, 2895, 2852],
+      "alignedCorrect": [3665, 3660, 3626],
+      "plainPasses": [15, 15, 15]
+    },
+    {
+      "project": "TinyXML-2",
+      "plainCorrect": [3635, 3690, 3659],
+      "reorderedCorrect": [3300, 3351, 3325],
+      "alignedCorrect": [3635, 3690, 3659],
+      "plainPasses": [15, 15, 15]
+    },
+    {
+      "project": "jsmn",
+      "plainCorrect": [3642, 3658, 3658],
+      "reorderedCorrect": [3174, 3178, 3198],
+      "alignedCorrect": [3642, 3658, 3658],
+      "plainPasses": [15, 15, 15]
+    },
+    {
+      "project": "utf8.h",
+      "plainCorrect": [3621, 3646, 3619],
+      "reorderedCorrect": [3285, 3289, 3292],
+      "alignedCorrect": [3621, 3646, 3619],
+      "plainPasses": [15, 15, 15]
+    },
+    {
+      "project": "cute_c2",
+      "plainCorrect": [3639, 3659, 3624],
+      "reorderedCorrect": [3438, 3479, 3425],
+      "alignedCorrect": [3639, 3659, 3624],
+      "plainPasses": [15, 15, 15]
+    },
+    {
+      "project": "magic_enum",
+      "plainCorrect": [3672, 3676, 3689],
+      "reorderedCorrect": [2902, 2984, 2984],
+      "alignedCorrect": [3672, 3676, 3689],
+      "plainPasses": [15, 15, 15]
+    },
+    {
+      "project": "Yocto/Math",
+      "plainCorrect": [3645, 3679, 3603],
+      "reorderedCorrect": [3418, 3447, 3355],
+      "alignedCorrect": [3645, 3679, 3603],
+      "plainPasses": [15, 15, 15]
+    },
+    {
+      "project": "DirectXMath",
+      "plainCorrect": [3680, 3663, 3671],
+      "reorderedCorrect": [3518, 3527, 3527],
+      "alignedCorrect": [3680, 3663, 3671],
+      "plainPasses": [15, 15, 15]
+    }
+  ],
+  "replication": [
+    {
+      "project": "HandmadeMath",
+      "plainCorrect": [3669, 3657, 3637],
+      "reorderedCorrect": [3137, 3146, 3101],
+      "alignedCorrect": [3669, 3657, 3637],
+      "plainPasses": [15, 15, 15]
+    },
+    {
+      "project": "stb_rect_pack",
+      "plainCorrect": [3677, 3660, 3695],
+      "reorderedCorrect": [2920, 2938, 2940],
+      "alignedCorrect": [3677, 3660, 3695],
+      "plainPasses": [15, 15, 15]
+    },
+    {
+      "project": "sheredom/json.h",
+      "plainCorrect": [3658, 3641, 3668],
+      "reorderedCorrect": [2928, 2958, 2852],
+      "alignedCorrect": [3658, 3641, 3668],
+      "plainPasses": [15, 15, 15]
+    }
+  ]
+}

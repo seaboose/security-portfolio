@@ -34,6 +34,8 @@
   <link rel="stylesheet" href="chapters.css?v=263527307a25">
   <link rel="stylesheet" href="study/pair.css?v=263527307a25">
   <link rel="stylesheet" href="showcase.css?v=263527307a25">
+  <link rel="stylesheet" href="parallax-study.css?v=263527307a25">
+  <script defer src="parallax-study.js?v=263527307a25"></script>
   <script defer src="study/pair.js?v=263527307a25"></script>
   <script defer src="showcase.js?v=263527307a25"></script>
   <script defer src="presets.js?v=263527307a25"></script>
@@ -68,7 +70,7 @@
     <p>I study Information Security at Cal Poly Pomona. My work includes Windows tools for detection engineering and reverse engineering, and research on how language models interpret compiled code.</p>
     <a href="surge.html">Surge · Telemetry analysis</a>
     <a href="insight.html">Insight</a>
-    <p>Parallax · Model accuracy and computational cost on obfuscated code.</p>
+    <p>Parallax · How obfuscation affects model predictions and program runtime.</p>
     <a href="studystep.html">StudyStep · Flashcards and recall practice</a>
     <a href="resume.html">View resume</a>
     <a href="https://github.com/seaboose">Visit my GitHub profile</a>
@@ -113,7 +115,7 @@
           </a>
           <a href="#parallax" draggable="false">
             <strong data-program="parallax">Parallax</strong>
-            <span>Measures how accurately AI models predict what obfuscated code does and how much computation they use.</span>
+            <span>Checks model predictions against the output of obfuscated code and measures how long the program takes to run.</span>
             <small>Software protection · Model evaluation</small>
           </a>
         </nav>
@@ -421,43 +423,71 @@
           </article>
 <article aria-labelledby="parallax" hidden>
             <h3 id="parallax" tabindex="-1" data-program="parallax">Parallax</h3>
-            <p class="tool-purpose">Parallax is a Windows application for evaluating how accurately AI models interpret obfuscated code. It trains small neural networks and runs language models locally. It compares their predictions with the outputs of compiled C++ programs and records training and inference times.</p>
-            <p>I want to find out which forms of obfuscation make a program more expensive to analyze while adding little to its runtime. The models still make mistakes on ordinary code, so I can’t yet say how much protection obfuscation provides.</p>
-            <p class="case-skills"><span>Skills</span> Reverse engineering · Code obfuscation · Model evaluation</p>
-            <h4 class="example-title">Earlier pilot · Predictions for the Resource tier program</h4>
-            <p>The program adds a bonus to a resource count and checks whether the result qualifies. Luna’s first answer matched all 256 decisions in the virtual machine version. After seeing eight tests it had passed, Luna revised its answer and matched 176.</p>
-            <p>One of those eight tests used <strong>Input</strong> 24. The program adds 11 to get 35. It rejects that total. Switch between <strong>With feedback</strong> and <strong>First answer</strong> to compare Luna’s predictions.</p>
-            <details class="saved-review" open>
-              <summary><strong>Resource tier</strong> <small>Toy VM · Luna</small></summary>
-              <div class="branch-chart" role="group" aria-label="Correct predictions out of 256 inputs. Both revisions start from the first answer.">
-                <button type="button" aria-pressed="false" data-answer="first">First answer <small>256 of 256</small><meter min="0" max="256" value="256" aria-hidden="true"></meter></button>
-                <button type="button" aria-pressed="false" data-answer="second">Second look <small>256 of 256</small><meter min="0" max="256" value="256" aria-hidden="true"></meter></button>
-                <button type="button" aria-pressed="true" data-answer="feedback">With feedback <small>176 of 256</small><meter min="0" max="256" value="176" aria-hidden="true"></meter></button>
+            <p class="tool-purpose">Parallax checks model predictions against the output of obfuscated C++ programs. The Windows workbench measures training time separately from program runtime. The public browser edition trains a classifier on one synthetic task and lets you inspect each prediction.</p>
+            <p class="case-skills"><span>Skills</span> C++ · Software protection · Model evaluation</p>
+            <p class="case-cue"><a href="parallax.html">Run Parallax 0.1.0 →</a> · <a href="https://github.com/seaboose/Parallax">Source and tests ↗</a></p>
+            <h4 class="example-title">Sampling the wrong table entry</h4>
+            <p>For each prediction, I gave the classifier a range of values from one entry in a lookup table. Then I rearranged the entries and kept sampling the original slots. The program gave the same answers on every input, while the classifier’s balanced accuracy fell by 10.71 percentage points.</p>
+            <figure class="px-layout" aria-label="Study 15 layout comparison">
+              <figcaption>Study 15 · Balanced accuracy across eight projects</figcaption>
+              <div class="px-choices" role="group" aria-label="Compare the inputs to the classifier">
+                <button type="button" data-px="plain" aria-pressed="false">Original<strong>95.05%</strong></button>
+                <button type="button" data-px="reordered" aria-pressed="true">Reordered<strong>84.34%</strong></button>
+                <button type="button" data-px="aligned" aria-pressed="false">Correct range<strong>95.05%</strong></button>
               </div>
-              <p class="graph-caption">The bars show correct predictions. Select an answer to see which inputs it missed.</p>
-              <div class="review-input">
-                <label>Input <input type="number" id="luna-input" min="0" max="255" step="1" value="24" inputmode="numeric" aria-describedby="luna-result"></label>
-                <button type="button" id="first-mismatch">First mismatch</button>
+              <div class="px-demo">
+                <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false"></svg>
+                <div>
+                  <div class="px-sample">One input · x = 7, y = 20</div>
+                  <output aria-live="polite" aria-atomic="true"></output>
+                  <div class="px-caption" aria-live="polite">The program checks whether 20 is below 12 and returns false. Slot 7 now holds 33. The classifier gets the range 32–39, which puts every possible value above 20.</div>
+                </div>
               </div>
-              <output for="luna-input" id="luna-result" aria-live="polite"></output>
-              <div class="answer-grid" role="group" aria-label="Inputs 0 through 255. Use the arrow keys to move between squares."></div>
-              <div class="grid-key"><span>0</span><span>Match</span><span>Mismatch</span><span>255</span></div>
+            </figure>
+            <p>Select <strong>Correct range</strong> to see what happened when I supplied the range for the right entry. Accuracy recovered even though the table stayed reordered. The classifier never had to find the entry itself.</p>
+            <p class="case-cue"><a href="parallax.html#study15">Compare all four checkpoints →</a> · <a href="https://github.com/seaboose/security-portfolio/tree/main/cases/parallax">Study 15 evidence ↗</a></p>
+            <details class="engineering-record" id="parallax-baseline">
+              <summary>How I measured the difference</summary>
+              <p>I checked every possible input for 75 small C++ tasks drawn from 15 open-source projects. All three table layouts produced the same decisions. Eight projects contributed to the scores above. I excluded tables that stayed unchanged after reordering, so the sample favors tasks where layout can matter.</p>
+              <p>I used logistic regression and started each condition with identical weights and training cases. I compared the scores after 256 labeled examples and 1,024 weight updates, using table columns I had kept out of training.</p>
+              <p>The 95% confidence interval for the drop was 6.86 to 15.02 percentage points. Two new samples from those same projects gave drops of 10.35 and 10.39 points. I withheld the overall verdict because I couldn’t verify the energy budget.</p>
             </details>
-            <p>On a <strong>Second look</strong> without feedback, Luna still matched all 256 decisions. With one saved response per condition, I can’t attribute the 80 errors to feedback or estimate how often they would recur.</p>
-            <details class="engineering-record" id="parallax-record">
-              <summary>How I checked all 256 inputs</summary>
-              <p>The saved responses come from Luna (gpt-6-luna) in Insight Bench. Both revisions started from the same first answer. Each square represents one input from 0 to 255.</p>
-              <p>The virtual machine stores the sum in one byte, so values wrap to zero at 256. It accepts totals from 0 to 31 and from 64 to 127. Luna changed a constant from 64 to 2 in its feedback revision. That made it accept 35.</p>
-              <table class="answer-differences">
-                <caption>Where the feedback revision disagreed</caption>
-                <thead><tr><th scope="col">Inputs</th><th scope="col">Program</th><th scope="col">With feedback</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">21–52</th><td>Reject</td><td>Accept</td></tr>
-                  <tr><th scope="row">69–116</th><td>Accept</td><td>Reject</td></tr>
-                </tbody>
-              </table>
-              <p>Luna incorrectly accepted 32 inputs and rejected 48. Under <strong>With feedback</strong>, <strong>First mismatch</strong> selects input 21, a hidden test. The revision also changed three of the eight public checks at 24, 25 and 36.</p>
-              <p><a href="showcase.js">Comparison code in JavaScript ↗</a></p>
+            <details class="case-more">
+              <summary>Earlier pilot · A model changed a correct answer</summary>
+              <p>The program adds a bonus to a resource count and checks whether the result qualifies. Luna’s first answer matched all 256 decisions in the virtual machine version. After seeing eight tests it had passed, Luna revised its answer and matched 176.</p>
+              <p>One of those eight tests used <strong>Input</strong> 24. The program adds 11 to get 35. It rejects that total. Switch between <strong>With feedback</strong> and <strong>First answer</strong> to compare Luna’s predictions.</p>
+              <details class="saved-review" open>
+                <summary><strong>Resource tier</strong> <small>Toy VM · Luna</small></summary>
+                <div class="branch-chart" role="group" aria-label="Correct predictions out of 256 inputs. Both revisions start from the first answer.">
+                  <button type="button" aria-pressed="false" data-answer="first">First answer <small>256 of 256</small><meter min="0" max="256" value="256" aria-hidden="true"></meter></button>
+                  <button type="button" aria-pressed="false" data-answer="second">Second look <small>256 of 256</small><meter min="0" max="256" value="256" aria-hidden="true"></meter></button>
+                  <button type="button" aria-pressed="true" data-answer="feedback">With feedback <small>176 of 256</small><meter min="0" max="256" value="176" aria-hidden="true"></meter></button>
+                </div>
+                <p class="graph-caption">The bars show correct predictions. Select an answer to see which inputs it missed.</p>
+                <div class="review-input">
+                  <label>Input <input type="number" id="luna-input" min="0" max="255" step="1" value="24" inputmode="numeric" aria-describedby="luna-result"></label>
+                  <button type="button" id="first-mismatch">First mismatch</button>
+                </div>
+                <output for="luna-input" id="luna-result" aria-live="polite"></output>
+                <div class="answer-grid" role="group" aria-label="Inputs 0 through 255. Use the arrow keys to move between squares."></div>
+                <div class="grid-key"><span>0</span><span>Match</span><span>Mismatch</span><span>255</span></div>
+              </details>
+              <p>On a <strong>Second look</strong> without feedback, Luna still matched all 256 decisions. With one saved response per condition, I can’t attribute the 80 errors to feedback or estimate how often they would recur.</p>
+              <details class="engineering-record" id="parallax-record">
+                <summary>How I checked all 256 inputs</summary>
+                <p>The saved responses come from Luna (gpt-6-luna) in Insight Bench. Both revisions started from the same first answer. Each square represents one input from 0 to 255.</p>
+                <p>The virtual machine stores the sum in one byte, so values wrap to zero at 256. It accepts totals from 0 to 31 and from 64 to 127. Luna changed a constant from 64 to 2 in its feedback revision. That made it accept 35.</p>
+                <table class="answer-differences">
+                  <caption>Where the feedback revision disagreed</caption>
+                  <thead><tr><th scope="col">Inputs</th><th scope="col">Program</th><th scope="col">With feedback</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">21–52</th><td>Reject</td><td>Accept</td></tr>
+                    <tr><th scope="row">69–116</th><td>Accept</td><td>Reject</td></tr>
+                  </tbody>
+                </table>
+                <p>Luna incorrectly accepted 32 inputs and rejected 48. Under <strong>With feedback</strong>, <strong>First mismatch</strong> selects input 21, a hidden test. The revision also changed three of the eight public checks at 24, 25 and 36.</p>
+                <p><a href="showcase.js">Comparison code in JavaScript ↗</a></p>
+              </details>
             </details>
             <div class="project-links">
               <a href="#harness">Model evaluation →</a>
@@ -1137,7 +1167,7 @@
               <a href="#insight"><strong data-program="insight">Insight</strong> <small>Reverse engineering · Windows x64</small>
                 <span>Static analysis of Windows executables and DLLs. Insight maps x64 instructions to file offsets and raw bytes.</span></a>
               <a href="#parallax"><strong data-program="parallax">Parallax</strong> <small>Obfuscation · AI research</small>
-                <span>A Windows application for measuring prediction accuracy and computational cost as models interpret obfuscated code.</span></a>
+                <span>Compare model predictions as a lookup table changes. Run the public experiment in a browser.</span></a>
               <h4>Technical experience</h4>
               <a href="#lab"><strong>Home lab</strong> <small>Linux and Windows</small>
                 <span>Four VirtualBox machines on a private network. I manage Active Directory, DNS and DHCP on Windows Server and administer Ubuntu Server with Ansible over SSH.</span></a>
@@ -1494,13 +1524,13 @@
           <article aria-labelledby="harness" hidden>
             <h3 id="harness" tabindex="-1" data-topic="harness">Model evaluation</h3>
             <h4>Code obfuscation</h4>
-            <p>I compare a model’s predictions across versions of a program that produce the same outputs but implement the logic differently. If the model makes the same mistake on the original code, I can’t attribute that error to obfuscation.</p>
-            <p>In Parallax, I train a neural network and a decision tree on the same examples, then test them on inputs neither has seen. I vary the size of the training set to measure how each model’s accuracy and computation time change as it gets more examples.</p>
-            <p>With language models, I compare two revisions of the same prediction. Only one gets feedback from tests. I check each input separately because a revision can fix one error and introduce another without changing the overall score.</p>
+            <p>Before comparing model predictions, I verify that the original and obfuscated programs agree on every test input. If the model already made a mistake on the original, I can’t attribute that error to obfuscation.</p>
+            <p>In Parallax, I keep the training examples and number of weight updates fixed across versions. An unchanged score can hide new errors, so at each checkpoint I track which mistakes the classifier corrected and which answers it started getting wrong.</p>
+            <p>I report language model results separately because adding examples to a prompt changes the context while the model’s weights stay fixed.</p>
             <div class="project-links">
-              <a href="#parallax">Prediction comparison →</a>
+              <a href="parallax.html">Inspect a prediction →</a>
               <a href="#insight">Compiled code comparison →</a>
-              <a href="https://github.com/seaboose/Insight/blob/8d8a5394df027b35356e9afa15c4f9a910c99ad5/docs/decision-checks.md">Scoring criteria ↗</a>
+              <a href="https://github.com/seaboose/Parallax/blob/main/docs/study-15.md">Parallax scoring criteria ↗</a>
             </div>
             <h4>Detecting automated play from telemetry</h4>
             <p>I use Surge to test whether movement and action timing can distinguish human play from automated control. In Survive, the game I built for this work, I know who or what controlled each round. That gives me a way to check the detector’s decisions.</p>

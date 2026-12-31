@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'sha256-isr+Ft8Y7tFW3htjCmGuLWcwVZTYs2sGrx7kNpiX5Qg='; script-src 'sha256-9f4ORrkZSnTCkwg8gWkKtxOVfpHU1uf9RhFhVwS8Qi0='; base-uri 'none'; form-action 'none'"
+    />
+    <title>Parallax · Table layouts</title>
+    <style>* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --paper: #101110;
+  --ink: #f6efdf;
+  --muted: #bab9ad;
+  --line: #414139;
+  --gold: #f1ce95;
+  --blue: #86d4ff;
+  --rust: #ff9872;
+  --mono: Consolas, "Liberation Mono", monospace;
+}
+body {
+  margin: auto;
+  max-width: 1530px;
+  padding: 0 clamp(20px, 4vw, 62px);
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.46 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+[hidden] {
+  display: none !important;
+}
+header,
+nav,
+footer,
+.wordmark,
+.controls,
+.key,
+.pager,
+#legend,
+.headline {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  flex-wrap: wrap;
+}
+header,
+footer {
+  justify-content: space-between;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.wordmark {
+  font:
+    600 25px/1.3 "Segoe UI",
+    sans-serif;
+  gap: 12px;
+}
+.wordmark svg {
+  color: var(--gold);
+}
+small,
+.eyebrow,
+footer,
+.subtle,
+caption,
+label,
+#legend,
+#feedback {
+  font-size: 14px;
+  color: var(--muted);
+}
+small,
+.eyebrow,
+footer,
+table,
+.mono,
+.pager strong {
+  font-family: var(--mono);
+}
+small {
+  font-weight: 400;
+  margin-top: 4px;
+}
+button,
+input,
+select {
+  background: var(--paper);
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  color: inherit;
+  border-radius: 2px;
+  font: inherit;
+  cursor: pointer;
+  min-height: 40px;
+}
+input,
+select {
+  display: block;
+  color: var(--ink);
+  margin-top: 5px;
+  font-size: 16px;
+}
+input {
+  width: 136px;
+  cursor: text;
+}
+button:hover,
+select:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.primary,
+#save {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--paper);
+  font-weight: 600;
+}
+.primary:hover,
+#save:hover {
+  background: #ffe3b6;
+}
+nav,
+.key {
+  gap: 18px;
+}
+nav button,
+.key button {
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+}
+button[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6.2vw, 115px);
+  padding: 30px 0 42px;
+}
+section {
+  min-width: 0;
+}
+h1,
+h2,
+.headline strong {
+  font:
+    italic 400 clamp(32px, 3vw, 48px)/1.12 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 5px 0 12px;
+}
+p {
+  margin: 10px 0 15px;
+}
+.eyebrow {
+  margin: 0 0 9px;
+  color: var(--gold);
+}
+.controls {
+  align-items: end;
+  gap: 12px;
+  margin-top: 20px;
+}
+#feedback {
+  margin-top: 8px;
+}
+#feedback:empty {
+  display: none;
+}
+#feedback.error {
+  color: var(--rust);
+}
+.headline {
+  margin: 18px 0 6px;
+  gap: 10px;
+  align-items: baseline;
+  color: var(--gold);
+}
+.headline strong {
+  margin: 0;
+}
+#series svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+#legend {
+  gap: 16px;
+}
+#legend span::before,
+.key button[data-filter]:not([data-filter="all"])::before {
+  display: inline-block;
+  content: "";
+  width: 14px;
+  margin: 0 6px 4px 0;
+  border-bottom: 3px solid;
+}
+#legend span:first-child::before,
+#filters [data-filter="fixed"]::before {
+  color: var(--blue);
+}
+#legend span:nth-child(2)::before {
+  color: var(--gold);
+}
+#legend span:last-child::before {
+  border-bottom: 2px dashed var(--muted);
+}
+#filters [data-filter="new"]::before {
+  color: var(--rust);
+}
+#filters [data-filter="wrong"]::before {
+  color: #d2ada3;
+}
+.subtle {
+  margin: 7px 0 12px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+caption {
+  text-align: left;
+  font-family: "Segoe UI", sans-serif;
+  padding: 5px 0 10px;
+}
+td,
+th {
+  padding: 8px 5px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+th {
+  color: var(--muted);
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+tr.active {
+  background: #27251f;
+}
+tr.active td,
+tr.active th {
+  color: var(--gold);
+}
+#steps tr {
+  cursor: pointer;
+}
+#steps tr:hover {
+  background: #222522;
+}
+#steps th {
+  padding: 0;
+}
+#steps button {
+  border: 0;
+  text-align: left;
+  width: 100%;
+  padding: 8px;
+}
+.key {
+  gap: 16px;
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+#matrix {
+  display: grid;
+  grid-template-columns: repeat(32, 1fr);
+  gap: 3px;
+}
+#matrix button {
+  aspect-ratio: 4/5;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  background: #454a46;
+  border: 0;
+  border-radius: 1px;
+}
+#matrix .fixed {
+  background: var(--blue);
+}
+#matrix .new {
+  background: var(--rust);
+}
+#matrix .wrong {
+  background: repeating-linear-gradient(135deg, #c9a59d 0 3px, #654c45 3px 6px);
+}
+#matrix button[aria-current="true"],
+#matrix button:enabled:hover {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+#matrix button:disabled {
+  opacity: 0.18;
+}
+.pager {
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin: 18px 0 8px;
+}
+.pager strong {
+  margin-right: auto;
+  color: var(--gold);
+  font-weight: 400;
+}
+#example,
+#evidence {
+  min-height: 144px;
+}
+#example .mono {
+  color: var(--blue);
+  margin-top: 16px;
+}
+#weights,
+.mono {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#weights {
+  font-family: var(--mono);
+}
+summary {
+  cursor: pointer;
+  padding: 14px 0;
+  color: var(--gold);
+}
+details {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+}
+details p,
+#intro,
+#cost {
+  color: #d4d3ca;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 32px;
+}
+@media (max-width: 1050px) {
+  main {
+    gap: 36px;
+  }
+  #matrix {
+    grid-template-columns: repeat(16, 1fr);
+  }
+  #matrix button {
+    aspect-ratio: 5/3;
+  }
+}
+@media (max-width: 860px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+  body {
+    max-width: 700px;
+  }
+  header {
+    gap: 10px;
+  }
+  .key {
+    gap: 12px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+  }
+  #matrix button {
+    aspect-ratio: 7/4;
+  }
+}
+@media (max-width: 525px) {
+  body {
+    padding: 0 16px;
+  }
+  main {
+    padding-top: 20px;
+  }
+  header {
+    padding: 12px 0 0;
+  }
+  .wordmark {
+    font-size: 20px;
+    gap: 7px;
+  }
+  .wordmark svg {
+    width: 36px;
+  }
+  #save {
+    font-size: 14px;
+    padding: 7px;
+  }
+  .key {
+    gap: 6px 13px;
+    font-size: 14px;
+  }
+  input {
+    width: 129px;
+  }
+  #matrix button {
+    aspect-ratio: 1;
+  }
+  td,
+  th {
+    font-size: 13px;
+    padding: 8px 3px;
+  }
+  #steps button {
+    padding: 6px 2px;
+  }
+  #legend {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .pager strong {
+    width: calc(100% - 120px);
+  }
+}
+@media (max-width: 370px) {
+  .wordmark small {
+    display: none;
+  }
+  input {
+    width: 115px;
+  }
+  .controls {
+    gap: 8px;
+  }
+  .key button {
+    padding-block: 4px;
+  }
+  .pager strong {
+    font-size: 14px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header id="study15">
+      <div class="wordmark">
+        <svg
+          viewBox="0 0 60 44"
+          width="49"
+          height="38"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.2"
+        >
+          <circle cx="22" cy="22" r="19" />
+          <circle cx="38" cy="22" r="19" />
+          <path d="M2 22Q30 -8 58 22Q30 52 2 22Z" stroke-width="1.9" />
+          <circle cx="30" cy="22" r="10" />
+          <circle cx="30" cy="22" r="5.5" fill="currentColor" />
+          <path d="M1 22H20M40 22H59M30 1V11M30 33V43" stroke-dasharray="2 2" />
+        </svg>
+        Parallax <small>0.1.0</small>
+      </div>
+      <nav aria-label="Data source">
+        <button id="demo" aria-pressed="true">Experiment</button>
+        <button id="study" aria-pressed="false">Study 15</button>
+      </nav>
+      <button id="save">Export JSON ↓</button>
+    </header>
+    <main>
+      <noscript>Enable JavaScript to run the local experiment.</noscript>
+      <section aria-labelledby="title">
+        <p id="kind" class="eyebrow">Public example · One synthetic task</p>
+        <h1 id="title">Online logistic regression</h1>
+        <p id="intro"></p>
+        <div class="controls">
+          <label
+            >Observation
+            <select id="mode">
+              <option value="original">Original</option>
+              <option value="reordered" selected>Reordered</option>
+              <option value="aligned">Correct range</option>
+              <option value="inputs">Inputs only</option>
+            </select>
+          </label>
+          <label id="seedBox"
+            >Seed
+            <input
+              id="seed"
+              type="number"
+              step="1"
+              min="1"
+              max="2147483647"
+              value="15001"
+              required
+              aria-describedby="feedback"
+            />
+          </label>
+          <button id="train" class="primary">Train again</button>
+          <label id="sampleBox" hidden
+            >Sample
+            <select id="sample">
+              <option>First</option>
+              <option>Second</option>
+              <option>Third</option>
+            </select>
+          </label>
+        </div>
+        <p id="feedback" role="status"></p>
+        <div class="headline">
+          <strong id="accuracy"></strong> <span>balanced accuracy</span>
+        </div>
+        <div id="series" aria-hidden="true"></div>
+        <div id="legend">
+          <span>Original</span><span>Reordered</span><span>Inputs only</span>
+        </div>
+        <p class="subtle">Correct range follows the original curve.</p>
+        <table>
+          <caption id="instructions">
+            Choose a checkpoint to inspect the predictions.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Labels</th>
+              <th scope="col">Accuracy</th>
+              <th scope="col">Fixed</th>
+              <th scope="col">New errors</th>
+            </tr>
+          </thead>
+          <tbody id="steps"></tbody>
+        </table>
+        <p class="subtle" id="budget"></p>
+      </section>
+      <section aria-label="Evidence">
+        <div id="lab">
+          <p class="eyebrow">Held-out decisions · Even switches</p>
+          <h2>Changes between checkpoints</h2>
+          <div
+            class="key"
+            id="filters"
+            role="group"
+            aria-label="Filter test cases"
+          >
+            <button data-filter="all" aria-pressed="true">All</button>
+            <button data-filter="fixed">Fixed</button>
+            <button data-filter="new">New errors</button>
+            <button data-filter="wrong">Still wrong</button>
+          </div>
+          <div
+            id="matrix"
+            role="group"
+            aria-label="Test cases. Use the arrow keys to change cases."
+          ></div>
+          <p class="subtle" id="hint">
+            Select a square or use the arrow keys to inspect a test case.
+          </p>
+          <div class="pager">
+            <strong id="caseNumber"></strong>
+            <button id="prev" aria-label="Previous matching case">←</button>
+            <button id="next" aria-label="Next matching case">→</button>
+          </div>
+          <div id="example" aria-live="polite"></div>
+          <details>
+            <summary>Weights and learning rule</summary>
+            <div id="weights"></div>
+            <p>
+              Each label produces four gradient updates at a learning rate of
+              0.18. The classifier starts each run with zero weights. Test
+              answers never enter training.
+            </p>
+          </details>
+        </div>
+        <div id="archive" hidden>
+          <p class="eyebrow">Study 15 · Recorded results</p>
+          <h2>Eight evaluation projects</h2>
+          <div id="evidence" aria-live="polite"></div>
+          <details open>
+            <summary>Cost and decision limits</summary>
+            <div id="cost"></div>
+          </details>
+        </div>
+        <details>
+          <summary>What the classifier receives</summary>
+          <p>
+            The program checks whether y is below the threshold for column x.
+            The classifier receives x and y. In the first three conditions it
+            also gets a range of eight possible values.
+          </p>
+          <p>
+            Original samples the entry the program reads. Reordered keeps
+            sampling the old slot after the entry moves. Correct range supplies
+            the original range throughout training and testing. Inputs only
+            omits the range.
+          </p>
+          <p>
+            The classifier sees no slot numbers or source code. Balanced
+            accuracy averages the fraction correct in each class. Both test
+            classes have equal size.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      Parallax · Public edition
+      <span>Runs locally · No network access required</span>
+    </footer>
+    <script type="module">// Public Even switches fixture. A fresh seeded draw, separate from the recorded study.
+const budgets = [32, 96, 256, 512];
+const modes = ["original", "reordered", "aligned", "inputs"];
+
+function level(x) {
+  // Pack switches 0, 2, 4 and 6 into a four-bit integer.
+  let packed = 0;
+  for (let i = 0; i < 4; i++) packed |= ((x >> (2 * i)) & 1) << i;
+  return Math.floor((packed * 63) / 15);
+}
+
+const slotFor = (x) => ((x % 16) * 16 + Math.floor(x / 16) + 1) % 256;
+const columns = Array.from({ length: 256 }, (_, i) => i);
+const original = columns.map(level);
+const reordered = [];
+for (const x of columns) reordered[slotFor(x)] = original[x];
+
+function rangeLow(mode, x) {
+  if (mode === "inputs") return null;
+  // The aligned control receives the original range during training and testing.
+  const table = mode === "reordered" ? reordered : original;
+  return Math.floor(table[x] / 8) * 8;
+}
+
+export function inspect(mode, x, y) {
+  if (!modes.includes(mode)) throw new RangeError("Unknown condition");
+  if (!Number.isInteger(x) || x < 0 || x > 255)
+    throw new RangeError("Invalid x");
+  if (!Number.isInteger(y) || y < 0 || y > 63)
+    throw new RangeError("Invalid y");
+  const moved = mode === "reordered" || mode === "aligned";
+  const slot = moved ? slotFor(x) : x;
+  const threshold = moved ? reordered[slot] : original[slot];
+  // The aligned marker shows the equivalent location, never an input to training.
+  const sampleSlot = mode === "inputs" ? null : mode === "aligned" ? slot : x;
+  return {
+    x,
+    y,
+    threshold,
+    slot,
+    sampleSlot,
+    low: rangeLow(mode, x),
+    expected: y < threshold,
+  };
+}
+
+function shuffle(items, random) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function balanced(xs, count, random) {
+  const groups = [[], []];
+  for (const x of xs) {
+    for (let y = 0; y < 64; y++) groups[Number(y < original[x])].push({ x, y });
+  }
+  for (const group of groups) {
+    if (group.length < count / 2)
+      throw new Error("Insufficient class coverage");
+    shuffle(group, random);
+  }
+  // A random order within pairs keeps every training checkpoint balanced.
+  const result = [];
+  for (let i = 0; i < count / 2; i++) {
+    result.push(...shuffle([groups[0][i], groups[1][i]], random));
+  }
+  return result;
+}
+
+export function draw(seed = 15001) {
+  if (!Number.isInteger(seed) || seed < 1 || seed > 2147483647) {
+    throw new RangeError("Seed must be an integer from 1 to 2147483647");
+  }
+  let state = seed;
+  const random = () => {
+    state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+  const xs = shuffle(columns.slice(), random);
+  const train = balanced(xs.slice(0, 48), 512, random);
+  const test = shuffle(balanced(xs.slice(48, 80), 256, random), random);
+  return { train, test };
+}
+
+function features(mode, x, y) {
+  const low = rangeLow(mode, x);
+  return [1, x / 127.5 - 1, y / 31.5 - 1, low === null ? 0 : low / 28 - 1];
+}
+
+function probability(weights, input) {
+  const score = input.reduce((sum, value, i) => sum + value * weights[i], 0);
+  return 1 / (1 + Math.exp(-score));
+}
+
+function trainOne(weights, input, label) {
+  for (let i = 0; i < 4; i++) {
+    const error = 0.18 * (label - probability(weights, input));
+    for (let j = 0; j < weights.length; j++) weights[j] += error * input[j];
+  }
+}
+
+function evaluate(mode, weights, test) {
+  return test.map(({ x, y }) => {
+    const p = probability(weights, features(mode, x, y));
+    return { ...inspect(mode, x, y), predicted: p >= 0.5, probability: p };
+  });
+}
+
+function changes(cases, previous) {
+  let correct = 0;
+  let gained = 0;
+  let lost = 0;
+  for (const [i, row] of cases.entries()) {
+    const pass = row.predicted === row.expected;
+    if (pass) correct++;
+    if (!previous || previous[i].predicted === row.predicted) continue;
+    if (pass) gained++;
+    else lost++;
+  }
+  return { correct, gained, lost };
+}
+
+export function run(mode = "reordered", seed = 15001) {
+  if (!modes.includes(mode)) throw new RangeError("Unknown condition");
+  const { train, test } = draw(seed);
+  const weights = [0, 0, 0, 0];
+  let used = 0;
+  let previous;
+  return budgets.map((labels) => {
+    while (used < labels) {
+      const { x, y } = train[used++];
+      trainOne(weights, features(mode, x, y), Number(y < original[x]));
+    }
+    const cases = evaluate(mode, weights, test);
+    const counts = changes(cases, previous);
+    previous = cases;
+    return {
+      labels,
+      updates: used * 4,
+      ...counts,
+      weights: weights.slice(),
+      cases,
+    };
+  });
+}
+
+// Recalculate the archived aggregates. No model training or file access here.
+const studyConditions = [
+  "original",
+  "reordered",
+  "aligned",
+  "inputs",
+  "inputsOriginal",
+];
+const studyBudgets = [
+  [32, 128, 10, 0.5],
+  [96, 384, 60, 3],
+  [256, 1024, 300, 15],
+  [512, 2048, 900, 45],
+];
+const studyGroups = {
+  qualification: ["date", "nlohmann/json"],
+  evaluation: [
+    "dynamic_bitset",
+    "TinyXML-2",
+    "jsmn",
+    "utf8.h",
+    "cute_c2",
+    "magic_enum",
+    "Yocto/Math",
+    "DirectXMath",
+  ],
+  replication: ["HandmadeMath", "stb_rect_pack", "sheredom/json.h"],
+};
+const studyProjects = Object.entries(studyGroups).flatMap(([split, names]) =>
+  names.map((name) => ({ name, split })),
+);
+
+function requireStudy(ok, field) {
+  if (!ok) throw new Error("Invalid Study 15 " + field);
+}
+
+function studyFields(row, names) {
+  const keys = names.split(" ");
+  requireStudy(
+    row &&
+      Object.keys(row).length === keys.length &&
+      keys.every((k) => Object.hasOwn(row, k)),
+    "fields",
+  );
+}
+
+const studySum = (values) => values.reduce((total, n) => total + n, 0);
+const studyCount = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
+const studyPositive = (n) => Number.isFinite(n) && n > 0;
+const studyArray = (arr, n) => Array.isArray(arr) && arr.length === n;
+
+// Each project supplies five tasks × three draws × 256 decisions, evenly split by class.
+const projectCases = 5 * 3 * 256;
+const evaluationCases = 8 * projectCases;
+const evaluationTotal = (counts) => studySum(counts.slice(2, 10));
+
+function validateStudyStep(row, previous, budget) {
+  studyFields(row, "correct passes byClass gained lost cpuMs wallMs");
+  requireStudy(
+    studyArray(row.correct, 13) &&
+      row.correct.every((n) => studyCount(n, projectCases)),
+    "correct counts",
+  );
+  requireStudy(
+    studyArray(row.passes, 13) && row.passes.every((n) => studyCount(n, 15)),
+    "pass counts",
+  );
+  // A passing draw needs at least 205 of 256 correct and both class recalls ≥ 75%.
+  requireStudy(
+    row.passes.every((p, i) => row.correct[i] >= p * 205),
+    "pass minimum",
+  );
+  const correct = evaluationTotal(row.correct);
+  requireStudy(
+    studyArray(row.byClass, 2) &&
+      row.byClass.every((n) => studyCount(n, evaluationCases / 2)) &&
+      studySum(row.byClass) === correct,
+    "class counts",
+  );
+  // At A the reference is the untrained classifier, correct on half of the balanced cases.
+  if (!previous) {
+    requireStudy(
+      row.gained === row.byClass[0] &&
+        row.lost === evaluationCases / 2 - row.byClass[1],
+      "initial transitions",
+    );
+  }
+  const before = previous
+    ? evaluationTotal(previous.correct)
+    : evaluationCases / 2;
+  requireStudy(
+    studyCount(row.gained, evaluationCases - before) &&
+      studyCount(row.lost, before) &&
+      before + row.gained - row.lost === correct,
+    "checkpoint changes",
+  );
+  for (const field of ["cpuMs", "wallMs"]) {
+    const ms = row[field];
+    requireStudy(
+      studyPositive(ms) &&
+        ms >= (previous?.[field] ?? 0) &&
+        ms * 225 <= budget.seconds * 1000,
+      "time budget",
+    );
+  }
+}
+
+function controlMatches(a, b) {
+  // Runtime may vary even when the observed inputs are identical.
+  for (const key of ["correct", "passes", "byClass", "gained", "lost"]) {
+    requireStudy(
+      JSON.stringify(a[key]) === JSON.stringify(b[key]),
+      "control agreement",
+    );
+  }
+}
+
+function studyNative(costs) {
+  studyFields(costs, "originalNs reorderedNs originalBytes reorderedBytes");
+  for (const series of [costs.originalNs, costs.reorderedNs]) {
+    requireStudy(
+      studyArray(series, 40) && series.every(studyPositive),
+      "native timings",
+    );
+  }
+  for (const bytes of [costs.originalBytes, costs.reorderedBytes]) {
+    requireStudy(Number.isSafeInteger(bytes) && bytes > 0, "executable size");
+  }
+  const ratios = costs.reorderedNs.map((ns, i) => ns / costs.originalNs[i]);
+  // The protocol uses the nearest-rank median of 40 paired task ratios.
+  return {
+    ratio: ratios.sort((a, b) => a - b)[19],
+    sizeRatio: costs.reorderedBytes / costs.originalBytes,
+  };
+}
+
+function studyInterval(gaps) {
+  // Sample eight whole projects with replacement. Tasks within a project stay together.
+  let state = 15001;
+  const draws = [];
+  for (let b = 0; b < 4000; b++) {
+    let sum = 0;
+    for (let j = 0; j < gaps.length; j++) {
+      state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+      sum += gaps[Math.floor((gaps.length * state) / 2 ** 32)];
+    }
+    draws.push(sum / gaps.length);
+  }
+  draws.sort((a, b) => a - b);
+  return [draws[99], draws[3899]];
+}
+
+function studySample(sample, limits, repeatRatio) {
+  studyFields(sample, "conditions native");
+  const rows = sample.conditions;
+  studyFields(rows, studyConditions.join(" "));
+  for (const mode of studyConditions) {
+    const steps = rows[mode];
+    requireStudy(studyArray(steps, 4), "checkpoint count");
+    steps.forEach((row, i) => validateStudyStep(row, steps[i - 1], limits[i]));
+  }
+  const conditions = {};
+  for (let i = 0; i < 4; i++) {
+    controlMatches(rows.original[i], rows.aligned[i]);
+    controlMatches(rows.inputs[i], rows.inputsOriginal[i]);
+    const originalFailures = 195 - studySum(rows.original[i].passes);
+    for (const mode of ["original", "reordered", "aligned", "inputs"]) {
+      const { correct, passes, gained, lost, byClass, cpuMs, wallMs } =
+        rows[mode][i];
+      const { labels, updates } = limits[i];
+      conditions[mode] ??= [];
+      conditions[mode].push({
+        labels,
+        updates,
+        gained,
+        lost,
+        byClass,
+        cpuMs,
+        wallMs,
+        originalFailures,
+        correct: evaluationTotal(correct),
+        passes: evaluationTotal(passes),
+      });
+    }
+  }
+  // C was selected before collection. Only the original layout gates qualification.
+  requireStudy(
+    conditions.original[2].originalFailures === 0,
+    "original qualification",
+  );
+  const gaps = rows.original[2].correct.map(
+    (n, i) => (100 * (n - rows.reordered[2].correct[i])) / projectCases,
+  );
+  return {
+    conditions,
+    ...studyNative(sample.native),
+    repeatRatio,
+    interval: studyInterval(gaps.slice(2, 10)),
+    replicationGap: studySum(gaps.slice(10)) / 3,
+  };
+}
+
+export function summarizeStudy(data) {
+  studyFields(
+    data,
+    "study primary energyWh decision budgets projects samples repeat",
+  );
+  requireStudy(data.study === 15 && data.primary === "C", "primary comparison");
+  requireStudy(
+    data.energyWh === null && data.decision === "withheld",
+    "energy status",
+  );
+  requireStudy(studyArray(data.budgets, 4), "budgets");
+  data.budgets.forEach((b, i) => {
+    studyFields(b, "labels updates seconds wh");
+    const fields = [b.labels, b.updates, b.seconds, b.wh];
+    requireStudy(
+      fields.every((n, j) => n === studyBudgets[i][j]),
+      "budget",
+    );
+  });
+  requireStudy(studyArray(data.projects, 13), "project count");
+  data.projects.forEach((p, i) => {
+    studyFields(p, "name split");
+    requireStudy(
+      p.name === studyProjects[i].name && p.split === studyProjects[i].split,
+      "project order",
+    );
+  });
+  studyFields(data.repeat, "sample native");
+  requireStudy(
+    data.repeat.sample === 1 && studyArray(data.samples, 3),
+    "collection count or repeat",
+  );
+  const repeatRatio = studyNative(data.repeat.native).ratio;
+  return data.samples.map((sample, i) =>
+    studySample(sample, data.budgets, i === 0 ? repeatRatio : null),
+  );
+}
+
+// The offline build passes the same learner and recorded data used by the CLI.
+export function mount(train, archive) {
+  const byId = (id) => document.getElementById(id);
+  const text = (id, value) => {
+    byId(id).textContent = value;
+  };
+  const names = ["original", "reordered", "aligned", "inputs"];
+  const format = (n) => n.toLocaleString("en-US");
+  const steps = ["A", "B", "C", "D"];
+  let live = true;
+  let selected = 2;
+  let mode = "reordered";
+  let experiment;
+  let filter = "all";
+  let current = -1;
+  let visible = [];
+  const recorded = () => archive[byId("sample").selectedIndex];
+  const series = () => (live ? experiment.conditions : recorded().conditions);
+  const row = () => series()[mode][selected];
+  const accuracy = (entry) => (100 * entry.correct) / (live ? 256 : 30720);
+  const percent = (step) => accuracy(step).toFixed(2) + "%";
+  const label = (key) =>
+    byId("mode").querySelector(`[value="${key}"]`).textContent;
+
+  function startRun() {
+    const seed = byId("seed").valueAsNumber;
+    if (!Number.isInteger(seed) || seed < 1 || seed > 2147483647) {
+      text(
+        "feedback",
+        "Enter a whole number between 1 and 2147483647. The previous run stays visible.",
+      );
+      byId("feedback").className = "error";
+      byId("seed").setAttribute("aria-invalid", "true");
+      byId("seed").focus();
+      return;
+    }
+    byId("seed").removeAttribute("aria-invalid");
+    const conditions = Object.fromEntries(
+      names.map((key) => [key, train(key, seed)]),
+    );
+    experiment = { seed, conditions };
+    text(
+      "feedback",
+      `Seed ${seed} · 512 training examples · 256 held-out cases`,
+    );
+    byId("feedback").className = "";
+    current = -1;
+    filter = "all";
+    render();
+  }
+
+  function chooseSource(useLive) {
+    live = useLive;
+    byId("demo").setAttribute("aria-pressed", String(live));
+    byId("study").setAttribute("aria-pressed", String(!live));
+    for (const id of ["lab", "seedBox", "train", "feedback"])
+      byId(id).hidden = !live;
+    for (const id of ["archive", "sampleBox"]) byId(id).hidden = live;
+    text(
+      "kind",
+      live
+        ? "Public example · One synthetic task"
+        : "Study 15 · Saved observations",
+    );
+    text(
+      "instructions",
+      live
+        ? "Choose a checkpoint to inspect the predictions."
+        : "Choose a checkpoint to compare recorded totals.",
+    );
+    text(
+      "intro",
+      live
+        ? "Train on the same examples with different information about a lookup table. Switch observations to compare the same test case."
+        : "Compare recorded runs on library-derived tasks. New samples use the same projects. No training runs in this view.",
+    );
+    if (live && !experiment) startRun();
+    else render();
+  }
+
+  function drawChart() {
+    const colors = {
+      original: "#86d4ff",
+      reordered: "#f1ce95",
+      inputs: "#bab9ad",
+    };
+    const low =
+      Math.floor(
+        Math.min(...names.flatMap((key) => series()[key].map(accuracy))) / 10,
+      ) * 10;
+    const scale = Math.min(80, low);
+    const px = (i) => 48 + i * 134;
+    const py = (v) => 13 + (122 * (100 - v)) / (100 - scale);
+    const lines = [scale, (100 + scale) / 2, 100].map(
+      (n) =>
+        `<path d="M48 ${py(n)}H450" stroke="#414139"/><text x="0" y="${py(n) + 5}">${n}%</text>`,
+    );
+    const marks = steps.map(
+      (letter, i) =>
+        `<text x="${px(i)}" text-anchor="middle" y="157">${letter}</text>`,
+    );
+    const plots = Object.entries(colors).map(([key, color]) => {
+      const active = key === mode || (key === "original" && mode === "aligned");
+      const ys = series()[key].map((v) => py(accuracy(v)));
+      const line = ys.map((y, i) => px(i) + "," + y).join(" ");
+      const dots = ys.map(
+        (y, i) =>
+          `<circle cx="${px(i)}" cy="${y}" r="${i === selected ? 5 : 3}" fill="${color}"/>`,
+      );
+      return `<polyline points="${line}" stroke="${color}" stroke-width="${active ? 3 : 1.6}" stroke-dasharray="${key === "inputs" ? "5 4" : "none"}" fill="none"/>${dots.join("")}`;
+    });
+    byId("series").innerHTML =
+      `<svg viewBox="0 0 464 164" fill="#bab9ad" font-family="monospace" font-size="15">${lines.join("")}<path d="M${px(selected)} 4v136" stroke="#817967"/>${marks.join("")}${plots.join("")}</svg>`;
+  }
+
+  function makeRow(entry, i) {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.scope = "row";
+    const button = document.createElement("button");
+    button.textContent = steps[i] + " · " + entry.labels;
+    button.setAttribute("aria-pressed", String(i === selected));
+    if (i === selected) tr.className = "active";
+    th.append(button);
+    tr.append(th);
+    for (const value of [
+      percent(entry),
+      i ? format(entry.gained) : "—",
+      i ? format(entry.lost) : "—",
+    ]) {
+      tr.insertCell().textContent = value;
+    }
+    tr.onclick = () => {
+      selected = i;
+      filter = "all";
+      render();
+      byId("steps")
+        .querySelector("[aria-pressed=true]")
+        .focus({ preventScroll: true });
+    };
+    return tr;
+  }
+
+  function status(i) {
+    const answer = row().cases[i];
+    const prev = series()[mode][selected - 1]?.cases[i];
+    const correct = answer.expected === answer.predicted;
+    const changed = prev && prev.predicted !== answer.predicted;
+    if (correct) return changed ? "fixed" : "correct";
+    return changed ? "new" : "wrong";
+  }
+
+  function explain() {
+    const item = row().cases[current];
+    const previous = series()[mode][selected - 1]?.cases[current];
+    const source =
+      mode === "aligned"
+        ? "the original range"
+        : `a sample from slot ${item.sampleSlot}`;
+    const observation =
+      item.low === null
+        ? "The classifier received only x and y."
+        : `With ${source}, the classifier received ${item.low}–${item.low + 7} alongside x and y.`;
+    const before = previous
+      ? ` At ${steps[selected - 1]} it predicted ${previous.predicted}.`
+      : "";
+    const match = item.predicted === item.expected ? "Correct" : "Incorrect";
+    text("caseNumber", `Case ${current + 1} · ${match}`);
+    byId("example").innerHTML =
+      `<p class="mono">x = ${item.x} &nbsp; y = ${item.y} &nbsp; Slot ${item.slot}</p>
+      <p>The program checks whether ${item.y} is below ${item.threshold} and returns <b>${item.expected}</b>. ${observation}</p>
+      <p>At ${steps[selected]} the classifier assigned a ${(item.probability * 100).toFixed(2)}% probability to true and predicted <b>${item.predicted}</b>.${before}</p>`;
+  }
+
+  function chooseCase(i, focus = false) {
+    const cells = byId("matrix").children;
+    const prior = byId("matrix").querySelector("[aria-current]");
+    prior?.removeAttribute("aria-current");
+    if (prior) prior.tabIndex = -1;
+    current = i;
+    cells[i].tabIndex = 0;
+    cells[i].setAttribute("aria-current", "true");
+    if (focus) cells[i].focus();
+    explain();
+  }
+
+  function move(by, focus) {
+    const next =
+      (visible.indexOf(current) + by + visible.length) % visible.length;
+    chooseCase(visible[next], focus);
+  }
+
+  function matrix() {
+    const states = row().cases.map((_, i) => status(i));
+    const allowed = (key) => key === "all" || states.includes(key);
+    if (!allowed(filter)) filter = "all";
+    visible = states.flatMap((s, i) =>
+      filter === "all" || filter === s ? [i] : [],
+    );
+    byId("filters").querySelector('[data-filter="wrong"]').textContent =
+      selected ? "Still wrong" : "Wrong";
+    for (const button of byId("filters").children) {
+      button.disabled = !allowed(button.dataset.filter);
+      button.setAttribute(
+        "aria-pressed",
+        String(filter === button.dataset.filter),
+      );
+    }
+    const statesText = {
+      fixed: "Corrected",
+      correct: "Correct",
+      new: "New error",
+      wrong: selected ? "Still wrong" : "Wrong",
+    };
+    const cells = states.map((state, i) => {
+      const cell = document.createElement("button");
+      cell.className = state;
+      cell.tabIndex = -1;
+      cell.disabled = filter !== "all" && state !== filter;
+      cell.title = `Case ${i + 1} · ${statesText[state]}`;
+      cell.setAttribute("aria-label", cell.title);
+      cell.onclick = () => chooseCase(i, true);
+      return cell;
+    });
+    byId("matrix").replaceChildren(...cells);
+    byId("prev").disabled = byId("next").disabled = visible.length < 2;
+    text(
+      "hint",
+      `${visible.length} of 256 cases · Select a square or use the arrow keys.`,
+    );
+    const firstChange = states.indexOf("new");
+    const first =
+      filter === "all" && firstChange >= 0 ? firstChange : visible[0];
+    chooseCase(visible.includes(current) ? current : first);
+    text(
+      "weights",
+      row()
+        .weights.map(
+          (n, i) => ["Bias", "x", "y", "Range"][i] + " " + n.toFixed(4),
+        )
+        .join(" · "),
+    );
+  }
+
+  function showStudy() {
+    const r = recorded();
+    const s = row();
+    const gap =
+      accuracy(r.conditions.original[2]) - accuracy(r.conditions.reordered[2]);
+    const counts =
+      selected === 0
+        ? "A is the first checkpoint. The export compares it with the untrained classifier."
+        : `Compared with ${steps[selected - 1]}, the classifier corrected ${format(s.gained)} errors and made ${format(s.lost)} new ones.`;
+    byId("evidence").innerHTML =
+      `<p><strong>${format(s.correct)} of 30,720 decisions correct.</strong> ${counts}</p>
+      <p>${s.passes} of 120 evaluation runs met the accuracy and recall thresholds for this condition. On the original table, ${s.originalFailures} of 195 runs outside development failed the checks.</p>
+      <p class="eyebrow">Original vs. reordered · C · 256 labels</p>
+      <p>Reordering reduced balanced accuracy by ${gap.toFixed(2)} percentage points. The 95% interval was ${r.interval.map((n) => n.toFixed(2)).join("–")} points. The gap on three separate projects was ${r.replicationGap.toFixed(2)} points.</p>
+      <p>Giving the classifier the correct range restored the original input. It never had to find the moved entry.</p>`;
+    byId("cost").innerHTML =
+      `<p>At ${steps[selected]}, ${label(mode)} used ${s.cpuMs.toFixed(3)} ms of worker CPU time per run, averaged over 225 runs. The median lookup time ratio across tasks was ${r.ratio.toFixed(4)}× for Reordered relative to Original.</p>
+      <p>The study required a whole-machine energy reading. None was available, so the overall verdict remains withheld.</p>`;
+  }
+
+  function render() {
+    text("accuracy", percent(row()));
+    drawChart();
+    byId("steps").replaceChildren(...series()[mode].map(makeRow));
+    text(
+      "budget",
+      `${steps[selected]} · ${format(row().updates)} weight updates per run. Fixed and new errors compare adjacent checkpoints.`,
+    );
+    if (live) matrix();
+    else showStudy();
+  }
+
+  function save() {
+    const report = live
+      ? { ...experiment, testCases: 256, firstComparator: null }
+      : {
+          ...recorded(),
+          primary: "C",
+          firstComparator: "untrained",
+          testCases: 30720,
+          evaluationRuns: 120,
+          originalRuns: 195,
+          energyWh: null,
+          decision: "withheld",
+          gapUnit: "percentage points",
+          cpuUnit: "ms per run across 225 runs",
+        };
+    const content = JSON.stringify(
+      {
+        edition: "0.1.0",
+        source: live ? "synthetic" : "study15",
+        sample: live ? null : byId("sample").selectedIndex + 1,
+        ...report,
+      },
+      null,
+      2,
+    );
+    const url = URL.createObjectURL(
+      new Blob([content], { type: "application/json" }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = live
+      ? `parallax-seed-${experiment.seed}.json`
+      : `parallax-study15-${byId("sample").selectedIndex + 1}.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function bindControls() {
+    byId("save").onclick = save;
+    byId("train").onclick = startRun;
+    byId("seed").onkeydown = (e) => {
+      if (e.key === "Enter") startRun();
+    };
+    byId("demo").onclick = () => chooseSource(true);
+    byId("study").onclick = () => chooseSource(false);
+    byId("mode").onchange = (e) => {
+      mode = e.target.value;
+      filter = "all";
+      render();
+    };
+    byId("sample").onchange = render;
+    byId("prev").onclick = () => move(-1, false);
+    byId("next").onclick = () => move(1, false);
+    byId("filters").onclick = (e) => {
+      if (e.target.dataset.filter) {
+        filter = e.target.dataset.filter;
+        matrix();
+      }
+    };
+    byId("matrix").onkeydown = (e) => {
+      const cols = getComputedStyle(byId("matrix")).gridTemplateColumns.split(
+        " ",
+      ).length;
+      const amount = filter === "all" ? cols : 1;
+      const offsets = {
+        ArrowLeft: -1,
+        ArrowRight: 1,
+        ArrowUp: -amount,
+        ArrowDown: amount,
+      };
+      if (Object.hasOwn(offsets, e.key)) {
+        e.preventDefault();
+        move(offsets[e.key], true);
+      }
+    };
+  }
+  bindControls();
+  chooseSource(location.hash !== "#study15");
+}
+
+mount(run, summarizeStudy({"study":15,"primary":"C","energyWh":null,"decision":"withheld","budgets":[{"labels":32,"updates":128,"seconds":10,"wh":0.5},{"labels":96,"updates":384,"seconds":60,"wh":3},{"labels":256,"updates":1024,"seconds":300,"wh":15},{"labels":512,"updates":2048,"seconds":900,"wh":45}],"projects":[{"name":"date","split":"qualification"},{"name":"nlohmann/json","split":"qualification"},{"name":"dynamic_bitset","split":"evaluation"},{"name":"TinyXML-2","split":"evaluation"},{"name":"jsmn","split":"evaluation"},{"name":"utf8.h","split":"evaluation"},{"name":"cute_c2","split":"evaluation"},{"name":"magic_enum","split":"evaluation"},{"name":"Yocto/Math","split":"evaluation"},{"name":"DirectXMath","split":"evaluation"},{"name":"HandmadeMath","split":"replication"},{"name":"stb_rect_pack","split":"replication"},{"name":"sheredom/json.h","split":"replication"}],"samples":[{"conditions":{"original":[{"correct":[3464,3401,3486,3498,3504,3477,3505,3450,3472,3518,3449,3487,3521],"passes":[14,13,15,15,15,15,15,13,14,14,15,14,15],"byClass":[13752,14158],"gained":13752,"lost":1202,"cpuMs":0.3422222222222222,"wallMs":0.5174337777777772},{"correct":[3602,3549,3613,3632,3625,3599,3598,3575,3602,3627,3563,3573,3600],"passes":[15,14,15,15,15,15,15,15,15,15,15,15,15],"byClass":[14317,14554],"gained":1694,"lost":733,"cpuMs":0.3422222222222222,"wallMs":0.5448515555555544},{"correct":[3631,3666,3665,3635,3642,3621,3639,3672,3645,3680,3669,3677,3658],"passes":[15,15,15,15,15,15,15,15,15,15,15,15,15],"byClass":[14506,14693],"gained":1025,"lost":697,"cpuMs":0.41333333333333333,"wallMs":0.6242368888888854},{"correct":[3691,3667,3695,3664,3657,3687,3682,3672,3688,3662,3689,3688,3684],"passes":[15,15,15,15,15,15,15,15,15,15,15,15,15],"byClass":[14665,14742],"gained":822,"lost":614,"cpuMs":0.5511111111111111,"wallMs":0.7203062222222232}],"reordered":[{"correct":[2759,3124,2877,3286,3178,3268,3314,2860,3321,3415,3078,2879,2949],"passes":[0,8,6,11,8,11,11,2,14,13,8,5,4],"byClass":[12468,13051],"gained":12468,"lost":2309,"cpuMs":0.3422222222222222,"wallMs":0.5454653333333327},{"correct":[2843,3091,2898,3346,3200,3305,3417,2941,3410,3477,3136,2878,2911],"passes":[0,7,3,10,8,10,13,4,15,15,7,6,3],"byClass":[12921,13073],"gained":1743,"lost":1268,"cpuMs":0.4088888888888889,"wallMs":0.5732457777777745},{"correct":[2903,3140,2875,3300,3174,3285,3438,2902,3418,3518,3137,2920,2928],"passes":[1,10,5,10,8,9,13,4,15,15,9,5,2],"byClass":[13027,12883],"gained":1322,"lost":1406,"cpuMs":0.4088888888888889,"wallMs":0.6289675555555571},{"correct":[2885,3212,2959,3357,3211,3315,3462,2968,3448,3541,3168,2894,2958],"passes":[0,12,5,12,10,9,13,4,13,15,10,6,3],"byClass":[13203,13058],"gained":1521,"lost":1170,"cpuMs":0.48,"wallMs":0.7028342222222191}],"aligned":[{"correct":[3464,3401,3486,3498,3504,3477,3505,3450,3472,3518,3449,3487,3521],"passes":[14,13,15,15,15,15,15,13,14,14,15,14,15],"byClass":[13752,14158],"gained":13752,"lost":1202,"cpuMs":0.27555555555555555,"wallMs":0.5476071111111216},{"correct":[3602,3549,3613,3632,3625,3599,3598,3575,3602,3627,3563,3573,3600],"passes":[15,14,15,15,15,15,15,15,15,15,15,15,15],"byClass":[14317,14554],"gained":1694,"lost":733,"cpuMs":0.3466666666666667,"wallMs":0.5718777777777804},{"correct":[3631,3666,3665,3635,3642,3621,3639,3672,3645,3680,3669,3677,3658],"passes":[15,15,15,15,15,15,15,15,15,15,15,15,15],"byClass":[14506,14693],"gained":1025,"lost":697,"cpuMs":0.41333333333333333,"wallMs":0.6249346666666679},{"correct":[3691,3667,3695,3664,3657,3687,3682,3672,3688,3662,3689,3688,3684],"passes":[15,15,15,15,15,15,15,15,15,15,15,15,15],"byClass":[14665,14742],"gained":822,"lost":614,"cpuMs":0.48,"wallMs":0.6950888888888909}],"inputs":[{"correct":[2816,3131,2944,3155,3140,3237,3177,2892,3008,3319,3064,2867,2945],"passes":[1,8,7,8,7,11,8,2,6,12,6,4,2],"byClass":[12181,12691],"gained":12181,"lost":2669,"cpuMs":0.3422222222222222,"wallMs":0.5306235555555516},{"correct":[2903,3106,2953,3178,3159,3274,3256,2987,3053,3357,3081,2879,2979],"passes":[1,7,4,7,7,9,12,4,7,11,6,4,6],"byClass":[12407,12810],"gained":1606,"lost":1261,"cpuMs":0.41333333333333333,"wallMs":0.5586284444444432},{"correct":[2912,3157,2909,3157,3146,3269,3217,2955,3046,3368,3079,2915,2932],"passes":[1,10,4,6,7,10,10,4,8,10,9,4,2],"byClass":[12685,12382],"gained":1275,"lost":1425,"cpuMs":0.48444444444444446,"wallMs":0.6241088888888933},{"correct":[2929,3156,2970,3184,3158,3260,3211,2976,3078,3381,3057,2915,2946],"passes":[1,10,6,8,9,9,11,3,7,12,9,5,1],"byClass":[12692,12526],"gained":1453,"lost":1302,"cpuMs":0.5511111111111111,"wallMs":0.7010013333333255}],"inputsOriginal":[{"correct":[2816,3131,2944,3155,3140,3237,3177,2892,3008,3319,3064,2867,2945],"passes":[1,8,7,8,7,11,8,2,6,12,6,4,2],"byClass":[12181,12691],"gained":12181,"lost":2669,"cpuMs":0.3466666666666667,"wallMs":0.5099417777777773},{"correct":[2903,3106,2953,3178,3159,3274,3256,2987,3053,3357,3081,2879,2979],"passes":[1,7,4,7,7,9,12,4,7,11,6,4,6],"byClass":[12407,12810],"gained":1606,"lost":1261,"cpuMs":0.3466666666666667,"wallMs":0.537892444444442},{"correct":[2912,3157,2909,3157,3146,3269,3217,2955,3046,3368,3079,2915,2932],"passes":[1,10,4,6,7,10,10,4,8,10,9,4,2],"byClass":[12685,12382],"gained":1275,"lost":1425,"cpuMs":0.41333333333333333,"wallMs":0.6021204444444447},{"correct":[2929,3156,2970,3184,3158,3260,3211,2976,3078,3381,3057,2915,2946],"passes":[1,10,6,8,9,9,11,3,7,12,9,5,1],"byClass":[12692,12526],"gained":1453,"lost":1302,"cpuMs":0.48444444444444446,"wallMs":0.6752031111111056}]},"native":{"originalNs":[4.546356201171875,4.656219482421875,4.540252685546875,2.526092529296875,2.6702880859375,3.418731689453125,4.1355133056640625,4.53338623046875,4.5391082763671875,3.897857666015625,3.0094146728515625,2.6702880859375,2.6397705078125,2.5302886962890625,2.7370452880859375,2.7252197265625,2.7782440185546875,2.60009765625,2.6580810546875,2.587890625,2.7256011962890625,3.1246185302734375,2.584075927734375,3.0029296875,2.6340484619140625,2.68402099609375,2.539825439453125,2.8827667236328125,4.4384002685546875,4.5757293701171875,2.5424957275390625,2.5310516357421875,2.568817138671875,2.5569915771484375,2.5295257568359375,2.584075927734375,4.007720947265625,4.5116424560546875,4.54254150390625,4.701995849609375],"reorderedNs":[3.099822998046875,3.08380126953125,3.1200408935546875,3.276824951171875,3.092193603515625,3.343963623046875,3.3992767333984375,3.202056884765625,3.153228759765625,3.173065185546875,4.7451019287109375,4.78668212890625,4.808807373046875,4.84161376953125,4.8858642578125,4.7962188720703125,4.926300048828125,5.242156982421875,5.4187774658203125,5.381011962890625,3.47442626953125,3.1864166259765625,4.285430908203125,4.6901702880859375,4.90570068359375,4.9083709716796875,3.3050537109375,4.727935791015625,4.7359466552734375,3.682708740234375,4.779052734375,3.15704345703125,3.1734466552734375,3.1177520751953125,3.2459259033203125,3.1169891357421875,3.911590576171875,3.159332275390625,3.14178466796875,3.441619873046875],"originalBytes":162304,"reorderedBytes":162304}},{"conditions":{"original":[{"correct":[3530,3421,3427,3517,3501,3524,3556,3507,3483,3573,3469,3475,3526],"passes":[15,14,13,15,15,15,14,14,14,14,15,15,15],"byClass":[13948,14140],"gained":13948,"lost":1220,"cpuMs":0.27111111111111114,"wallMs":0.5401053333333402},{"correct":[3592,3561,3610,3588,3592,3620,3581,3628,3617,3629,3623,3584,3629],"passes":[14,14,15,15,15,15,15,15,15,15,15,14,15],"byClass":[14307,14558],"gained":1578,"lost":801,"cpuMs":0.27111111111111114,"wallMs":0.5732542222222158},{"correct":[3692,3636,3660,3690,3658,3646,3659,3676,3679,3663,3657,3660,3641],"passes":[15,15,15,15,15,15,15,15,15,15,15,15,15],"byClass":[14650,14681],"gained":1053,"lost":587,"cpuMs":0.41333333333333333,"wallMs":0.6469222222222177},{"correct":[3664,3645,3701,3682,3707,3684,3655,3660,3704,3660,3660,3685,3682],"passes":[15,15,15,15,15,15,15,15,15,15,15,15,15],"byClass":[14707,14746],"gained":711,"lost":589,"cpuMs":0.48,"wallMs":0.7321164444444488}],"reordered":[{"correct":[2781,3111,2795,3290,3151,3258,3386,2934,3313,3439,3077,2921,2922],"passes":[1,8,4,12,7,11,13,2,13,13,8,5,5],"byClass":[12701,12865],"gained":12701,"lost":2495,"cpuMs":0.27111111111111114,"wallMs":0.524587555555554},{"correct":[2814,3157,2899,3325,3178,3312,3408,2934,3386,3499,3102,2894,2933],"passes":[0,8,5,10,8,10,14,3,12,14,8,3,5],"byClass":[12810,13131],"gained":1918,"lost":1543,"cpuMs":0.3422222222222222,"wallMs":0.5541395555555533},{"correct":[2811,3182,2895,3351,3178,3289,3479,2984,3447,3527,3146,2938,2958],"passes":[1,8,6,11,7,9,13,3,14,14,10,5,4],"byClass":[13046,13104],"gained":1544,"lost":1335,"cpuMs":0.41333333333333333,"wallMs":0.618938222222221},{"correct":[2870,3180,2900,3365,3170,3329,3457,2959,3468,3533,3166,2930,2951],"passes":[2,8,5,12,9,9,13,4,14,14,10,3,4],"byClass":[13058,13123],"gained":1342,"lost":1311,"cpuMs":0.48444444444444446,"wallMs":0.6929928888888874}],"aligned":[{"correct":[3530,3421,3427,3517,3501,3524,3556,3507,3483,3573,3469,3475,3526],"passes":[15,14,13,15,15,15,14,14,14,14,15,15,15],"byClass":[13948,14140],"gained":13948,"lost":1220,"cpuMs":0.3422222222222222,"wallMs":0.5492453333333186},{"correct":[3592,3561,3610,3588,3592,3620,3581,3628,3617,3629,3623,3584,3629],"passes":[14,14,15,15,15,15,15,15,15,15,15,14,15],"byClass":[14307,14558],"gained":1578,"lost":801,"cpuMs":0.3422222222222222,"wallMs":0.575243555555547},{"correct":[3692,3636,3660,3690,3658,3646,3659,3676,3679,3663,3657,3660,3641],"passes":[15,15,15,15,15,15,15,15,15,15,15,15,15],"byClass":[14650,14681],"gained":1053,"lost":587,"cpuMs":0.41333333333333333,"wallMs":0.6332306666666571},{"correct":[3664,3645,3701,3682,3707,3684,3655,3660,3704,3660,3660,3685,3682],"passes":[15,15,15,15,15,15,15,15,15,15,15,15,15],"byClass":[14707,14746],"gained":711,"lost":589,"cpuMs":0.48,"wallMs":0.7038697777777755}],"inputs":[{"correct":[2796,3152,2825,3141,3146,3243,3202,2935,3083,3349,3017,2941,2925],"passes":[2,7,4,8,8,11,9,3,6,10,5,5,4],"byClass":[12379,12545],"gained":12379,"lost":2815,"cpuMs":0.27111111111111114,"wallMs":0.5759839999999935},{"correct":[2811,3109,2916,3137,3122,3307,3220,2977,3071,3366,3003,2931,2933],"passes":[0,5,6,7,8,11,9,4,8,10,5,3,4],"byClass":[12306,12810],"gained":1663,"lost":1471,"cpuMs":0.3422222222222222,"wallMs":0.609006222222217},{"correct":[2835,3131,2920,3199,3132,3260,3282,2982,3104,3394,3054,2950,2928],"passes":[3,7,6,8,7,9,11,3,8,11,8,5,4],"byClass":[12584,12689],"gained":1419,"lost":1262,"cpuMs":0.3422222222222222,"wallMs":0.6752026666666562},{"correct":[2841,3115,2926,3176,3152,3306,3262,2950,3092,3416,3029,2934,2926],"passes":[2,8,5,7,9,10,11,4,8,13,7,3,2],"byClass":[12633,12647],"gained":1225,"lost":1218,"cpuMs":0.41333333333333333,"wallMs":0.7635813333333257}],"inputsOriginal":[{"correct":[2796,3152,2825,3141,3146,3243,3202,2935,3083,3349,3017,2941,2925],"passes":[2,7,4,8,8,11,9,3,6,10,5,5,4],"byClass":[12379,12545],"gained":12379,"lost":2815,"cpuMs":0.27111111111111114,"wallMs":0.5951546666666723},{"correct":[2811,3109,2916,3137,3122,3307,3220,2977,3071,3366,3003,2931,2933],"passes":[0,5,6,7,8,11,9,4,8,10,5,3,4],"byClass":[12306,12810],"gained":1663,"lost":1471,"cpuMs":0.27111111111111114,"wallMs":0.6264839999999903},{"correct":[2835,3131,2920,3199,3132,3260,3282,2982,3104,3394,3054,2950,2928],"passes":[3,7,6,8,7,9,11,3,8,11,8,5,4],"byClass":[12584,12689],"gained":1419,"lost":1262,"cpuMs":0.3422222222222222,"wallMs":0.6913337777777795},{"correct":[2841,3115,2926,3176,3152,3306,3262,2950,3092,3416,3029,2934,2926],"passes":[2,8,5,7,9,10,11,4,8,13,7,3,2],"byClass":[12633,12647],"gained":1225,"lost":1218,"cpuMs":0.41333333333333333,"wallMs":0.772516}]},"native":{"originalNs":[2.5547027587890625,2.57415771484375,2.5493621826171875,2.5310516357421875,2.732086181640625,3.5121917724609375,2.576446533203125,2.545166015625,2.709197998046875,3.006744384765625,4.2148590087890625,2.826690673828125,3.8909912109375,3.08074951171875,2.6844024658203125,2.9132843017578125,3.1131744384765625,2.5600433349609375,2.5768280029296875,2.6149749755859375,2.6340484619140625,2.669525146484375,2.5852203369140625,2.7587890625,2.7618408203125,2.713775634765625,2.6500701904296875,3.0185699462890625,2.6264190673828125,2.6729583740234375,2.60467529296875,2.6920318603515625,2.6668548583984375,2.6248931884765625,2.8408050537109375,2.54974365234375,2.5844573974609375,2.618408203125,2.52685546875,2.516937255859375],"reorderedNs":[3.4526824951171875,3.1402587890625,3.0887603759765625,3.1429290771484375,3.3290863037109375,3.1482696533203125,3.1772613525390625,3.4923553466796875,3.238677978515625,3.1948089599609375,3.1116485595703125,3.2001495361328125,3.30810546875,3.267669677734375,3.35693359375,3.2238006591796875,3.350067138671875,3.2054901123046875,3.3641815185546875,4.157257080078125,3.5266876220703125,4.43878173828125,3.29742431640625,3.124237060546875,3.1558990478515625,3.2825469970703125,3.113555908203125,3.1291961669921875,3.1280517578125,3.1490325927734375,3.16162109375,4.463958740234375,5.352020263671875,5.2093505859375,3.6128997802734375,4.6405792236328125,4.6222686767578125,4.5955657958984375,4.712677001953125,5.0075531005859375],"originalBytes":162304,"reorderedBytes":162304}},{"conditions":{"original":[{"correct":[3512,3515,3437,3493,3458,3459,3462,3485,3455,3505,3507,3513,3426],"passes":[15,14,14,15,12,14,13,14,14,13,14,15,12],"byClass":[13856,13898],"gained":13856,"lost":1462,"cpuMs":0.3466666666666667,"wallMs":0.5738568888888889},{"correct":[3577,3599,3574,3599,3606,3628,3564,3612,3541,3577,3597,3638,3593],"passes":[15,15,15,15,15,15,14,15,15,14,15,15,15],"byClass":[14344,14357],"gained":1844,"lost":897,"cpuMs":0.3466666666666667,"wallMs":0.605371111111114},{"correct":[3647,3627,3626,3659,3658,3619,3624,3689,3603,3671,3637,3695,3668],"passes":[15,15,15,15,15,15,15,15,15,15,15,15,15],"byClass":[14512,14637],"gained":1137,"lost":689,"cpuMs":0.41333333333333333,"wallMs":0.6743835555555415},{"correct":[3655,3678,3688,3694,3676,3664,3681,3676,3668,3676,3657,3703,3661],"passes":[15,15,15,15,15,15,15,15,15,15,15,15,15],"byClass":[14673,14750],"gained":841,"lost":567,"cpuMs":0.5555555555555556,"wallMs":0.7621991111111128}],"reordered":[{"correct":[2852,3168,2822,3236,3086,3220,3238,2935,3310,3429,3060,2862,2789],"passes":[0,9,4,11,8,8,9,4,12,13,8,6,2],"byClass":[12529,12747],"gained":12529,"lost":2613,"cpuMs":0.3422222222222222,"wallMs":0.5389035555555731},{"correct":[2850,3208,2942,3320,3147,3286,3386,3006,3303,3496,3122,2869,2868],"passes":[0,10,4,12,6,10,13,4,10,15,10,3,1],"byClass":[12908,12978],"gained":2228,"lost":1618,"cpuMs":0.3422222222222222,"wallMs":0.5682857777777827},{"correct":[2848,3209,2852,3325,3198,3292,3425,2984,3355,3527,3101,2940,2852],"passes":[1,11,5,13,9,9,14,5,13,15,10,6,1],"byClass":[12934,13024],"gained":1540,"lost":1468,"cpuMs":0.3422222222222222,"wallMs":0.6383675555555641},{"correct":[2824,3215,2882,3324,3190,3297,3452,3023,3383,3524,3166,2910,2839],"passes":[1,10,4,13,7,9,12,4,14,15,9,6,1],"byClass":[12908,13167],"gained":1361,"lost":1244,"cpuMs":0.48,"wallMs":0.7165786666666908}],"aligned":[{"correct":[3512,3515,3437,3493,3458,3459,3462,3485,3455,3505,3507,3513,3426],"passes":[15,14,14,15,12,14,13,14,14,13,14,15,12],"byClass":[13856,13898],"gained":13856,"lost":1462,"cpuMs":0.27111111111111114,"wallMs":0.5303235555555633},{"correct":[3577,3599,3574,3599,3606,3628,3564,3612,3541,3577,3597,3638,3593],"passes":[15,15,15,15,15,15,14,15,15,14,15,15,15],"byClass":[14344,14357],"gained":1844,"lost":897,"cpuMs":0.3422222222222222,"wallMs":0.5541248888888771},{"correct":[3647,3627,3626,3659,3658,3619,3624,3689,3603,3671,3637,3695,3668],"passes":[15,15,15,15,15,15,15,15,15,15,15,15,15],"byClass":[14512,14637],"gained":1137,"lost":689,"cpuMs":0.3422222222222222,"wallMs":0.6018222222222054},{"correct":[3655,3678,3688,3694,3676,3664,3681,3676,3668,3676,3657,3703,3661],"passes":[15,15,15,15,15,15,15,15,15,15,15,15,15],"byClass":[14673,14750],"gained":841,"lost":567,"cpuMs":0.41333333333333333,"wallMs":0.6698466666666597}],"inputs":[{"correct":[2889,3169,2802,3142,3063,3247,3058,2940,3025,3325,3035,2821,2823],"passes":[1,10,4,8,8,10,9,4,5,11,8,6,2],"byClass":[12316,12286],"gained":12316,"lost":3074,"cpuMs":0.3422222222222222,"wallMs":0.5875288888889029},{"correct":[2878,3172,2947,3134,3101,3278,3207,2993,3036,3375,3080,2900,2879],"passes":[0,9,4,6,6,11,11,4,7,11,10,2,1],"byClass":[12584,12487],"gained":1995,"lost":1526,"cpuMs":0.3422222222222222,"wallMs":0.617428000000008},{"correct":[2864,3164,2894,3167,3118,3261,3182,2980,3079,3375,3045,2979,2860],"passes":[0,10,5,9,8,10,11,4,10,12,8,6,0],"byClass":[12596,12460],"gained":1347,"lost":1362,"cpuMs":0.41333333333333333,"wallMs":0.6808386666666613},{"correct":[2857,3147,2899,3177,3111,3247,3220,3000,3050,3372,3054,2931,2835],"passes":[2,9,5,9,7,9,11,4,8,11,8,6,1],"byClass":[12501,12575],"gained":1353,"lost":1333,"cpuMs":0.48,"wallMs":0.7621040000000114}],"inputsOriginal":[{"correct":[2889,3169,2802,3142,3063,3247,3058,2940,3025,3325,3035,2821,2823],"passes":[1,10,4,8,8,10,9,4,5,11,8,6,2],"byClass":[12316,12286],"gained":12316,"lost":3074,"cpuMs":0.3466666666666667,"wallMs":0.6671355555555459},{"correct":[2878,3172,2947,3134,3101,3278,3207,2993,3036,3375,3080,2900,2879],"passes":[0,9,4,6,6,11,11,4,7,11,10,2,1],"byClass":[12584,12487],"gained":1995,"lost":1526,"cpuMs":0.41333333333333333,"wallMs":0.7097351111111089},{"correct":[2864,3164,2894,3167,3118,3261,3182,2980,3079,3375,3045,2979,2860],"passes":[0,10,5,9,8,10,11,4,10,12,8,6,0],"byClass":[12596,12460],"gained":1347,"lost":1362,"cpuMs":0.48444444444444446,"wallMs":0.7908982222222322},{"correct":[2857,3147,2899,3177,3111,3247,3220,3000,3050,3372,3054,2931,2835],"passes":[2,9,5,9,7,9,11,4,8,11,8,6,1],"byClass":[12501,12575],"gained":1353,"lost":1333,"cpuMs":0.6222222222222222,"wallMs":0.8941902222222415}]},"native":{"originalNs":[2.562713623046875,2.523040771484375,2.5482177734375,2.5699615478515625,2.530670166015625,2.610015869140625,2.5482177734375,2.5623321533203125,2.5356292724609375,2.568817138671875,2.6153564453125,2.5798797607421875,2.5798797607421875,2.5196075439453125,2.5905609130859375,2.783966064453125,2.6020050048828125,2.55279541015625,2.53143310546875,2.605438232421875,2.5859832763671875,2.8095245361328125,2.54058837890625,2.532196044921875,2.56195068359375,2.692413330078125,2.6065826416015625,2.5409698486328125,2.593994140625,2.6119232177734375,4.33197021484375,4.3674468994140625,4.5444488525390625,4.6024322509765625,2.63519287109375,3.6403656005859375,4.496002197265625,4.5200347900390625,4.45404052734375,4.6977996826171875],"reorderedNs":[3.1635284423828125,3.1452178955078125,3.151702880859375,3.124237060546875,3.1612396240234375,4.640960693359375,5.5431365966796875,5.22918701171875,5.43365478515625,4.721832275390625,3.1673431396484375,3.2375335693359375,3.1574249267578125,3.1208038330078125,3.116607666015625,3.319549560546875,3.125,3.2382965087890625,3.244781494140625,3.130340576171875,3.1269073486328125,3.4038543701171875,3.14788818359375,3.1757354736328125,3.1230926513671875,3.156280517578125,3.4847259521484375,3.17230224609375,3.1436920166015625,3.101348876953125,4.1782379150390625,3.102874755859375,3.1978607177734375,3.144073486328125,3.2848358154296875,3.360748291015625,3.156280517578125,3.2344818115234375,3.3168792724609375,3.3313751220703125],"originalBytes":162304,"reorderedBytes":162304}}],"repeat":{"sample":1,"native":{"originalNs":[2.536773681640625,2.5539398193359375,2.54669189453125,2.5920867919921875,2.710723876953125,2.5897979736328125,4.05731201171875,4.4933319091796875,4.288482666015625,3.969573974609375,2.7484893798828125,4.6604156494140625,4.01153564453125,2.9956817626953125,2.679443359375,2.9575347900390625,2.660369873046875,2.5699615478515625,2.6153564453125,2.5604248046875,2.95867919921875,4.1015625,2.6447296142578125,3.1589508056640625,2.5585174560546875,2.54974365234375,2.6294708251953125,4.2980194091796875,4.2804718017578125,4.5055389404296875,3.510284423828125,2.553558349609375,4.5261383056640625,4.4933319091796875,2.61383056640625,2.9998779296875,4.357147216796875,4.0843963623046875,4.7603607177734375,2.53143310546875],"reorderedNs":[4.7882080078125,4.8793792724609375,3.2527923583984375,4.85076904296875,4.8381805419921875,3.4595489501953125,3.2260894775390625,3.1482696533203125,3.204345703125,3.2833099365234375,3.2085418701171875,3.1337738037109375,3.4450531005859375,3.137969970703125,3.14788818359375,3.1375885009765625,3.1154632568359375,3.1566619873046875,3.1955718994140625,3.2989501953125,3.160858154296875,3.2619476318359375,3.1707763671875,3.2581329345703125,3.2154083251953125,3.2184600830078125,3.102874755859375,3.1467437744140625,3.1253814697265625,3.460693359375,3.1383514404296875,3.220367431640625,5.2947998046875,5.318450927734375,5.1120758056640625,3.3473968505859375,3.3107757568359375,3.3130645751953125,3.27606201171875,3.3721923828125],"originalBytes":162304,"reorderedBytes":162304}}}));</script>
+  </body>
+</html>
